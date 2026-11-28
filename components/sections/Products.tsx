@@ -49,9 +49,13 @@ const subscribeToHydration = () => () => {};
 const getClientHydrationSnapshot = () => true;
 const getServerHydrationSnapshot = () => false;
 
+function garmentFrontImage(garment: GarmentReference) {
+  return garment.detailFrontImage ?? garment.views.front;
+}
+
 function garmentView(garment: GarmentReference, angle: GarmentAngle) {
   if (angle === 'detail') return garment.views.detail;
-  if (angle === 'front') return garment.detailFrontImage ?? garment.views.front;
+  if (angle === 'front') return garmentFrontImage(garment);
   return garment.views[angle];
 }
 
@@ -836,7 +840,7 @@ export function Products() {
                         data-active={selected || undefined}
                       >
                         <span className="relative h-12 w-10 shrink-0 overflow-hidden rounded-md bg-[#eee9df]">
-                          <Image src={garment.views.front} alt="" fill sizes="40px" className="object-contain" />
+                          <Image src={garmentFrontImage(garment)} alt="" fill sizes="40px" className="object-contain" />
                         </span>
                         <span className="line-clamp-2 text-[9px] font-medium leading-[1.35] text-[#514a40]">{garment.name}</span>
                       </button>
@@ -1198,11 +1202,11 @@ function BrandingGarmentArtwork({
   imageClassName,
   priority,
 }: BrandingGarmentArtworkProps) {
-  const hasDetailImageHanger = imageSource === garment.detailFrontImage;
+  const hasIntegratedHanger = Boolean(garment.detailFrontImage && imageSource === garment.detailFrontImage);
 
   return (
     <div className="relative h-full w-full">
-      {garment.hasHanger === false && !hasDetailImageHanger && (
+      {garment.hasHanger === false && !hasIntegratedHanger && (
         <svg
           aria-hidden="true"
           className="pointer-events-none absolute left-[19%] top-0 z-0 h-[45%] w-[62%] overflow-visible"
@@ -1219,7 +1223,7 @@ function BrandingGarmentArtwork({
           />
         </svg>
       )}
-      <div className={`absolute inset-x-0 bottom-0 ${garment.hasHanger === false && !hasDetailImageHanger ? 'top-[12%]' : 'top-0'}`}>
+      <div className={`absolute inset-x-0 bottom-0 ${garment.hasHanger === false && !hasIntegratedHanger ? 'top-[12%]' : 'top-0'}`}>
         <Image
           src={imageSource}
           alt={alt}
@@ -1249,7 +1253,7 @@ function ShowcaseGarmentArtwork({ garment, priority }: { garment: GarmentReferen
         }}
       >
         <Image
-          src={garment.showcaseImage ?? garment.views.front}
+          src={garment.showcaseImage ?? garmentFrontImage(garment)}
           alt=""
           fill
           sizes="(max-width: 767px) 22vw, 16rem"
@@ -1546,7 +1550,7 @@ function GarmentItem({
                 <div className="relative h-[min(300px,34vh)] min-h-[190px] w-[min(78%,16rem)]">
                   <BrandingGarmentArtwork
                     garment={garment}
-                    imageSource={garment.views.front}
+                    imageSource={garmentFrontImage(garment)}
                     alt=""
                     sizes="(max-width: 767px) 50vw, 16rem"
                     imageClassName="products-garment-img"
