@@ -116,13 +116,15 @@ export function GlobalHero() {
           </a>
           <span className={styles.heroCoordinates}>11° N&nbsp; 77° E</span>
         </div>
-      </div>
 
-      <a className={styles.scrollCue} href="#markets" aria-label="Scroll to global markets">
-        <span>Scroll to explore</span>
-        <span aria-hidden="true" className={styles.scrollCueLine}><i /></span>
-      </a>
-      <span className={styles.heroImageNote}>Representative port image · illustrative routes only</span>
+        <div className={styles.heroUtility}>
+          <span className={styles.heroImageNote}>Representative port image · illustrative routes only</span>
+          <a className={styles.scrollCue} href="#markets" aria-label="Scroll to global markets">
+            <span>Scroll to explore</span>
+            <span aria-hidden="true" className={styles.scrollCueLine}><i /></span>
+          </a>
+        </div>
+      </div>
     </section>
   );
 }
