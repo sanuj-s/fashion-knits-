@@ -3,7 +3,8 @@
   position: relative;
   display: flex;
   width: 100%;
-  min-height: clamp(42rem, calc(100svh - 6rem), 58rem);
+  min-height: 100vh;
+  min-height: 100dvh;
   flex-direction: column;
   overflow: hidden;
   isolation: isolate;
@@ -129,10 +130,6 @@
 }
 
 @media (min-width: 640px) and (max-width: 1023px) {
-  .hero {
-    min-height: max(46rem, calc(100svh - 5.5rem));
-  }
-
   .contentFrame {
     padding-inline: clamp(2rem, 5vw, 4rem);
   }
@@ -144,10 +141,6 @@
 }
 
 @media (max-width: 639px) {
-  .hero {
-    min-height: max(46rem, calc(100svh - 4.5rem));
-  }
-
   .photoImage {
     object-position: 34% 50%;
   }
