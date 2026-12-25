@@ -19,6 +19,7 @@ import {
   SwatchBook,
 } from 'lucide-react';
 import { motion, useReducedMotion } from 'motion/react';
+import heroStyles from './QualityHero.module.css';
 
 const QUALITY_INPUTS = [
   {
@@ -221,52 +222,65 @@ export function QualityClient() {
 
   return (
     <div className="overflow-hidden bg-[#f2efe9] text-[#24221e]">
-      <section className="relative isolate min-h-[820px] overflow-hidden bg-[#1b1a18] text-[#faf8f3] sm:min-h-[820px] lg:min-h-[790px]">
-        <motion.div
-          className="absolute inset-x-0 top-16 -z-20 h-[32rem] w-full sm:h-[42rem] lg:inset-y-0 lg:left-0 lg:right-auto lg:h-auto lg:w-[min(60vw,72rem)]"
-          initial={{ opacity: 0.55, scale: 1.045 }}
-          animate={{ opacity: 1, scale: 1 }}
-          transition={{ duration: reduceMotion ? 0 : 1.15, ease: [0.22, 1, 0.36, 1] }}
-        >
-          <Image
-            src="/assets/images/quality-hero-garment-inspection.webp"
-            alt="Illustrative scene of a garment technician examining a knit sweater, with another worker in the background"
-            fill
-            priority
-            sizes="(min-width: 1024px) 60vw, 100vw"
-            className="object-cover object-[49%_40%] sm:object-[52%_42%] lg:object-center"
-          />
-        </motion.div>
-        <div aria-hidden="true" className="absolute inset-0 -z-10 bg-[linear-gradient(180deg,rgba(22,21,19,.18)_0%,rgba(22,21,19,.24)_34%,rgba(22,21,19,.88)_100%)] lg:bg-[linear-gradient(90deg,rgba(22,21,19,.02)_0%,rgba(22,21,19,.1)_36%,rgba(22,21,19,.82)_61%,#1b1a18_100%)]" />
-        <div aria-hidden="true" className="absolute inset-x-0 bottom-0 -z-10 h-40 bg-gradient-to-t from-[#1b1a18] to-transparent lg:hidden" />
+        <section className={heroStyles.hero}>
+          <div className={heroStyles.photoLayer}>
+            <Image
+              src="/assets/images/quality-modern-factory-inspection.webp"
+              alt="White-gloved inspector examining navy knit fabric at a textile quality station in a modern factory"
+              fill
+              priority
+              sizes="100vw"
+              quality={85}
+              className={heroStyles.photoImage}
+            />
+            <div aria-hidden="true" className={heroStyles.photoShade} />
+          </div>
 
-        <div className="mx-auto flex min-h-[820px] max-w-[100rem] flex-col justify-between px-5 pb-10 pt-28 sm:min-h-[820px] sm:px-8 sm:pb-12 sm:pt-32 lg:min-h-[790px] lg:px-16 lg:pb-16 lg:pt-32">
-          <nav aria-label="Breadcrumb" className="flex items-center gap-3 text-[10px] font-mono uppercase tracking-[0.2em] text-white/75 sm:text-xs">
-            <Link href="/" className="transition-colors hover:text-[#e0c58f] focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-[#d2b473]">Home</Link>
+          <nav aria-label="Breadcrumb" className={heroStyles.breadcrumb}>
+            <Link href="/" className="rounded-md transition-colors hover:text-[#e0c58f] focus-visible:rounded-md focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-[#d2b473]">Home</Link>
             <span aria-hidden="true" className="text-white/40">/</span>
             <span aria-current="page" className="text-white">Quality</span>
           </nav>
 
-          <div className="grid gap-8 lg:grid-cols-12 lg:items-end">
-            <div className="max-w-2xl lg:col-start-8 lg:col-span-5">
-              <Reveal>
-                <p className="mb-3 flex items-center gap-3 text-[10px] font-semibold uppercase tracking-[0.23em] text-[#ddbd7e] sm:text-xs">
-                  <span aria-hidden="true" className="h-px w-9 bg-[#c7a569]" />Quality &amp; product assurance
+          <div className={heroStyles.contentFrame}>
+            <div className={heroStyles.copyBlock}>
+              <div className={heroStyles.panelContent}>
+                <p className="inline-flex items-center gap-2 rounded-full border border-[#c9a96e]/40 bg-[#c9a96e]/10 px-4 py-1.5 text-[11px] uppercase tracking-[0.2em] text-[#c9a96e]">
+                  <span aria-hidden="true" className="h-1.5 w-1.5 rounded-full bg-[#c9a96e]" />
+                  Quality &amp; product assurance
                 </p>
-                <p className="mb-5 text-[9px] uppercase tracking-[0.1em] text-white/58">Illustrative image · not a Fashion Knits facility photograph</p>
-                <h1 className="max-w-[13ch] text-[clamp(3.4rem,7vw,7.25rem)] font-medium leading-[0.86] tracking-[-0.075em]">Every detail starts with <span className="font-serif font-normal italic text-[#e2c992]">the standard.</span></h1>
-                <p className="mt-7 max-w-xl text-sm leading-7 text-white/78 sm:text-base sm:leading-8">From fabric and fit to construction and finishing, garment quality begins with a clear brief, agreed specifications and attention to the details that matter to the buyer.</p>
-                <div className="mt-8 flex flex-col gap-5 sm:flex-row sm:items-center sm:gap-8">
-                  <Link href="/get-a-quote" className="group inline-flex min-h-12 items-center justify-between gap-7 border-b border-[#d2b473] pb-3 text-[10px] font-bold uppercase tracking-[0.15em] text-[#eed9aa] transition-colors hover:text-white focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-[#d2b473] sm:min-w-[16rem]">
-                    Discuss your quality requirements <ArrowUpRight aria-hidden="true" className="h-4 w-4 transition-transform duration-300 group-hover:translate-x-1 group-hover:-translate-y-1" />
+                <h1 className="mt-6 text-[clamp(2rem,3.4vw,3.5rem)] font-semibold leading-[1.05] tracking-[-0.03em]">
+                  <span className="block text-white">Every detail</span>
+                  <span className="block text-[#cfc8bd]">starts with the standard.</span>
+                </h1>
+                <p className="mt-5 max-w-md text-base leading-relaxed text-white/75 [text-wrap:balance] lg:text-lg">
+                  From fabric and fit to construction and finishing, garment quality begins with a clear brief, agreed specifications and attention to the details that matter to the buyer.
+                </p>
+                <div className={`${heroStyles.actions} mt-8 flex flex-wrap items-center gap-x-6 gap-y-4`}>
+                  <Link href="/get-a-quote" className={`${heroStyles.primaryButton} group inline-flex items-center gap-4 whitespace-nowrap rounded-full bg-[#c9a96e] py-2 pl-6 pr-2 text-[12px] font-semibold uppercase tracking-[0.14em] text-black`}>
+                    Discuss your quality requirements
+                    <span className="grid size-10 shrink-0 place-items-center rounded-full bg-black text-[#c9a96e]">
+                      <ArrowUpRight aria-hidden="true" className="h-5 w-5 transition-transform duration-300 group-hover:-translate-y-0.5 group-hover:translate-x-0.5" />
+                    </span>
                   </Link>
-                  <a href="#quality-journey" className="group inline-flex min-h-11 items-center gap-2 text-[10px] font-semibold uppercase tracking-[0.15em] text-white/70 transition-colors hover:text-white focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-[#d2b473]">Explore our quality approach <ArrowRight aria-hidden="true" className="h-4 w-4 transition-transform duration-300 group-hover:translate-x-1" /></a>
+                  <a href="#quality-journey" className={`${heroStyles.secondaryLink} group inline-flex items-center gap-2 whitespace-nowrap text-[12px] font-semibold uppercase tracking-[0.14em] text-white/85`}>
+                    Explore our quality approach
+                    <ArrowRight aria-hidden="true" className="h-4 w-4 transition-transform duration-300 group-hover:translate-x-1" />
+                  </a>
                 </div>
-              </Reveal>
+                <div className="mt-8 flex flex-wrap gap-2 border-t border-white/10 pt-6">
+                  <span className="rounded-full border border-white/15 bg-white/5 px-3.5 py-1.5 font-mono text-[11px] uppercase tracking-[0.16em] text-white/80"><span className="text-[#c9a96e]">01</span> Fabric</span>
+                  <span className="rounded-full border border-white/15 bg-white/5 px-3.5 py-1.5 font-mono text-[11px] uppercase tracking-[0.16em] text-white/80"><span className="text-[#c9a96e]">02</span> Fit</span>
+                  <span className="rounded-full border border-white/15 bg-white/5 px-3.5 py-1.5 font-mono text-[11px] uppercase tracking-[0.16em] text-white/80"><span className="text-[#c9a96e]">03</span> Construction</span>
+                  <span className="rounded-full border border-white/15 bg-white/5 px-3.5 py-1.5 font-mono text-[11px] uppercase tracking-[0.16em] text-white/80"><span className="text-[#c9a96e]">04</span> Finishing</span>
+                </div>
+              </div>
+            </div>
+            <div className={heroStyles.disclaimer}>
+              Illustrative image · not a Fashion Knits facility photograph
             </div>
           </div>
-        </div>
-      </section>
+        </section>
 
       <section id="quality-approach" aria-labelledby="quality-inputs-title" className="scroll-mt-24 px-5 py-20 sm:px-8 sm:py-24 lg:px-16 lg:py-32">
         <div className="mx-auto max-w-[92rem]">

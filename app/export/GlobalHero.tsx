@@ -6,6 +6,8 @@ import { ArrowDown, ArrowRight } from 'lucide-react';
 import { motion, useReducedMotion, useScroll, useTransform } from 'motion/react';
 import { useRef } from 'react';
 import styles from './GlobalExperience.module.css';
+import { EXPORT_STATUS } from './ExportStatusData';
+import { ExportStatusStars } from './ExportStatusStars';
 
 export function GlobalHero() {
   const heroRef = useRef<HTMLElement>(null);
@@ -104,8 +106,14 @@ export function GlobalHero() {
         </div>
 
         <div className={styles.heroFoot}>
-          <span>From Tiruppur, India</span>
-          <span>Export coordination · freight · global markets</span>
+          <span className={styles.heroMetaLeft}>From Tiruppur, India</span>
+          <a className={styles.heroStatusChip} href="#export-status">
+            <ExportStatusStars
+              className={styles.heroStatusStars}
+              starClassName={styles.heroStatusStar}
+            />
+            <span>{EXPORT_STATUS.title}</span>
+          </a>
           <span className={styles.heroCoordinates}>11° N&nbsp; 77° E</span>
         </div>
       </div>

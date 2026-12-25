@@ -1601,17 +1601,8 @@ button, a {
   filter: blur(15px);
 }
 
-.products-rack-sticky-frame {
-  position: sticky;
-  left: 0;
-  width: 100%;
-  height: var(--products-stage-height, 440px);
-  margin-bottom: calc(0px - var(--products-stage-height, 440px));
-  pointer-events: none;
-}
-
 .products-rack-upright {
-  top: calc(var(--hook-offset, 18px) + 12px);
+  top: var(--rod-y, 48px);
   bottom: 14px;
   width: 13px;
   border: 1px solid rgba(74, 54, 25, .38);
@@ -1771,32 +1762,27 @@ button, a {
 
 /* Garment button focus ring: gold, pill-shaped */
 .products-garment-btn {
-  position: relative;
-  top: calc(-1 * var(--hook-offset, 18px));
-}
-
-/* Clip hangers need a little extra room below the rail for their clamp bar. */
-.products-garment-btn#mens-shorts-joggers {
-  top: 0;
-}
-
-.products-garment-btn#kids-shorts {
-  top: -8px;
+  position: absolute;
+  inset: 0;
+  display: block;
+  width: 100%;
+  height: 100%;
+  padding: 0;
+  border: 0;
+  background: transparent;
+  color: inherit;
+  cursor: pointer;
+  text-align: initial;
 }
 
 .products-garment-btn:focus-visible {
   outline: 2px solid var(--accent);
   outline-offset: 4px;
-  border-radius: 999px;
+  border-radius: 9px;
 }
 
-.products-garment-img {
-  object-position: top center;
-}
-
-/* Stage: fixed height, holds rail + garments */
+/* Fixed stage height keeps every category on the same rack baseline. */
 .products-stage {
-  --hook-offset: 18px;
   --products-stage-height: 440px;
   height: var(--products-stage-height);
 }
@@ -1805,19 +1791,21 @@ button, a {
   height: 100%;
 }
 
-.products-stage-inner {
+.products-stage-inner,
+.rack-stage {
   position: relative;
   z-index: 2;
   height: 100%;
   width: 100%;
-  perspective: 1100px;
-  transform-style: preserve-3d;
+  min-width: 600px;
+  isolation: isolate;
+  --rod-y: 48px;
 }
 
 .products-rail {
   left: 0;
   right: 0;
-  top: var(--hook-offset, 18px);
+  top: calc(var(--rod-y) - 5px);
   height: 10px;
   border-radius: 999px;
 }
@@ -1825,151 +1813,180 @@ button, a {
 .products-rail-shadow {
   left: 0;
   right: 0;
-  top: var(--hook-offset, 18px);
-  height: 10px;
+  top: calc(var(--rod-y) + 7px);
+  height: 8px;
   border-radius: 999px;
 }
 
-.products-flange-left {
-  left: 0;
-  top: calc(var(--hook-offset, 18px) + 5px);
-  transform: translate(-50%, -50%);
-}
-
-.products-flange-right {
-  left: 100%;
-  top: calc(var(--hook-offset, 18px) + 5px);
-  transform: translate(-50%, -50%);
+.products-rack-track {
+  top: 0;
+  right: 4%;
+  bottom: 0;
+  left: 4%;
 }
 
 .products-garments-row {
   width: 100%;
-  height: 440px;
-  box-sizing: border-box;
-  padding-left: 6%;
-  padding-right: 6%;
-  justify-content: center;
+  height: 100%;
   transform-style: preserve-3d;
 }
 
 .products-garment-cell {
-  width: calc(100% / var(--item-count, 5));
-  flex: 0 0 calc(100% / var(--item-count, 5));
-  height: 440px;
+  position: absolute;
+  top: 0;
+  height: 100%;
   transform-style: preserve-3d;
 }
 
-.products-garment-image-wrap {
-  height: 360px;
-  transform-style: preserve-3d;
+.products-garment-anchor {
+  position: absolute;
+  display: block;
+  z-index: 2;
+  transform-origin: top left;
 }
 
-.products-spotlight-row {
+.products-garment-motion {
+  display: block;
   width: 100%;
-  box-sizing: border-box;
-  padding-left: 6%;
-  padding-right: 6%;
+  height: auto;
+}
+
+.products-garment-img {
+  display: block;
+  width: 100%;
+  height: auto;
+  max-width: none;
+}
+
+.products-garment-label-container {
+  position: absolute;
+  z-index: 4;
+  right: 5%;
+  bottom: 0;
+  left: 5%;
+  display: flex;
+  height: 44px;
+  flex-direction: column;
+  align-items: center;
   justify-content: center;
 }
 
+.products-garment-label {
+  display: -webkit-box;
+  overflow: hidden;
+  font-family: var(--font-inter);
+  font-size: 11px;
+  line-height: 1.25;
+  letter-spacing: .16em;
+  text-align: center;
+  text-transform: uppercase;
+  text-wrap: balance;
+  -webkit-box-orient: vertical;
+  -webkit-line-clamp: 2;
+}
+
+.products-garment-selection-line {
+  position: absolute;
+  bottom: -4px;
+  left: 50%;
+  width: 24px;
+  height: 1px;
+  transform: translateX(-50%);
+}
+
+.products-spotlight-track {
+  position: absolute;
+  top: 0;
+  right: 4%;
+  bottom: 0;
+  left: 4%;
+  display: flex;
+}
+
 .products-spotlight-cell {
-  width: calc(100% / var(--item-count, 5));
-  flex: 0 0 calc(100% / var(--item-count, 5));
+  width: 20%;
+  flex: 0 0 20%;
 }
 
-/* ---- Responsive Breakpoints (Phase 3) ---- */
-
-/* 1024px – 1279px: Rail inset 3%, garments scale 0.9 */
-@media (min-width: 1024px) and (max-width: 1279px) {
-  .products-rail,
-  .products-rail-shadow {
-    left: 3%;
-    right: 3%;
-  }
-
-  .products-flange-left {
-    left: 3%;
-  }
-
-  .products-flange-right {
-    left: 97%;
-  }
-
-  .products-garment-img {
-    scale: 0.9;
-    transform-origin: top center;
-  }
+.products-rack-debug-line {
+  position: absolute;
+  z-index: 20;
+  top: var(--rod-y);
+  right: 0;
+  left: 0;
+  height: 1px;
+  background: rgba(255, 55, 55, .95);
+  box-shadow: 0 0 0 1px rgba(255, 55, 55, .24);
+  pointer-events: none;
 }
 
-/* 768px – 1023px (Tablet): 3 items per row-width + peek, scrollable rail & garments */
+.products-rack-debug-crosshair {
+  position: absolute;
+  z-index: 21;
+  top: var(--rod-y);
+  left: 50%;
+  width: 11px;
+  height: 11px;
+  border: 1px solid #ff3838;
+  border-radius: 50%;
+  transform: translate(-50%, -50%);
+  pointer-events: none;
+}
+
+.products-rack-debug-crosshair::before,
+.products-rack-debug-crosshair::after {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  width: 15px;
+  height: 1px;
+  background: #ff3838;
+  content: '';
+  transform: translate(-50%, -50%);
+}
+
+.products-rack-debug-crosshair::after {
+  transform: translate(-50%, -50%) rotate(90deg);
+}
+
+.rack-stage[data-rack-debug="true"] .products-garment-anchor {
+  outline: 1px solid rgba(255, 55, 55, .9);
+}
+
+.rack-stage[data-rack-debug="true"] .products-rack-track {
+  box-shadow: 0 0 0 1px rgba(255, 55, 55, .65);
+}
+
+.rack-stage[data-rack-debug="true"] .products-rack-upright {
+  outline: 1px solid rgba(255, 55, 55, .75);
+}
+
+/* Rack height and shared rod line respond with the viewport. */
 @media (min-width: 768px) and (max-width: 1023px) {
   .products-stage {
     --products-stage-height: 400px;
   }
 
-  .products-scroll-container {
-    overflow-x: auto;
-    scroll-snap-type: x mandatory;
-    overscroll-behavior-x: contain;
-    -webkit-overflow-scrolling: touch;
-  }
-
   .products-stage-inner {
-    width: max-content;
-    min-width: 100%;
+    width: 152.2vw;
   }
 
-  .products-rail,
-  .products-rail-shadow {
-    left: 0;
-    right: 0;
-    width: 100%;
-  }
-
-  .products-flange-left {
-    left: 0;
-  }
-
-  .products-flange-right {
-    left: 100%;
-  }
-
-  .products-garments-row {
-    height: 400px;
-    width: max-content;
-    padding-left: 4%;
-    padding-right: 4%;
-  }
-
-  .products-garment-cell {
-    width: 28vw;
-    min-width: 28vw;
-    flex: 0 0 28vw;
-    height: 400px;
-    scroll-snap-align: start;
-  }
-
-  .products-garment-image-wrap {
-    height: 310px;
-  }
-
-  .products-spotlight-row {
-    width: max-content;
-    padding-left: 4%;
-    padding-right: 4%;
-  }
-
-  .products-spotlight-cell {
-    width: 28vw;
-    min-width: 28vw;
-    flex: 0 0 28vw;
+  .rack-stage {
+    --rod-y: 42px;
   }
 }
 
-/* <= 767px (Mobile): 62vw items, snap-center, rail spans full scroll width, pills tabs */
 @media (max-width: 767px) {
   .products-stage {
     --products-stage-height: 330px;
+  }
+
+  .products-stage-inner {
+    width: 337vw;
+  }
+
+  .rack-stage {
+    --rod-y: 38px;
   }
 
   .products-tabs-mask-wrapper {
@@ -1977,69 +1994,13 @@ button, a {
     -webkit-mask-image: linear-gradient(to right, transparent, #000 20px, #000 calc(100% - 20px), transparent);
   }
 
-  .products-scroll-container {
-    overflow-x: auto;
-    scroll-snap-type: x mandatory;
-    overscroll-behavior-x: contain;
-    -webkit-overflow-scrolling: touch;
-    padding-left: 0;
-    padding-right: 0;
-  }
-
-  .products-stage-inner {
-    width: max-content;
-    min-width: 100%;
-  }
-
-  .products-rail,
-  .products-rail-shadow {
-    left: 0;
-    right: 0;
-    width: 100%;
-  }
-
-  .products-flange-left {
-    left: 0;
-  }
-
-  .products-flange-right {
-    left: 100%;
-  }
-
-  .products-garments-row {
-    height: 330px;
-    width: max-content;
-    padding-left: 19vw;
-    padding-right: 19vw;
-  }
-
-  .products-garment-cell {
-    width: 62vw;
-    min-width: 62vw;
-    flex: 0 0 62vw;
-    height: 330px;
-    scroll-snap-align: center;
-  }
-
-  .products-garment-image-wrap {
-    height: 250px;
-  }
-
   .products-garment-label {
-    font-size: 10px !important;
-    letter-spacing: 0.12em !important;
+    font-size: 10px;
+    letter-spacing: .12em;
   }
 
-  .products-spotlight-row {
-    width: max-content;
-    padding-left: 19vw;
-    padding-right: 19vw;
-  }
-
-  .products-spotlight-cell {
-    width: 62vw;
-    min-width: 62vw;
-    flex: 0 0 62vw;
+  .products-rack-foot {
+    width: 76px;
   }
 }
 

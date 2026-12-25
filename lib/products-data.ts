@@ -1,3 +1,5 @@
+import generatedRackHooks from './rack-hook-anchors.generated.json';
+
 /** Original, buyer-led garment concepts for the Fashion Knits showroom. */
 
 export type GarmentAngle = 'front' | 'back' | 'left' | 'right' | 'detail';
@@ -16,6 +18,21 @@ export interface GarmentColorway {
   swatch: string;
 }
 
+export type RackHangerStyle = 'metal' | 'wood' | 'black-clip';
+
+export interface RackHookAnchor {
+  image: string;
+  naturalWidth: number;
+  naturalHeight: number;
+  aspect: number;
+  hookX: number;
+  hookY: number;
+  apexY: number;
+  curlHalfHeight: number;
+  hangerStyle: RackHangerStyle;
+  alphaThreshold: number;
+}
+
 export interface GarmentReference {
   id: string;
   category: string;
@@ -31,19 +48,16 @@ export interface GarmentReference {
   /** Raster front image used only in the homepage product detail viewer. */
   detailFrontImage?: string;
   scale?: number;
+  /** Hanger drawing used to pick the measured hook curl size. */
+  hangerStyle?: RackHangerStyle;
+  /** Optional normalized hook-point correction for image-specific fine tuning. */
+  hookOverride?: { x?: number; y?: number };
+  /** Generated natural image dimensions and alpha-measured hook point. */
+  rackHookAnchor?: RackHookAnchor;
   /** Optional complete homepage image with the garment and hanger integrated. */
   showcaseImage?: string;
   /** Keep catalogue-only concepts out of the homepage's five-piece hanging edit. */
   showInHomepageShowcase?: boolean;
-  /** Use the homepage image placement without adding a separate hanger overlay. */
-  showcaseArtOnly?: boolean;
-  showcaseFit?: {
-    scale?: number;
-    imageTop?: number;
-    imageWidth?: number;
-    showcaseImageTop?: number;
-    showcaseImageWidth?: number;
-  };
   /** Add a hanger graphic when the supplied front image has no hanger. */
   hasHanger?: boolean;
   isStyleConcept?: boolean;
@@ -74,7 +88,15 @@ function garment(
   item: Omit<GarmentReference, 'views'> & { frontImage: string },
 ): GarmentReference {
   const { frontImage, ...details } = item;
-  return { ...details, scale: details.scale ?? 1, isStyleConcept: true, views: { front: frontImage } };
+  const generated = (generatedRackHooks as Record<string, RackHookAnchor>)[details.id];
+  const rackHookAnchor = generated
+    ? {
+        ...generated,
+        hookX: details.hookOverride?.x ?? generated.hookX,
+        hookY: details.hookOverride?.y ?? generated.hookY,
+      }
+    : undefined;
+  return { ...details, rackHookAnchor, scale: details.scale ?? 1, isStyleConcept: true, views: { front: frontImage } };
 }
 
 export const AUDIENCE_COLLECTIONS: AudienceCollection[] = [
@@ -84,9 +106,10 @@ export const AUDIENCE_COLLECTIONS: AudienceCollection[] = [
     garments: [
       garment({
         id: 'mens-concept-minimal-logo-tee',
+        hangerStyle: 'metal',
         category: "Men's apparel",
         name: 'Compact jersey crew T-shirt',
-        description: 'A clean, slightly relaxed crew with a substantial-looking body, crisp rib neckline and quiet tonal finish. The blank surface is intentional so a buyer can set the artwork and label direction.',
+        description: 'A clean, slightly relaxed crew with a substantial-looking body, crisp rib neckline and quiet tonal finish, shown with a small white BOSS wordmark on the left chest.',
         construction: 'Set-in short sleeves, rib crew neck, straight hem and clean coverstitch finish.',
         designReference: references.bossKnit,
         frontImage: '/assets/products/trend-edit/mens-luxury-logo-tee-cutout.webp',
@@ -98,6 +121,7 @@ export const AUDIENCE_COLLECTIONS: AudienceCollection[] = [
       }),
       garment({
         id: 'mens-concept-art-graphic-tee',
+        hangerStyle: 'metal',
         category: "Men's apparel",
         name: 'Gallery print T-shirt',
         description: 'An easy ivory crew-neck designed as a canvas for a considered chest or back print. The reference artwork can be replaced with original buyer-supplied graphics.',
@@ -112,6 +136,7 @@ export const AUDIENCE_COLLECTIONS: AudienceCollection[] = [
       }),
       garment({
         id: 'mens-concept-half-zip-knit',
+        hangerStyle: 'metal',
         category: "Men's apparel",
         name: 'Fine-gauge half-zip knit',
         description: 'A softly structured pullover with a tall collar, short zip opening and understated rib framing. Designed as a refined layer over a tee or shirt.',
@@ -126,6 +151,7 @@ export const AUDIENCE_COLLECTIONS: AudienceCollection[] = [
       }),
       garment({
         id: 'mens-tshirts-polos',
+        hangerStyle: 'wood',
         category: "Men's apparel",
         name: 'BOSS-inspired navy piqué polo',
         description: 'A refined midnight navy cotton piqué polo with a crisp collar, clean three-button placket and understated white BOSS chest mark.',
@@ -138,6 +164,7 @@ export const AUDIENCE_COLLECTIONS: AudienceCollection[] = [
       }),
       garment({
         id: 'mens-hoodies-sweatshirts',
+        hangerStyle: 'wood',
         category: "Men's apparel",
         name: 'Structured fleece hoodie',
         description: 'A pared-back pullover hoodie with a confident, relaxed outline and room for a tonal or graphic treatment chosen by the buyer.',
@@ -151,6 +178,7 @@ export const AUDIENCE_COLLECTIONS: AudienceCollection[] = [
       }),
       garment({
         id: 'mens-shorts-joggers',
+        hangerStyle: 'black-clip',
         category: "Men's apparel",
         name: 'Knit joggers & shorts',
         description: 'An easy coordinated-bottom direction with a clean waistband and tapered jogger line; a matching short can be developed from the same visual brief.',
@@ -164,6 +192,7 @@ export const AUDIENCE_COLLECTIONS: AudienceCollection[] = [
       }),
       garment({
         id: 'mens-jackets-coats-jumpers',
+        hangerStyle: 'wood',
         category: "Men's apparel",
         name: 'Soft knit zip jacket',
         description: 'A compact zip-through layer that sits between a cardigan and light jacket, with a neat collar and clean vertical front line.',
@@ -177,6 +206,7 @@ export const AUDIENCE_COLLECTIONS: AudienceCollection[] = [
       }),
       garment({
         id: 'mens-sleepwear-lounge',
+        hangerStyle: 'wood',
         category: "Men's apparel",
         name: 'Relaxed lounge top',
         description: 'A soft, unstructured top with a calm crew neckline and an easy fit for a coordinated lounge program.',
@@ -196,6 +226,7 @@ export const AUDIENCE_COLLECTIONS: AudienceCollection[] = [
     garments: [
       garment({
         id: 'womens-cable-knit-cardigan',
+        hangerStyle: 'wood',
         category: "Women's apparel",
         name: 'Ivory cable-knit cardigan',
         description: 'A long-sleeve V-neck cardigan concept in an all-over cable texture, finished with contrast navy edging, gold-tone buttons and two front patch pockets.',
@@ -204,14 +235,14 @@ export const AUDIENCE_COLLECTIONS: AudienceCollection[] = [
         frontImage: '/assets/products/womens-cable-knit/ivory-cable-knit-polo-cardigan.webp',
         detailFrontImage: '/assets/products/detail-hanger/womens-cable-knit-cardigan.webp',
         hasHanger: false,
-        showcaseArtOnly: true,
-        showcaseFit: { scale: 1.02, imageTop: 26, imageWidth: 96, showcaseImageTop: 0, showcaseImageWidth: 100 },
+        scale: 1.02,
         fabricOptions: ['Cable-knit stitch direction · gauge to discuss', 'Textured knit direction · hand feel to discuss', 'Smooth body with cable-knit panels'],
         colorways: [{ name: 'Ivory & navy', swatch: '#e9e2d5' }, { name: 'Midnight', swatch: '#252b39' }, { name: 'Camel & ivory', swatch: '#ad9070' }],
         customizationOptions: ['Body length and ease', 'V-neck depth and edging', 'Button size and finish', 'Pocket shape and placement', 'Contrast tipping', 'Labels and trims'],
       }),
       garment({
         id: 'womens-cream-navy-striped-cable-polo',
+        hangerStyle: 'wood',
         category: "Women's apparel",
         name: 'Cream and navy striped cable-knit polo',
         description: 'A short-sleeve cream polo concept with broad navy bands across the body and sleeves. Its relaxed straight outline and cable texture give the colour blocking a tactile finish.',
@@ -220,14 +251,14 @@ export const AUDIENCE_COLLECTIONS: AudienceCollection[] = [
         frontImage: '/assets/products/womens-cable-knit/cream-navy-striped-cable-knit-polo.webp',
         detailFrontImage: '/assets/products/detail-hanger/womens-cream-navy-striped-cable-polo.webp',
         hasHanger: false,
-        showcaseArtOnly: true,
-        showcaseFit: { scale: 1.02, imageTop: 26, imageWidth: 100, showcaseImageTop: 0, showcaseImageWidth: 100 },
+        scale: 1.02,
         fabricOptions: ['Cable-knit stitch direction · gauge to discuss', 'Textured knit direction · stitch scale to discuss', 'Smooth knit direction with cable-knit panels'],
         colorways: [{ name: 'Cream & navy', swatch: '#e9e2d5' }, { name: 'Forest & cream', swatch: '#51604e' }, { name: 'Cocoa & oat', swatch: '#796252' }],
         customizationOptions: ['Body ease and length', 'Stripe width and placement', 'Collar and placket finish', 'Sleeve length and cuff', 'Colour palette', 'Labels and trims'],
       }),
       garment({
         id: 'womens-cream-cable-polo-navy-tipping',
+        hangerStyle: 'wood',
         category: "Women's apparel",
         name: 'Cream cable-knit polo with navy tipping',
         description: 'A short-sleeve, gently shaped polo concept in cream cable knit with slim navy collar and cuff stripes, a tipped hem and gold-tone buttons.',
@@ -236,14 +267,14 @@ export const AUDIENCE_COLLECTIONS: AudienceCollection[] = [
         frontImage: '/assets/products/womens-cable-knit/cream-cable-knit-polo-navy-tipping.webp',
         detailFrontImage: '/assets/products/detail-hanger/womens-cream-cable-polo-navy-tipping.webp',
         hasHanger: false,
-        showcaseArtOnly: true,
-        showcaseFit: { scale: 1.07, imageTop: 26, imageWidth: 91, showcaseImageTop: 0, showcaseImageWidth: 94 },
+        scale: 1.07,
         fabricOptions: ['Fine cable-knit stitch direction · gauge to discuss', 'Textured knit direction · hand feel to discuss', 'Smooth knit direction with cable-knit panels'],
         colorways: [{ name: 'Cream & navy', swatch: '#e9e2d5' }, { name: 'Rose & cream', swatch: '#c99593' }, { name: 'Navy & ivory', swatch: '#3b4558' }],
         customizationOptions: ['Body shaping and length', 'Stripe width and placement', 'Collar and placket finish', 'Button finish', 'Colour palette', 'Labels and trims'],
       }),
       garment({
         id: 'womens-navy-cable-polo-gold-buttons',
+        hangerStyle: 'wood',
         category: "Women's apparel",
         name: 'Navy cable-knit polo with gold-tone buttons',
         description: 'A short-sleeve polo concept in solid deep navy cable knit, with a clean collar, gold-tone placket buttons and a small contrasting chest motif in the supplied visual.',
@@ -252,14 +283,14 @@ export const AUDIENCE_COLLECTIONS: AudienceCollection[] = [
         frontImage: '/assets/products/womens-cable-knit/navy-cable-knit-polo-gold-buttons.webp',
         detailFrontImage: '/assets/products/detail-hanger/womens-navy-cable-polo-gold-buttons.webp',
         hasHanger: false,
-        showcaseArtOnly: true,
-        showcaseFit: { scale: 1.07, imageTop: 26, imageWidth: 92, showcaseImageTop: 0, showcaseImageWidth: 94 },
+        scale: 1.07,
         fabricOptions: ['Cable-knit stitch direction · gauge to discuss', 'Textured knit direction · stitch scale to discuss', 'Smooth knit direction with cable-knit panels'],
         colorways: [{ name: 'Deep navy', swatch: '#202739' }, { name: 'Forest green', swatch: '#33453d' }, { name: 'Oat', swatch: '#d7cbb8' }],
         customizationOptions: ['Body ease and length', 'Collar and placket finish', 'Button size and finish', 'Chest motif or buyer artwork', 'Colour palette', 'Labels and trims'],
       }),
       garment({
         id: 'womens-navy-ivory-block-stripe-cable-polo',
+        hangerStyle: 'wood',
         category: "Women's apparel",
         name: 'Navy and ivory colour-block cable-knit polo',
         description: 'A short-sleeve polo concept that pairs a navy yoke and broad body bands with an ivory cable-knit centre stripe for a high-contrast, collegiate look.',
@@ -268,8 +299,7 @@ export const AUDIENCE_COLLECTIONS: AudienceCollection[] = [
         frontImage: '/assets/products/womens-cable-knit/navy-ivory-block-stripe-cable-knit-polo.webp',
         detailFrontImage: '/assets/products/detail-hanger/womens-navy-ivory-block-stripe-cable-polo.webp',
         hasHanger: false,
-        showcaseArtOnly: true,
-        showcaseFit: { scale: 1.01, imageTop: 26, imageWidth: 100, showcaseImageTop: 0, showcaseImageWidth: 100 },
+        scale: 1.01,
         fabricOptions: ['Cable-knit stitch direction · gauge to discuss', 'Textured knit direction · stitch scale to discuss', 'Smooth knit direction with cable-knit panels'],
         colorways: [{ name: 'Navy & ivory', swatch: '#293044' }, { name: 'Forest & cream', swatch: '#44564b' }, { name: 'Burgundy & oat', swatch: '#704448' }],
         customizationOptions: ['Body ease and length', 'Colour-block layout', 'Stripe width and placement', 'Collar and placket finish', 'Colour palette', 'Labels and trims'],
@@ -342,6 +372,7 @@ export const AUDIENCE_COLLECTIONS: AudienceCollection[] = [
     garments: [
       garment({
         id: 'kids-concept-rugby-top',
+        hangerStyle: 'wood',
         category: "Kids' apparel",
         name: 'Colour-block rugby top',
         description: 'An energetic long-sleeve top with a classic collar and broad, balanced colour blocking, scaled for a contemporary kidswear range.',
@@ -356,6 +387,7 @@ export const AUDIENCE_COLLECTIONS: AudienceCollection[] = [
       }),
       garment({
         id: 'kids-tshirts',
+        hangerStyle: 'wood',
         category: "Kids' apparel",
         name: 'Everyday graphic T-shirt',
         description: 'A comfortable short-sleeve tee with a simple crew shape and a clean front for a small motif, playful print or buyer artwork.',
@@ -370,6 +402,7 @@ export const AUDIENCE_COLLECTIONS: AudienceCollection[] = [
       }),
       garment({
         id: 'kids-shorts',
+        hangerStyle: 'black-clip',
         category: "Kids' apparel",
         name: 'Pull-on knit shorts',
         description: 'A practical pull-on short with a relaxed leg and clean finish, designed to coordinate with tees, polos or a matching top.',
@@ -382,6 +415,7 @@ export const AUDIENCE_COLLECTIONS: AudienceCollection[] = [
       }),
       garment({
         id: 'kids-sweaters-pullovers',
+        hangerStyle: 'wood',
         category: "Kids' apparel",
         name: 'Soft crew-neck sweater',
         description: 'A cosy crew pullover with a straightforward silhouette and room for a considered stitch, stripe or small motif detail.',
@@ -396,6 +430,7 @@ export const AUDIENCE_COLLECTIONS: AudienceCollection[] = [
       }),
       garment({
         id: 'kids-sets',
+        hangerStyle: 'wood',
         category: "Kids' apparel",
         name: 'Coordinated tee & short set',
         description: 'A considered two-piece set that pairs a simple top with a matching pull-on short, with colour and trim designed as one story.',
@@ -416,6 +451,7 @@ export const AUDIENCE_COLLECTIONS: AudienceCollection[] = [
     garments: [
       garment({
         id: 'baby-concept-striped-romper',
+        hangerStyle: 'wood',
         category: 'Babies & toddler',
         name: 'Striped rib-knit romper',
         description: 'A soft-looking short-sleeve one-piece in a gentle stripe, with a comfortable infant silhouette and practical lower opening.',
@@ -429,6 +465,7 @@ export const AUDIENCE_COLLECTIONS: AudienceCollection[] = [
       }),
       garment({
         id: 'baby-tshirts',
+        hangerStyle: 'wood',
         category: 'Babies & toddler',
         name: 'Soft baby tops',
         description: 'A gentle short-sleeve top concept with a smooth hand-feel direction, easy proportions and a clean neckline for comfortable layering.',
@@ -442,6 +479,7 @@ export const AUDIENCE_COLLECTIONS: AudienceCollection[] = [
       }),
       garment({
         id: 'baby-rompers-onesies',
+        hangerStyle: 'black-clip',
         category: 'Babies & toddler',
         name: 'Everyday snap-front romper',
         description: 'A practical one-piece with a simple upper body and room for comfortable movement, intended for a buyer-defined print or subtle trim.',
@@ -455,6 +493,7 @@ export const AUDIENCE_COLLECTIONS: AudienceCollection[] = [
       }),
       garment({
         id: 'baby-dresses-frocks',
+        hangerStyle: 'wood',
         category: 'Babies & toddler',
         name: 'Soft baby dress',
         description: 'A sweet, uncomplicated dress direction with a softly gathered skirt and gentle proportions for babies and toddlers.',
@@ -469,6 +508,7 @@ export const AUDIENCE_COLLECTIONS: AudienceCollection[] = [
       }),
       garment({
         id: 'baby-pajamas',
+        hangerStyle: 'wood',
         category: 'Babies & toddler',
         name: 'Footed sleepsuit',
         description: 'A calm sleepwear direction with a full-length infant shape and soft surface, suitable for buyer-selected colour blocking or a small all-over print.',

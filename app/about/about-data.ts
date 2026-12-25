@@ -10,13 +10,13 @@ export type AboutFact = {
 export const ABOUT_FACTS: AboutFact[] = [
   {
     value: '1990',
-    label: 'Fashion Knits in Tiruppur',
-    sub: 'Company history · Tiruppur',
-    verified: false,
+    label: 'Established',
+    sub: 'Knitted and woven garment making',
+    verified: true,
   },
   {
     value: String(COMPANY_LOCATIONS.length).padStart(2, '0'),
-    label: 'Listed Tiruppur locations',
+    label: 'Locations',
     sub: 'Head Office & Unit 2 · Unit 1 · Unit 3',
     verified: false,
   },
@@ -56,8 +56,9 @@ export const ABOUT_LOCATION_DETAILS: Record<string, { role: string; photo: strin
 
 // Email is already published in the shared Footer and Contact section. No site phone is published there.
 export const ABOUT_SITE_CONTACT = {
-  phone: '',
+  phone: '{PHONE}',
   email: 'raviramu@fashionknits.net',
+  generalEmail: '{GENERAL_EMAIL}',
 };
 
 // No shared route constants exist in this project; these match the existing site navigation routes.

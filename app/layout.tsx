@@ -4,6 +4,7 @@ import { SpeedInsights } from "@vercel/speed-insights/next";
 import './globals.css';
 import Navbar from '@/components/navigation/Navbar';
 import { ScrollProgress } from '@/components/ui/ScrollProgress';
+import { ScrollToTop } from '@/components/ui/ScrollToTop';
 
 export const viewport: Viewport = {
   themeColor: '#1a1a1a',
@@ -51,6 +52,7 @@ export default function RootLayout({
   return (
     <html lang="en" data-scroll-behavior="smooth">
       <body className="min-h-screen bg-off-white text-charcoal font-sans selection:bg-accent selection:text-charcoal antialiased overflow-x-hidden">
+        <ScrollToTop />
         <ScrollProgress />
         <Navbar />
         <main className="relative flex flex-col w-full">{children}</main>

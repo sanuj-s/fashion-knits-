@@ -32,6 +32,7 @@ const INITIAL_FORM = {
   email: '',
   phone: '',
   country: '',
+  freightMode: '',
   productInterest: 'T-Shirts',
   targetQuantity: '',
   message: '',
@@ -69,13 +70,19 @@ export function Contact({
   context = 'general',
   initialProductInterest,
   initialGarment,
+  initialCountry,
+  initialFreightMode,
 }: {
   context?: 'general' | 'export';
   initialProductInterest?: string;
   initialGarment?: SelectedGarmentContext;
+  initialCountry?: string;
+  initialFreightMode?: string;
 }) {
   const [formData, setFormData] = useState(() => ({
     ...INITIAL_FORM,
+    country: initialCountry ?? '',
+    freightMode: initialFreightMode === 'sea' || initialFreightMode === 'air' ? initialFreightMode : '',
     productInterest: normalizeProductInterest(initialProductInterest) ?? INITIAL_FORM.productInterest,
     message: formatSelectedGarmentDetails(initialGarment),
   }));
@@ -114,6 +121,7 @@ export function Contact({
       `Company: ${formData.company}`,
       `Email: ${formData.email}`,
       `${context === 'export' ? 'Destination country' : 'Country'}: ${formData.country}`,
+      `Preferred freight mode: ${formData.freightMode || 'Not specified'}`,
       `Phone: ${formData.phone}`,
       `Product: ${formData.productInterest}`,
       `Estimated quantity: ${formData.targetQuantity}`,
@@ -227,6 +235,7 @@ export function Contact({
                   <div><label htmlFor="contact-email" className={labelClassName}>Work email *</label><input id="contact-email" name="email" type="email" required autoComplete="email" maxLength={254} value={formData.email} onChange={(event) => setFormData((prev) => ({ ...prev, email: event.target.value }))} className={inputClassName} placeholder="you@company.com" /></div>
                   <div><label htmlFor="contact-country" className={labelClassName}>{context === 'export' ? 'Destination country *' : 'Country *'}</label><input id="contact-country" name="country" required autoComplete="country-name" maxLength={100} value={formData.country} onChange={(event) => setFormData((prev) => ({ ...prev, country: event.target.value }))} className={inputClassName} placeholder={context === 'export' ? 'Destination country' : 'Country'} /></div>
                 </div>
+                {context === 'export' && <div><label htmlFor="contact-freight-mode" className={labelClassName}>Preferred freight mode</label><select id="contact-freight-mode" name="freightMode" value={formData.freightMode} onChange={(event) => setFormData((prev) => ({ ...prev, freightMode: event.target.value }))} className={inputClassName}><option value="">Not specified</option><option value="sea">Sea freight</option><option value="air">Air freight</option></select></div>}
                 <div className="grid gap-4 sm:grid-cols-2">
                     <div><label htmlFor="contact-product" className={labelClassName}>Product interest</label><select id="contact-product" name="productInterest" value={formData.productInterest} onChange={(event) => setFormData((prev) => ({ ...prev, productInterest: event.target.value }))} className={inputClassName}>{PRODUCT_INTEREST_OPTIONS.map((product) => <option key={product}>{product}</option>)}</select></div>
                   <div><label htmlFor="contact-quantity" className={labelClassName}>Estimated quantity</label><input id="contact-quantity" name="targetQuantity" value={formData.targetQuantity} onChange={(event) => setFormData((prev) => ({ ...prev, targetQuantity: event.target.value }))} maxLength={100} className={inputClassName} placeholder="If known" /></div>

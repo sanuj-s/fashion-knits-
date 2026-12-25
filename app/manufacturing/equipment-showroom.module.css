@@ -393,13 +393,13 @@
   position: absolute;
   z-index: 1;
   inset: 0;
-  background: linear-gradient(90deg, rgba(13, 13, 12, 0.62), rgba(13, 13, 12, 0.25) 54%, rgba(13, 13, 12, 0.08)), linear-gradient(0deg, rgba(13, 13, 12, 0.24), transparent 38%);
+  background: linear-gradient(90deg, rgba(13, 13, 12, 0.16), rgba(13, 13, 12, 0.04) 54%, transparent), linear-gradient(0deg, rgba(13, 13, 12, 0.08), transparent 38%);
   content: '';
   pointer-events: none;
 }
 
 .machineImage {
-  object-fit: cover;
+  object-fit: contain;
   object-position: center;
 }
 

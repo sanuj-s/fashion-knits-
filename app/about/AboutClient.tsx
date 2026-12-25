@@ -1,9 +1,9 @@
 import Image from 'next/image';
 import Link from 'next/link';
-import { ArrowRight, ArrowUpRight, ChevronDown, MapPin } from 'lucide-react';
+import { ArrowRight, ArrowUpRight, ChevronDown } from 'lucide-react';
 import { COMPANY_LOCATIONS, EQUIPMENT_ITEMS } from '@/src/data/company-content';
-import { ABOUT_FACTS, ABOUT_LOCATION_DETAILS, ABOUT_SITE_CONTACT } from './about-data';
-import { leadership, MD_NOTE, PUBLIC_APPOINTMENTS } from './leadership-content';
+import { ABOUT_FACTS, ABOUT_SITE_CONTACT } from './about-data';
+import { leadership, MD_NOTE, PUBLIC_APPOINTMENTS, MD_FULL_NAME } from './leadership-content';
 import {
   AboutDrawLine,
   AboutHeroDot,
@@ -26,64 +26,38 @@ import {
   aboutBuyersAreReady,
   aboutQualityIsReady,
 } from './AboutSupplementalSections';
+import FactoryGallery from './FactoryGallery';
 import styles from './about.module.css';
-
-const SHOW_REVIEW = true;
 
 const HERO_IMAGE = {
   src: '/assets/facilities/angeripalayam-hq-exterior-enhanced.webp',
-  aiEnhanced: true,
 };
 
 const LEADERSHIP_IMAGE = {
-  src: '/assets/images/leadership/ramu-raj.jpeg',
-  alt: 'Ramu, Managing Director of Fashion Knits',
-  aiEnhanced: false,
-};
-
-const LOCATION_MEDIA: Record<string, { src: string; alt: string; aiEnhanced: boolean }> = {
-  'Head Office & Unit 2': {
-    src: '/assets/facilities/angeripalayam-hq-exterior-enhanced.webp',
-    alt: 'AI-enhanced visual reference of the Fashion Knits Head Office and Unit 2 exterior in Angeripalayam, Tiruppur',
-    aiEnhanced: true,
-  },
-  'Unit 1': {
-    src: '/assets/facilities/netaji-factory-exterior-enhanced.webp',
-    alt: 'AI-enhanced visual reference of the Fashion Knits Unit 1 exterior at Netaji Apparel Park',
-    aiEnhanced: true,
-  },
+  src: '/assets/images/leadership/ramu-raj-enhanced.jpeg',
+  alt: `${MD_FULL_NAME}, Managing Director of Fashion Knits`,
 };
 
 const FEATURED_EQUIPMENT = [
   {
     number: '01',
-    title: 'Pattern & cutting',
+    title: 'Pattern & Cutting',
     item: EQUIPMENT_ITEMS[0],
-    detail: 'The company equipment list includes Lectra and Bullmer E80 fully automatic cutting machines.',
-    aiEnhanced: false,
-    cutout: false,
+    detail: 'Fashion Knits uses Lectra and Bullmer E80 fully automatic cutting machines.',
   },
   {
     number: '02',
     title: 'Printing',
-    item: EQUIPMENT_ITEMS[2],
-    detail: 'The equipment list includes Kornit, M&R and Sportsman printing machines.',
-    aiEnhanced: false,
-    cutout: true,
+    item: EQUIPMENT_ITEMS[6],
+    detail: 'M&R Alpha 8 Oval printing machine.',
   },
   {
     number: '03',
     title: 'Embroidery',
-    item: EQUIPMENT_ITEMS[6],
-    detail: 'Barudan and Tajima embroidery machines are listed among the company’s equipment.',
-    aiEnhanced: false,
-    cutout: true,
+    item: EQUIPMENT_ITEMS[8],
+    detail: 'Tajima embroidery machine.',
   },
 ] as const;
-
-function ReviewTag() {
-  return <span className={styles.reviewTag}>REVIEW</span>;
-}
 
 const contactItems = [
   {
@@ -118,36 +92,41 @@ const siteContactItems = [
   {
     label: 'Phone',
     value: ABOUT_SITE_CONTACT.phone,
-    href: ABOUT_SITE_CONTACT.phone
-      ? `tel:${ABOUT_SITE_CONTACT.phone.replace(/[^\d+]/g, '')}`
-      : undefined,
+    href: `tel:${ABOUT_SITE_CONTACT.phone}`,
+  },
+  {
+    label: 'WhatsApp',
+    value: ABOUT_SITE_CONTACT.phone,
+    href: `https://wa.me/${ABOUT_SITE_CONTACT.phone}`,
   },
   {
     label: 'Email',
     value: ABOUT_SITE_CONTACT.email,
-    href: ABOUT_SITE_CONTACT.email
-      ? `mailto:${ABOUT_SITE_CONTACT.email}`
-      : undefined,
+    href: `mailto:${ABOUT_SITE_CONTACT.email}`,
   },
-].filter((item) => item.value);
+  {
+    label: 'General email',
+    value: ABOUT_SITE_CONTACT.generalEmail,
+    href: `mailto:${ABOUT_SITE_CONTACT.generalEmail}`,
+  },
+];
 
-const visibleAppointments = PUBLIC_APPOINTMENTS.filter((appointment) => SHOW_REVIEW || appointment.verified);
-const showRolesStrip = SHOW_REVIEW || visibleAppointments.length > 0;
-const showMdNote = SHOW_REVIEW || MD_NOTE.reviewStatus === 'approved';
+const visibleAppointments = PUBLIC_APPOINTMENTS;
+const showRolesStrip = visibleAppointments.length > 0;
 const showCtaSeam = aboutBuyersAreReady || !aboutQualityIsReady;
 
 export function AboutClient() {
   return (
     <div className="bg-warm-white text-charcoal">
       <section id="hero" className={`relative isolate overflow-hidden bg-charcoal px-5 pb-6 pt-8 text-off-white sm:px-8 sm:pb-8 sm:pt-10 lg:px-16 lg:pb-10 lg:pt-12 ${styles.heroSection}`}>
-        <div aria-hidden="true" className={styles.heroImage}>
+        <div className={styles.heroImage}>
           <Image
             src={HERO_IMAGE.src}
-            alt=""
+            alt="Fashion Knits headquarters in Tiruppur, with blue glass windows and the main factory entrance"
             fill
-            loading="eager"
+            priority
             sizes="100vw"
-            className="object-cover object-[64%_center]"
+            className="object-cover"
           />
         </div>
         <div aria-hidden="true" className={styles.heroScrim} />
@@ -159,9 +138,6 @@ export function AboutClient() {
               <span aria-hidden="true" className="text-white/50">/</span>
               <span aria-current="page" className="text-white/90">About</span>
             </nav>
-            {HERO_IMAGE.aiEnhanced && (
-              <span className={styles.aiTag}>AI-enhanced visual reference</span>
-            )}
           </div>
 
           <div className={styles.heroContent}>
@@ -170,12 +146,12 @@ export function AboutClient() {
                 <AboutHeroEntry>
                   <p className="flex items-center gap-3 text-[10px] font-semibold uppercase tracking-[0.2em] text-accent sm:text-xs">
                     <span aria-hidden="true" className="h-px w-8 bg-accent" />
-                    Apparel manufacturing · Tiruppur, India
+                    APPAREL MANUFACTURING · TIRUPPUR, INDIA
                   </p>
                 </AboutHeroEntry>
-                <h1 className="mt-6 max-w-2xl text-[clamp(3.8rem,9.5vw,8.5rem)] font-semibold leading-[1.04] tracking-[-0.03em] text-white">
+                <h1 className={`${styles.heroTitle} mt-6 max-w-2xl font-semibold leading-[1.04] tracking-[-0.03em] text-white`}>
                   <span className="block overflow-hidden"><AboutHeroWord delay={0.08}>Fashion</AboutHeroWord></span>
-                  <span className="block overflow-hidden"><AboutHeroWord delay={0.16}>Knits</AboutHeroWord><span className="text-accent"><AboutHeroDot /></span></span>
+                  <span className="block overflow-hidden"><AboutHeroWord delay={0.16}>Knits</AboutHeroWord><span className="text-[#c9a96e]"><AboutHeroDot /></span></span>
                 </h1>
                 <p className="mt-7 max-w-xl font-serif text-[clamp(1.5rem,3vw,2.5rem)] leading-tight text-[#d8c18f]">
                   Garment making, grounded in Tiruppur.
@@ -184,37 +160,39 @@ export function AboutClient() {
                   Since 1990, Fashion Knits has made knitted and woven garments for men, women, children, toddlers and newborns.
                 </p>
                 <Link href="#manufacturing" className={`${styles.heroCta} mt-8 inline-flex min-h-12 items-center gap-3 border border-white/45 px-5 text-[10px] font-bold uppercase tracking-[0.13em] text-white hover:border-accent hover:bg-accent hover:text-charcoal`}>
-                  Explore our capabilities <ArrowRight aria-hidden="true" className="h-4 w-4" />
+                  EXPLORE OUR CAPABILITIES <ArrowRight aria-hidden="true" className="h-4 w-4" />
                 </Link>
               </div>
             </div>
           </div>
 
           <div className={styles.heroFooter}>
-            <span>Head Office &amp; Unit 2 · Angeripalayam</span>
-            <span>{HERO_IMAGE.aiEnhanced ? 'Exterior visualization, not documentary photography · ' : ''}Tiruppur · Tamil Nadu</span>
+            <span>TIRUPPUR, INDIA</span>
+            <span>MANUFACTURING FACILITIES</span>
           </div>
         </div>
       </section>
 
       <AboutProofStrip facts={ABOUT_FACTS} />
 
+      <FactoryGallery />
+
       <section id="story" aria-labelledby="company-story-title" className="overflow-hidden bg-warm-white px-5 py-16 sm:px-8 sm:py-20 lg:px-16 lg:py-28">
         <div className="mx-auto grid max-w-[90rem] items-center gap-10 md:grid-cols-12 md:gap-12 lg:gap-16">
           <AboutReveal amount={0.3} className="relative md:col-span-6">
-            <p className="mb-5 text-[10px] font-semibold uppercase tracking-[0.18em] text-[#907348]">Company story · Tiruppur</p>
+            <p className="mb-5 text-[10px] font-semibold uppercase tracking-[0.18em] text-[#907348]">Company story</p>
             <AboutStoryYear className="font-serif text-[clamp(6rem,15vw,13rem)] font-medium leading-[1.04] tracking-[-0.03em] text-[#d1c8b8]">1990</AboutStoryYear>
-            <h2 id="company-story-title" className="mt-9 max-w-xl text-[clamp(2.25rem,4.8vw,4.3rem)] font-semibold leading-[1.04] tracking-[-0.03em]">Fashion Knits, rooted in Tiruppur.</h2>
+            <h2 id="company-story-title" className="mt-9 max-w-xl text-[clamp(2.25rem,4.8vw,4.3rem)] font-semibold leading-[1.04] tracking-[-0.03em]">Fashion Knits, built on craft.</h2>
             <div aria-hidden="true" className={`${styles.storyRule} mt-8 h-px w-full max-w-md bg-charcoal/18`} />
           </AboutReveal>
           <AboutReveal delay={0.1} amount={0.3} className="md:col-span-6 md:pt-10">
             <p className="max-w-2xl text-base leading-7 text-charcoal/75 sm:text-lg sm:leading-8">
-              Fashion Knits is a Tiruppur-based maker of knitted and woven garments for men, women, children, toddlers and newborns. The company dates its presence in Tiruppur to 1990.
+              Since 1990, Fashion Knits has made knitted and woven garments for men, women, children, toddlers and newborns.
             </p>
             <p className="mt-5 max-w-2xl text-sm leading-7 text-charcoal/60 sm:text-base sm:leading-8">
-              Its published locations include the Head Office &amp; Unit 2 in Angeripalayam, Unit 1 at Netaji Apparel Park, and Unit 3 on P.N. Road.
+              The company operates from its Head Office &amp; Unit 2 in Angeripalayam, Unit 1 at Netaji Apparel Park, and Unit 3 on P.N. Road.
             </p>
-            <p className="mt-7 text-[10px] font-semibold uppercase tracking-[0.14em] text-[#907348]">Knitted &amp; woven apparel · Tiruppur, Tamil Nadu</p>
+            <p className="mt-7 text-[10px] font-semibold uppercase tracking-[0.14em] text-[#907348]">Knitted &amp; woven apparel · India</p>
           </AboutReveal>
         </div>
       </section>
@@ -237,7 +215,7 @@ export function AboutClient() {
                   />
                   <span aria-hidden="true" className={styles.portraitLine} />
                 </div>
-                <figcaption className={`${styles.portraitCaption} flex items-center justify-between border-b border-white/20 py-3 text-[9px] font-mono uppercase tracking-[0.15em] text-white/48 sm:text-[10px]`}>
+                <figcaption className={`${styles.portraitCaption} flex items-center justify-between border-b border-white/20 py-3 font-mono uppercase tracking-[0.15em]`}>
                   <span>Fashion Knits</span>
                   <span>Tiruppur, India</span>
                   <AboutDrawLine className={styles.portraitCaptionRule} />
@@ -247,38 +225,30 @@ export function AboutClient() {
 
             <div className="md:col-span-7 lg:col-span-8">
               <p className="mb-4 text-[10px] font-semibold uppercase tracking-[0.18em] text-accent">Leadership · Fashion Knits</p>
-              <h2 id="md-profile-title" className="flex flex-wrap gap-x-[0.22em] text-[clamp(3rem,7vw,6.5rem)] font-semibold leading-[1.04] tracking-[-0.03em] text-white">
-                <AboutNameWord>Ramu</AboutNameWord>
+              <h2 id="md-profile-title" className="break-words text-[clamp(3rem,7vw,6.5rem)] font-semibold leading-[1.04] tracking-[-0.03em] text-white" style={{ overflowWrap: 'anywhere' }}>
+                <AboutNameWord>{MD_FULL_NAME}</AboutNameWord>
               </h2>
               <p className="mt-5 text-sm font-medium tracking-[0.02em] text-[#d8c18f] sm:text-base">Managing Director, Fashion Knits</p>
               {leadership.buyerRole.trim() && (
                 <p className="mt-6 max-w-3xl text-base leading-7 text-white/72 sm:text-lg sm:leading-8">{leadership.buyerRole}</p>
               )}
 
-              {showMdNote && (
-                <AboutReveal className={`${styles.mdNote} mt-8 border-t border-white/15 pt-6`}>
+              <AboutReveal className={`${styles.mdNote} mt-8 border-t border-white/15 pt-6`}>
                   <p className="text-[10px] font-semibold uppercase tracking-[0.18em] text-accent">From Fashion Knits</p>
                   <h3 className="mt-3 text-[clamp(1.8rem,3vw,2.6rem)] font-semibold leading-[1.04] tracking-[-0.03em] text-white">
                     A Note from the Managing Director
                   </h3>
-                  {SHOW_REVIEW && (
-                    <p role="note" className="mt-4 inline-flex flex-wrap items-center gap-2 border border-[#907348]/55 px-3 py-2 text-[9px] font-semibold uppercase tracking-[0.15em] text-[#d8c18f] sm:text-[10px]">
-                      {MD_NOTE.approvalStatus}<ReviewTag />
-                    </p>
-                  )}
                   <div className="mt-5 space-y-4 text-sm leading-7 text-white/72 sm:text-base sm:leading-8">
                     {MD_NOTE.paragraphs.map((paragraph) => <p key={paragraph}>{paragraph}</p>)}
                   </div>
                   <div className="mt-6 flex items-end gap-4 border-t border-white/15 pt-5">
                     <span aria-hidden="true" className="mb-2 h-px w-10 bg-[#907348]" />
                     <div>
-                      {SHOW_REVIEW && <p className="mb-1 flex flex-wrap items-center gap-2 text-[9px] font-semibold uppercase tracking-[0.15em] text-white/55">Proposed sign-off <ReviewTag /></p>}
-                      <p className="text-lg font-semibold tracking-[-0.03em]">Ramu</p>
+                      <p className="text-lg font-semibold tracking-[-0.03em]">{MD_FULL_NAME}</p>
                       <p className="text-sm text-white/55">Managing Director, Fashion Knits</p>
                     </div>
                   </div>
-                </AboutReveal>
-              )}
+              </AboutReveal>
 
               {contactItems.length > 0 && (
                 <AboutReveal delay={0.1} className="mt-7">
@@ -309,10 +279,10 @@ export function AboutClient() {
           {showRolesStrip && (
             <div className={styles.rolesStrip}>
               <p className="max-w-[62ch] text-sm leading-7 text-white/65 sm:text-base sm:leading-8">
-                Alongside his responsibilities at Fashion Knits, public organisation records list Ramu or R. Ramu in roles connected to exporter representation, apparel skills and industrial infrastructure. The records and their confirmation notes appear below.
+                {MD_FULL_NAME} is an Executive Committee Member of the Tiruppur Exporters&apos; Association (TEA), a Director on the Board of the Apparel, Made-Ups &amp; Home Furnishing Sector Skill Council (AMHSSC), and a Director of Netaji Apparel Park.
               </p>
               <h3 id="leadership-appointments-title" className="mt-8 text-[clamp(1.75rem,3vw,2rem)] font-semibold leading-[1.04] tracking-[-0.03em] text-white">
-                Industry Leadership &amp; Appointments
+                Industry leadership
               </h3>
 
               <ol className={`${styles.appointmentsList} mt-5 border-y border-white/15`}>
@@ -328,17 +298,10 @@ export function AboutClient() {
                       </summary>
                       <div className={styles.appointmentContent}>
                         <div>
-                          <p className="text-[9px] font-semibold uppercase tracking-[0.16em] text-white/45">Organisation context</p>
+                          <p className="text-xs font-semibold uppercase tracking-[0.16em] text-white/75">Organisation context</p>
                           <p className="mt-2 max-w-3xl text-sm leading-6 text-white/70 sm:text-base sm:leading-7">{appointment.organizationContext}</p>
-                          {appointment.ecosystemContext && (
-                            <p className="mt-3 max-w-3xl text-sm leading-6 text-white/70 sm:text-base sm:leading-7">{appointment.ecosystemContext}</p>
-                          )}
                         </div>
-                        <div className="mt-4 flex flex-wrap gap-x-5 gap-y-2 text-xs leading-5 text-white/50">
-                          <span>{appointment.recordDate}</span>
-                          <span>{appointment.currentStatus}</span>
-                        </div>
-                        <div className="mt-4 flex flex-wrap gap-x-5 gap-y-2 text-[10px] font-semibold uppercase tracking-[0.1em]">
+                        <div className="mt-4 flex flex-wrap gap-x-5 gap-y-2 text-xs font-semibold uppercase tracking-[0.1em]">
                           <a href={appointment.appointmentSource} target="_blank" rel="noreferrer" className="inline-flex items-center gap-1.5 text-accent hover:text-white">
                             Appointment record <ArrowUpRight aria-hidden="true" className="h-3.5 w-3.5" />
                           </a>
@@ -352,14 +315,6 @@ export function AboutClient() {
                 ))}
               </ol>
 
-              <p className="mt-4 max-w-4xl text-xs leading-6 text-white/45">
-                The organisations have distinct roles in Tiruppur’s apparel sector. These notes describe their published remits, not individual achievements.
-              </p>
-              <p className="mt-6 max-w-4xl text-xs leading-6 text-white/45">
-                The linked records use the names “Ramu” or “R. Ramu”; they do not consistently expand the name or specify service periods.{' '}
-                {SHOW_REVIEW && <span className="inline-flex flex-wrap items-center gap-2"><ReviewTag />Confirm the identity match and current status with Fashion Knits.</span>}{' '}
-                These records do not imply endorsement or authority beyond each listed role.
-              </p>
             </div>
           )}
         </div>
@@ -377,25 +332,18 @@ export function AboutClient() {
             </AboutReveal>
             <AboutReveal delay={0.1} className="md:col-span-5 md:pb-1">
               <p className="text-sm leading-6 text-charcoal/65 sm:text-base sm:leading-7">
-                A selection from Fashion Knits’ published equipment list, spanning pattern and cutting work, printing and embroidery.
+              Equipment for pattern cutting, printing and embroidery.
               </p>
             </AboutReveal>
           </div>
 
           <ol className="mt-11 grid items-stretch gap-5 md:grid-cols-3 md:gap-4 lg:gap-6">
-            {FEATURED_EQUIPMENT.map(({ number, title, item, detail, aiEnhanced, cutout }, index) => (
+            {FEATURED_EQUIPMENT.map(({ number, title, item, detail }, index) => (
               <AboutListItemReveal key={item.name} delay={index * 0.09} className={`${styles.equipmentPanel} group relative border-t border-charcoal/25 pt-4`}>
                 <span aria-hidden="true" className={styles.equipmentAccentLine} />
-                <div className={`${styles.equipmentMedia} ${cutout ? styles.equipmentMediaCutout : ''}`}>
-                  {cutout ? (
-                    <div className={styles.equipmentPlate}>
-                      <Image src={item.image} alt={item.name} fill sizes="(max-width: 767px) 90vw, (max-width: 1023px) 45vw, 30vw" className={`${styles.equipmentImage} ${styles.equipmentCutoutImage}`} />
-                    </div>
-                  ) : (
-                    <Image src={item.image} alt={item.name} fill sizes="(max-width: 767px) 90vw, (max-width: 1023px) 45vw, 30vw" className={styles.equipmentImage} />
-                  )}
+                <div className={styles.equipmentMedia}>
+                  <Image src={item.image} alt={item.name} fill sizes="(max-width: 767px) 90vw, (max-width: 1023px) 45vw, 30vw" className={styles.equipmentImage} />
                   <span className={styles.equipmentNumber}>{number} / EQUIPMENT</span>
-                  {aiEnhanced && <span className={styles.equipmentVisualTag}>AI-enhanced visual reference</span>}
                 </div>
                 <div className="flex items-start justify-between gap-3 pt-4">
                   <div>
@@ -409,17 +357,6 @@ export function AboutClient() {
             ))}
           </ol>
 
-          {SHOW_REVIEW && (
-            <div className={`${styles.photoRequest} mt-9 grid gap-3 border border-charcoal/15 bg-white/45 p-4 sm:grid-cols-[auto_1fr] sm:items-center sm:gap-5 sm:p-5`}>
-              <span className="inline-flex w-fit flex-wrap items-center gap-2 text-[9px] font-semibold uppercase tracking-[0.15em] text-[#806844]">
-                <span aria-hidden="true" className="h-1.5 w-1.5 rounded-full bg-[#b79860]" />
-                Authentic photography requested <ReviewTag />
-              </span>
-              <p className="text-xs leading-5 text-charcoal/60 sm:text-sm">
-                A current, wide photograph of a Fashion Knits production floor is needed to replace equipment reference imagery with an on-site view.
-              </p>
-            </div>
-          )}
         </div>
       </section>
 
@@ -428,55 +365,23 @@ export function AboutClient() {
           <div className="mb-9 grid gap-5 md:grid-cols-12 md:items-end">
             <AboutReveal className="md:col-span-7">
               <p className="mb-4 text-[10px] font-semibold uppercase tracking-[0.18em] text-[#907348]">Tiruppur · Tamil Nadu · India</p>
-              <h2 id="locations-title" className="text-[clamp(2.6rem,5.5vw,5rem)] font-semibold leading-[1.04] tracking-[-0.03em]">Three listed locations.</h2>
+              <h2 id="locations-title" className="text-[clamp(2.6rem,5.5vw,5rem)] font-semibold leading-[1.04] tracking-[-0.03em]">Where we work.</h2>
             </AboutReveal>
             <AboutReveal delay={0.08} className="md:col-span-5">
               <p className="text-sm leading-6 text-charcoal/60 sm:text-base">
-                The site list includes the Head Office &amp; Unit 2, Unit 1 and Unit 3. Each address is shown as recorded in Fashion Knits’ company information.
+                Fashion Knits operates from three locations in Tiruppur.
               </p>
             </AboutReveal>
           </div>
 
           <ul className={`${styles.locationGrid} grid items-stretch gap-4 md:grid-cols-3`}>
-            {COMPANY_LOCATIONS.map((location, index) => {
-              const locationDetails = ABOUT_LOCATION_DETAILS[location.name] ?? { role: '', photo: '' };
-              const visual = locationDetails.photo.trim()
-                ? { src: locationDetails.photo, alt: location.name, aiEnhanced: false }
-                : LOCATION_MEDIA[location.name];
-              const mapsUrl = `https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(location.address)}`;
+            {[COMPANY_LOCATIONS[1], COMPANY_LOCATIONS[0], COMPANY_LOCATIONS[2]].map((location) => {
+              const mapsAddress = location.address.replace('{UNIT3_PIN}', '').replace(/\s+/g, ' ').trim();
+              const mapsUrl = `https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(mapsAddress)}`;
               return (
-                <AboutListItemReveal key={location.name} delay={index * 0.07} hoverLift className={`${styles.locationCard} overflow-hidden border border-charcoal/10 bg-[#f8f6f1]`}>
-                  {visual ? (
-                    <figure>
-                      <div className="relative aspect-[16/10] bg-[#e7e3dc]">
-                        <Image src={visual.src} alt={visual.alt} fill loading={visual.src === HERO_IMAGE.src ? 'eager' : 'lazy'} sizes="(max-width: 767px) 100vw, (max-width: 1023px) 50vw, 33vw" className="object-cover" />
-                        {visual.aiEnhanced && (
-                          <span className={`${styles.aiTag} absolute bottom-3 left-3`}>
-                            AI-enhanced visual reference
-                          </span>
-                        )}
-                      </div>
-                      {visual.aiEnhanced && <figcaption className={styles.locationImageCaption}>Exterior visualization, not documentary photography</figcaption>}
-                    </figure>
-                  ) : (
-                    <div aria-hidden="true" className={`${styles.locationFallback} relative flex aspect-[16/10] flex-col justify-between overflow-hidden bg-charcoal p-5 text-off-white sm:p-6`}>
-                      <div className="relative z-10 flex items-center justify-between text-[9px] font-mono uppercase tracking-[0.14em] text-white/55">
-                        <span>Fashion Knits</span><span>0{index + 1} / Tiruppur</span>
-                      </div>
-                      <div className="relative z-10 flex items-center gap-3">
-                        <MapPin aria-hidden="true" className="h-5 w-5 shrink-0 text-accent" />
-                        <div>
-                          <p className="font-serif text-3xl tracking-[-0.03em]">Unit 3</p>
-                          <p className="mt-1 text-xs text-white/60">P.N. Road · Tiruppur</p>
-                        </div>
-                      </div>
-                      <span aria-hidden="true" className="relative z-10 h-px w-12 bg-accent/80" />
-                    </div>
-                  )}
+                <AboutListItemReveal key={location.name} hoverLift className={`${styles.locationCard} overflow-hidden border border-charcoal/10 bg-[#f8f6f1]`}>
                   <div className={`${styles.locationCardBody} p-5 sm:p-6`}>
-                    <span className="font-mono text-[9px] uppercase tracking-[0.14em] text-[#907348]">0{index + 1} / Location</span>
-                    <h3 className="mt-4 text-xl font-medium leading-[1.04] tracking-[-0.03em]">{location.name}</h3>
-                    {locationDetails.role.trim() && <p className={styles.locationRole}>{locationDetails.role}</p>}
+                    <h3 className="text-xl font-medium leading-[1.04] tracking-[-0.03em]">{location.name}</h3>
                     <address className="mt-3 not-italic text-sm leading-6 text-charcoal/60">{location.address}</address>
                     <a href={mapsUrl} target="_blank" rel="noreferrer" className={styles.mapsLink}>
                       Open in Maps <ArrowUpRight aria-hidden="true" className={styles.mapsArrow} />

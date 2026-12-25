@@ -27,13 +27,13 @@ export function SustainabilityPage() {
     <div data-sustainability-page className={`${styles.page} bg-[#f2efe9] text-[#201f1c]`}>
       <section
         data-motion-section="hero"
-        className={`${styles.hero} relative isolate flex min-h-[calc(100svh-4rem)] flex-col overflow-hidden border-b border-white/10 bg-[#171614] px-5 pb-14 pt-28 text-white sm:px-8 sm:pb-20 sm:pt-32 lg:min-h-[min(58rem,calc(100svh-4rem))] lg:px-16 lg:pb-20`}
+        className={`${styles.hero} relative isolate flex min-h-[100svh] flex-col overflow-hidden border-b border-white/10 bg-[#171614] py-20 text-white lg:min-h-[min(60rem,100svh)] lg:py-28`}
       >
         <div className={styles.heroMedia} data-sustainability-hero-media>
           <div className={styles.heroImageReveal}>
             <Image
-              src="/assets/sustainability/provided-circular-knitwear.webp"
-              alt="Circular textile lifecycle arranged with cotton, a reusable bag, sweater and garment repair materials"
+              src="/assets/sustainability/eco-friendly-textile-still-life.webp"
+              alt="Olive green knit sweater, cotton and yarn arranged on linen beside green leaves"
               fill
               sizes="100vw"
               preload
@@ -47,13 +47,13 @@ export function SustainabilityPage() {
         />
         <div
           aria-hidden="true"
-          className="absolute inset-0 bg-gradient-to-b from-[#171614]/90 via-[#171614]/78 to-[#171614]/32 sm:bg-gradient-to-r sm:from-[#171614]/95 sm:via-[#171614]/75 sm:to-[#171614]/20"
+          className="absolute inset-0 bg-gradient-to-b from-[#171614]/92 via-[#171614]/80 to-[#171614]/42 sm:bg-gradient-to-r sm:from-[#171614]/96 sm:via-[#171614]/82 sm:to-[#171614]/30"
         />
         <div
           aria-hidden="true"
           className="absolute inset-0 bg-gradient-to-t from-[#171614]/55 via-transparent to-transparent"
         />
-        <div className="relative z-10 mx-auto flex w-full max-w-[90rem] flex-1 flex-col">
+        <div className="relative z-10 mx-auto flex w-full max-w-[1280px] flex-1 flex-col px-6 lg:px-10">
           <nav
             aria-label="Breadcrumb"
             className={`${styles.heroBreadcrumb} mb-8 flex items-center gap-3 text-[10px] font-mono uppercase tracking-[0.2em] text-accent sm:text-xs`}
@@ -69,17 +69,17 @@ export function SustainabilityPage() {
             </span>
           </nav>
 
-          <div className="my-auto max-w-[54rem] pb-6">
+          <div className="my-auto max-w-4xl pb-6">
             <p className={`${styles.heroEyebrow} mb-5 flex items-center gap-3 text-[10px] font-semibold uppercase tracking-[0.22em] text-accent sm:text-xs`}>
               <span aria-hidden="true" className="h-px w-9 bg-accent" />
               Materials · Energy · Community
             </p>
-            <h1 className={`${styles.heroTitle} max-w-[12ch] text-[clamp(3rem,7vw,6.2rem)] font-semibold leading-[0.9] tracking-[-0.065em]`}>
+            <h1 className={`${styles.heroTitle} max-w-4xl text-[clamp(2rem,6vw,6.2rem)] font-semibold leading-[1.08] tracking-[-0.025em]`}>
               <span className={styles.heroTitleMask}>
                 <span className={styles.heroTitleLine} style={{ '--hero-delay': '0.72s' } as CSSProperties}>Better choices</span>
               </span>
               <span className={styles.heroTitleMask}>
-                <span className={`${styles.heroTitleLine} text-white/45`} style={{ '--hero-delay': '0.92s' } as CSSProperties}>for what comes next.</span>
+                <span className={`${styles.heroTitleLine} text-white/90`} style={{ '--hero-delay': '0.92s' } as CSSProperties}>for what comes&nbsp;next.</span>
               </span>
             </h1>
             <p className={`${styles.heroDescription} mt-6 max-w-xl text-sm leading-7 text-white/65 sm:text-base`}>
@@ -98,11 +98,11 @@ export function SustainabilityPage() {
       <section
         data-motion-section="materials"
         aria-labelledby="material-guidance-title"
-        className={`${styles.materialSection} px-5 py-14 sm:px-8 sm:py-20 lg:px-16 lg:py-24`}
+        className={`${styles.materialSection} py-20 lg:py-28`}
       >
-        <div className="mx-auto grid max-w-[90rem] gap-8 lg:grid-cols-12 lg:items-center lg:gap-14">
-          <figure data-motion-image className={`${styles.imageReveal} relative mx-auto w-full max-w-[30rem] overflow-hidden rounded-[1rem] border border-charcoal/10 bg-[#e3ded5] lg:col-span-5`}>
-            <div className="relative aspect-[2/3]">
+        <div className="mx-auto grid w-full max-w-[1280px] gap-8 px-6 lg:grid-cols-12 lg:items-center lg:gap-14 lg:px-10">
+          <figure data-motion-image className={`${styles.imageReveal} w-full overflow-hidden rounded-[1rem] border border-charcoal/10 bg-[#e3ded5] lg:col-span-5 lg:sticky lg:top-28`}>
+            <div className="relative aspect-[4/5]">
               <Image
                 src="/assets/sustainability/provided-textile-reuse.webp"
                 alt="Textile offcuts beside a patchwork garment made from joined fabric panels"
@@ -120,7 +120,7 @@ export function SustainabilityPage() {
               id="material-guidance-title"
               data-motion-reveal="left"
               style={{ '--motion-order': 1 } as CSSProperties}
-              className="text-[clamp(2.4rem,5vw,4.6rem)] font-semibold leading-[0.94] tracking-[-0.06em]"
+              className="text-[clamp(2.4rem,5vw,4.6rem)] font-semibold leading-[1.08] tracking-[-0.025em]"
             >
               Beyond cotton.{' '}
               <span className="text-[#8d8980]">Into man-made fibres.</span>
@@ -166,9 +166,9 @@ export function SustainabilityPage() {
       <section
         data-motion-section="energy"
         aria-labelledby="energy-title"
-        className={`${styles.energySection} border-y border-white/10 bg-[#171614] px-5 py-14 text-white sm:px-8 sm:py-20 lg:px-16 lg:py-24`}
+        className={`${styles.energySection} border-y border-white/10 bg-[#171614] py-20 text-white lg:py-28`}
       >
-        <div className="mx-auto max-w-[90rem]">
+        <div className="mx-auto w-full max-w-[1280px] px-6 lg:px-10">
           <div className="mb-8 grid gap-6 lg:grid-cols-12 lg:items-end">
             <div className="lg:col-span-7">
               <p data-motion-reveal="left" style={{ '--motion-order': 0 } as CSSProperties} className="mb-4 flex items-center gap-3 text-[10px] font-semibold uppercase tracking-[0.2em] text-[#d1b373]">
@@ -179,7 +179,7 @@ export function SustainabilityPage() {
                 id="energy-title"
                 data-motion-reveal="left"
                 style={{ '--motion-order': 1 } as CSSProperties}
-                className="text-[clamp(2.4rem,5vw,4.6rem)] font-semibold leading-[0.94] tracking-[-0.06em]"
+                className="text-[clamp(2.4rem,5vw,4.6rem)] font-semibold leading-[1.08] tracking-[-0.025em]"
               >
                 Solar at Fashion Knits{' '}
                 <span className="text-white/45">and Netaji Apparel Park.</span>
@@ -190,8 +190,8 @@ export function SustainabilityPage() {
               solar power system, alongside shared park infrastructure.
             </p>
           </div>
-          <div className="grid gap-4 lg:grid-cols-2">
-            <article data-motion-reveal="rise" style={{ '--motion-order': 0 } as CSSProperties} className="overflow-hidden rounded-[1rem] border border-white/10 bg-white/[0.035]">
+          <div className="grid items-stretch gap-4 lg:grid-cols-2">
+            <article data-motion-reveal="rise" style={{ '--motion-order': 0 } as CSSProperties} className="flex h-full flex-col overflow-hidden rounded-[1rem] border border-white/10 bg-white/[0.035]">
               <div data-motion-image className={`${styles.imageReveal} relative aspect-[16/10]`}>
                 <Image
                   src="/assets/environment/fashion-knits-rooftop-solar.webp"
@@ -201,7 +201,7 @@ export function SustainabilityPage() {
                   className="object-cover"
                 />
               </div>
-              <div className="p-5 sm:p-6">
+              <div className="flex-1 p-5 sm:p-6">
                 <p className="font-mono text-[9px] uppercase tracking-[0.15em] text-[#d1b373]">
                   Fashion Knits factory
                 </p>
@@ -214,7 +214,7 @@ export function SustainabilityPage() {
                 </p>
               </div>
             </article>
-            <article data-motion-reveal="rise" style={{ '--motion-order': 1 } as CSSProperties} className="overflow-hidden rounded-[1rem] border border-white/10 bg-white/[0.035]">
+            <article data-motion-reveal="rise" style={{ '--motion-order': 1 } as CSSProperties} className="flex h-full flex-col overflow-hidden rounded-[1rem] border border-white/10 bg-white/[0.035]">
               <div data-motion-image className={`${styles.imageReveal} relative aspect-[16/10]`}>
                 <Image
                   src="/assets/environment/netaji-apparel-park-aerial.webp"
@@ -224,7 +224,7 @@ export function SustainabilityPage() {
                   className="object-cover"
                 />
               </div>
-              <div className="p-5 sm:p-6">
+              <div className="flex-1 p-5 sm:p-6">
                 <p className="font-mono text-[9px] uppercase tracking-[0.15em] text-[#d1b373]">
                   Shared park infrastructure
                 </p>
@@ -247,9 +247,9 @@ export function SustainabilityPage() {
       <section
         data-motion-section="water"
         aria-labelledby="water-title"
-        className={`${styles.waterSection} px-5 py-14 sm:px-8 sm:py-20 lg:px-16 lg:py-24`}
+        className={`${styles.waterSection} py-20 lg:py-28`}
       >
-        <div className="mx-auto grid max-w-[90rem] gap-8 lg:grid-cols-12 lg:items-center lg:gap-14">
+        <div className="mx-auto grid w-full max-w-[1280px] gap-8 px-6 lg:grid-cols-12 lg:items-center lg:gap-14 lg:px-10">
           <div className="lg:col-span-5">
             <p data-motion-reveal="left" style={{ '--motion-order': 0 } as CSSProperties} className="mb-4 flex items-center gap-3 text-[10px] font-semibold uppercase tracking-[0.2em] text-[#907348]">
               <Droplets aria-hidden="true" className="h-4 w-4" />
@@ -259,7 +259,7 @@ export function SustainabilityPage() {
               id="water-title"
               data-motion-reveal="left"
               style={{ '--motion-order': 1 } as CSSProperties}
-              className="text-[clamp(2.4rem,5vw,4.6rem)] font-semibold leading-[0.94] tracking-[-0.06em]"
+              className="text-[clamp(2.4rem,5vw,4.6rem)] font-semibold leading-[1.08] tracking-[-0.025em]"
             >
               Treat water for{' '}
               <span className="text-[#8d8980]">landscape reuse.</span>
@@ -270,16 +270,15 @@ export function SustainabilityPage() {
               maintaining green spaces.
             </p>
           </div>
-          <figure data-motion-image className={`${styles.imageReveal} overflow-hidden rounded-[1rem] border border-charcoal/10 bg-[#e3ded5] lg:col-span-7`}>
-            <div className="relative aspect-[16/10]">
-              <Image
-                src="/assets/environment/wastewater-treatment.webp"
-                alt="Sewage treatment plant and water treatment tanks"
-                fill
-                sizes="(max-width: 1023px) 100vw, 58vw"
-                className="object-cover"
-              />
-            </div>
+          <figure data-motion-image className={`${styles.imageReveal} relative mx-auto aspect-[4/3] w-full max-w-[357px] overflow-hidden rounded-[1rem] border border-charcoal/10 bg-[#e3ded5] lg:col-span-7 lg:mx-0 lg:justify-self-end`}>
+            <Image
+              src="/assets/environment/wastewater-treatment.webp"
+              alt="Sewage treatment plant and water treatment tanks"
+              fill
+              quality={90}
+              sizes="(max-width: 399px) calc(100vw - 3rem), 357px"
+              className="object-cover"
+            />
           </figure>
         </div>
       </section>
@@ -287,10 +286,10 @@ export function SustainabilityPage() {
       <section
         data-motion-section="community"
         aria-labelledby="community-title"
-        className={`${styles.communitySection} border-y border-charcoal/10 bg-white px-5 py-14 sm:px-8 sm:py-20 lg:px-16 lg:py-24`}
+        className={`${styles.communitySection} border-y border-charcoal/10 bg-white py-20 lg:py-28`}
       >
-        <div className="mx-auto max-w-[90rem]">
-          <div className="mb-8 grid gap-6 lg:grid-cols-12 lg:items-center">
+        <div className="mx-auto w-full max-w-[1280px] px-6 lg:px-10">
+          <div className="mb-8 grid gap-6 lg:grid-cols-12 lg:items-start">
             <div className="lg:col-span-5">
               <p data-motion-reveal="left" style={{ '--motion-order': 0 } as CSSProperties} className="mb-4 flex items-center gap-3 text-[10px] font-semibold uppercase tracking-[0.2em] text-[#907348]">
                 <Leaf aria-hidden="true" className="h-4 w-4" />
@@ -300,7 +299,7 @@ export function SustainabilityPage() {
                 id="community-title"
                 data-motion-reveal="left"
                 style={{ '--motion-order': 1 } as CSSProperties}
-                className="text-[clamp(2.4rem,5vw,4.6rem)] font-semibold leading-[0.94] tracking-[-0.06em]"
+                className="text-[clamp(2.4rem,5vw,4.6rem)] font-semibold leading-[1.08] tracking-[-0.025em]"
               >
                 Growing a greener{' '}
                 <span className="text-[#8d8980]">Tiruppur.</span>
@@ -311,31 +310,40 @@ export function SustainabilityPage() {
                 projects.
               </p>
             </div>
-            <div className="grid w-full max-w-[39rem] grid-cols-2 gap-3 sm:gap-4 lg:col-span-7 lg:justify-self-end">
-              <figure data-motion-image className={`${styles.imageReveal} relative aspect-[9/14] overflow-hidden rounded-[1rem] border border-charcoal/10 bg-[#e3ded5]`}>
+            <div className="grid w-full max-w-[39rem] grid-cols-[1fr_1fr_1.4fr] gap-2 sm:gap-4 lg:col-span-7 lg:justify-self-end">
+              <figure data-motion-image className={`${styles.imageReveal} relative h-[clamp(15rem,45vw,22rem)] overflow-hidden rounded-[1rem] border border-charcoal/10 bg-[#e3ded5]`}>
                 <Image
                   src="/assets/sustainability/provided-seedling.webp"
                   alt="Hands holding rich soil around a young green seedling"
                   fill
-                  sizes="(max-width: 639px) 44vw, (max-width: 1023px) 43vw, 22vw"
+                  sizes="(max-width: 639px) 28vw, (max-width: 1023px) 28vw, 18vw"
                   className="object-cover"
                 />
               </figure>
-              <figure data-motion-image className={`${styles.imageReveal} relative aspect-[9/14] overflow-hidden rounded-[1rem] border border-charcoal/10 bg-[#e3ded5]`}>
+              <figure data-motion-image className={`${styles.imageReveal} relative h-[clamp(15rem,45vw,22rem)] overflow-hidden rounded-[1rem] border border-charcoal/10 bg-[#e3ded5]`}>
                 <Image
                   src="/assets/sustainability/provided-foliage-cycle.webp"
                   alt="Dense green foliage arranged in the shape of a circular recycling symbol"
                   fill
-                  sizes="(max-width: 639px) 44vw, (max-width: 1023px) 43vw, 22vw"
+                  sizes="(max-width: 639px) 28vw, (max-width: 1023px) 28vw, 18vw"
                   className="object-cover"
+                />
+              </figure>
+              <figure data-motion-image className={`${styles.imageReveal} relative h-[clamp(15rem,45vw,22rem)] overflow-hidden rounded-[1rem] border border-charcoal/10 bg-[#e3ded5]`}>
+                <Image
+                  src="/assets/sustainability/community-tree-planting-event.webp"
+                  alt="Participants gather around a newly planted sapling at an outdoor tree-planting event in Tiruppur"
+                  fill
+                  sizes="(max-width: 639px) 36vw, (max-width: 1023px) 36vw, 24vw"
+                  className="object-cover object-[50%_52%]"
                 />
               </figure>
             </div>
           </div>
 
-          <div className="grid gap-4 lg:grid-cols-[0.8fr_1.2fr]">
-            <figure data-motion-reveal="rise" style={{ '--motion-order': 0 } as CSSProperties} className="overflow-hidden rounded-[1rem] border border-charcoal/10 bg-[#e3ded5]">
-              <div className="relative aspect-[4/3]">
+          <div className="grid items-stretch gap-4 lg:grid-cols-[0.8fr_1.2fr]">
+            <figure data-motion-reveal="rise" style={{ '--motion-order': 0 } as CSSProperties} className="flex h-full flex-col overflow-hidden rounded-[1rem] border border-charcoal/10 bg-[#e3ded5]">
+              <div className="relative aspect-[4/3] w-full">
                 <Image
                   src="/assets/environment/tree-planting-campaign.webp"
                   alt="Community participants in a tree-planting campaign in Tiruppur"
@@ -344,7 +352,7 @@ export function SustainabilityPage() {
                   className={`${styles.communityPhoto} object-cover`}
                 />
               </div>
-              <figcaption className="p-5">
+              <figcaption className="flex-1 p-5 sm:p-6">
                 <h3 className="text-xl font-medium">Vanathukkul Tiruppur</h3>
                 <p className="mt-2 text-sm leading-6 text-charcoal/65">
                   Fashion Knits initiated and took part in the campaign,
@@ -352,7 +360,7 @@ export function SustainabilityPage() {
                 </p>
               </figcaption>
             </figure>
-            <article data-motion-reveal="right" style={{ '--motion-order': 1 } as CSSProperties} className="rounded-[1rem] border border-charcoal/10 bg-[#f7f5f1] p-5 sm:p-7">
+            <article data-motion-reveal="right" style={{ '--motion-order': 1 } as CSSProperties} className="flex h-full flex-col rounded-[1rem] border border-charcoal/10 bg-[#f7f5f1] p-5 sm:p-7">
               <p className="font-mono text-[9px] uppercase tracking-[0.15em] text-[#907348]">
                 VETRY · Tiruppur community work
               </p>
@@ -366,12 +374,12 @@ export function SustainabilityPage() {
                 years, and developing the Iduvampalayam Government Higher
                 Secondary School campus in 2008, which serves 3,000 students.
               </p>
-              <dl className="mt-6 grid gap-3 border-t border-charcoal/10 pt-5 sm:grid-cols-2">
+              <dl className="mt-auto grid gap-3 border-t border-charcoal/10 pt-5 sm:grid-cols-2">
                 <div>
                   <dt className="text-[9px] font-semibold uppercase tracking-[0.13em] text-[#907348]">
                     Trees planted
                   </dt>
-                  <dd className="mt-2 text-2xl font-semibold tracking-[-0.04em]">
+                  <dd className="mt-2 text-4xl font-semibold tracking-[-0.025em] sm:text-5xl">
                     1,585,000
                   </dd>
                   <dd className="text-xs text-charcoal/60">
@@ -382,7 +390,7 @@ export function SustainabilityPage() {
                   <dt className="text-[9px] font-semibold uppercase tracking-[0.13em] text-[#907348]">
                     Ongoing program
                   </dt>
-                  <dd className="mt-2 text-2xl font-semibold tracking-[-0.04em]">
+                  <dd className="mt-2 text-4xl font-semibold tracking-[-0.025em] sm:text-5xl">
                     200,000 trees
                   </dd>
                   <dd className="text-xs text-charcoal/60">
@@ -390,16 +398,19 @@ export function SustainabilityPage() {
                   </dd>
                 </div>
               </dl>
+              <p className="mt-3 text-[10px] leading-4 text-charcoal/50">
+                District-wide figures. Fashion Knits&apos; own contribution is shown at left (Vanathukkul Tiruppur).
+              </p>
             </article>
           </div>
 
-          <div className="mt-9 flex flex-col justify-between gap-4 border-t border-charcoal/10 pt-6 sm:flex-row sm:items-center">
-            <p className="text-sm font-medium">
+          <div className="mt-12 flex flex-col justify-between gap-5 rounded-2xl bg-neutral-900 px-6 py-8 text-white sm:px-8 lg:flex-row lg:items-center lg:px-10 lg:py-9">
+            <h2 className="max-w-3xl text-3xl font-medium leading-[1.08] tracking-[-0.025em]">
               Have a material or responsibility brief to discuss?
-            </p>
+            </h2>
             <Link
               href="/#contact"
-              className={`${styles.ctaLink} inline-flex min-h-11 w-fit items-center gap-2 text-[10px] font-semibold uppercase tracking-[0.13em] text-[#856c42] hover:text-charcoal`}
+              className={`${styles.ctaLink} inline-flex min-h-12 w-fit shrink-0 items-center gap-2 rounded-full bg-accent px-6 text-[10px] font-semibold uppercase tracking-[0.13em] text-charcoal transition-colors hover:bg-[#e0c38d]`}
             >
               Talk with our team{' '}
               <ArrowRight aria-hidden="true" className={`${styles.ctaArrow} h-4 w-4`} />

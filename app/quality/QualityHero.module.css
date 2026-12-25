@@ -1,0 +1,259 @@
+/* Full-bleed visual treatment scoped to the Quality page hero. */
+.hero {
+  position: relative;
+  display: flex;
+  width: 100%;
+  min-height: clamp(42rem, calc(100svh - 6rem), 58rem);
+  flex-direction: column;
+  overflow: hidden;
+  isolation: isolate;
+  background: #141210;
+  color: #faf8f3;
+}
+
+.photoLayer {
+  position: absolute;
+  z-index: 0;
+  inset: 0;
+  overflow: hidden;
+  background: #141210;
+}
+
+.photoImage {
+  object-fit: cover;
+  object-position: 40% 50%;
+  transform: scale(1);
+}
+
+.photoShade {
+  position: absolute;
+  inset: 0;
+  background:
+    linear-gradient(90deg, rgba(20, 18, 16, 0.08) 0%, rgba(20, 18, 16, 0.2) 34%, rgba(20, 18, 16, 0.82) 68%, rgba(20, 18, 16, 0.92) 100%),
+    linear-gradient(0deg, rgba(20, 18, 16, 0.34), transparent 38%);
+}
+
+.breadcrumb {
+  position: absolute;
+  z-index: 20;
+  top: clamp(5rem, 7vw, 6.5rem);
+  left: clamp(1.5rem, 6vw, 6rem);
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+  border: 1px solid rgba(201, 169, 110, 0.24);
+  border-radius: 999px;
+  padding: 0.65rem 0.9rem;
+  color: rgba(250, 248, 243, 0.86);
+  background: rgba(20, 18, 16, 0.68);
+  font-family: var(--font-mono, monospace);
+  font-size: 0.7rem;
+  letter-spacing: 0.2em;
+  text-transform: uppercase;
+  backdrop-filter: blur(10px);
+}
+
+.contentFrame {
+  position: relative;
+  z-index: 10;
+  display: flex;
+  width: min(100%, 1440px);
+  min-height: inherit;
+  flex: 1 0 auto;
+  align-items: center;
+  justify-content: flex-end;
+  align-self: center;
+  margin-inline: auto;
+  padding: 7rem clamp(1.5rem, 6vw, 6rem) 5rem;
+}
+
+.copyBlock {
+  position: relative;
+  width: min(46%, 600px);
+  margin-left: auto;
+  border-left: 1px solid rgba(201, 169, 110, 0.54);
+  padding: 0.25rem 0 0.25rem clamp(1.5rem, 3vw, 2.5rem);
+  background: linear-gradient(90deg, rgba(20, 18, 16, 0.14), transparent 100%);
+}
+
+.panelContent > * {
+  opacity: 1;
+  transform: none;
+}
+
+.disclaimer {
+  position: absolute;
+  bottom: 1.75rem;
+  left: clamp(1.5rem, 6vw, 6rem);
+  border: 1px solid rgba(255, 255, 255, 0.14);
+  border-radius: 999px;
+  padding: 0.55rem 0.9rem;
+  color: rgba(250, 248, 243, 0.78);
+  background: rgba(20, 18, 16, 0.5);
+  font-size: 0.625rem;
+  letter-spacing: 0.15em;
+  line-height: 1.45;
+  text-transform: uppercase;
+  backdrop-filter: blur(8px);
+}
+
+.primaryButton {
+  transition: background-color 180ms ease, transform 180ms ease;
+}
+
+.primaryButton:hover {
+  background-color: #ddc28a;
+}
+
+.secondaryLink {
+  position: relative;
+  padding-bottom: 0.35rem;
+}
+
+.secondaryLink::after {
+  position: absolute;
+  right: 0;
+  bottom: 0;
+  left: 0;
+  height: 1px;
+  background: #c9a96e;
+  content: "";
+  transform: scaleX(0.38);
+  transform-origin: left center;
+  transition: transform 220ms ease;
+}
+
+.secondaryLink:hover::after,
+.secondaryLink:focus-visible::after {
+  transform: scaleX(1);
+}
+
+@media (min-width: 640px) and (max-width: 1023px) {
+  .hero {
+    min-height: max(46rem, calc(100svh - 5.5rem));
+  }
+
+  .contentFrame {
+    padding-inline: clamp(2rem, 5vw, 4rem);
+  }
+
+  .copyBlock {
+    width: min(56%, 38rem);
+    padding-left: clamp(1.25rem, 2.5vw, 2rem);
+  }
+}
+
+@media (max-width: 639px) {
+  .hero {
+    min-height: max(46rem, calc(100svh - 4.5rem));
+  }
+
+  .photoImage {
+    object-position: 34% 50%;
+  }
+
+  .photoShade {
+    background:
+      linear-gradient(180deg, rgba(20, 18, 16, 0.05) 0%, rgba(20, 18, 16, 0.12) 28%, rgba(20, 18, 16, 0.78) 54%, #141210 100%),
+      linear-gradient(90deg, rgba(20, 18, 16, 0.18), transparent 68%);
+  }
+
+  .breadcrumb {
+    top: 5rem;
+    left: 1.35rem;
+    gap: 0.6rem;
+    padding: 0.55rem 0.75rem;
+    font-size: 0.62rem;
+  }
+
+  .contentFrame {
+    min-height: inherit;
+    flex-direction: column;
+    align-items: stretch;
+    justify-content: flex-end;
+    padding: 6rem 1.35rem 1.5rem;
+  }
+
+  .copyBlock {
+    width: 100%;
+    margin: auto 0 0;
+    border-top: 1px solid rgba(201, 169, 110, 0.48);
+    border-left: 0;
+    padding: 1.15rem 0 0;
+    background: none;
+  }
+
+  .disclaimer {
+    position: relative;
+    bottom: auto;
+    left: auto;
+    align-self: flex-start;
+    max-width: 100%;
+    margin-top: 1rem;
+    padding: 0.45rem 0.68rem;
+    font-size: 0.56rem;
+    letter-spacing: 0.1em;
+  }
+}
+
+@media (max-width: 420px) {
+  .actions {
+    flex-direction: column;
+    align-items: flex-start;
+  }
+
+  .primaryButton {
+    gap: 0.25rem;
+    padding-left: 0.75rem;
+    font-size: 9.5px;
+    letter-spacing: 0.03em;
+  }
+
+  .primaryButton > span {
+    width: 2rem;
+    height: 2rem;
+  }
+
+  .primaryButton > span svg {
+    width: 1rem;
+    height: 1rem;
+  }
+
+  .secondaryLink {
+    font-size: 10px;
+    letter-spacing: 0.04em;
+  }
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .photoImage {
+    animation: quality-photo-scale 1200ms cubic-bezier(0.22, 1, 0.36, 1) both;
+  }
+
+  .panelContent > * {
+    animation: quality-panel-enter 650ms cubic-bezier(0.22, 1, 0.36, 1) both;
+  }
+
+  .panelContent > *:nth-child(1) { animation-delay: 0ms; }
+  .panelContent > *:nth-child(2) { animation-delay: 70ms; }
+  .panelContent > *:nth-child(3) { animation-delay: 140ms; }
+  .panelContent > *:nth-child(4) { animation-delay: 210ms; }
+  .panelContent > *:nth-child(5) { animation-delay: 280ms; }
+}
+
+@keyframes quality-photo-scale {
+  from { transform: scale(1.045); }
+  to { transform: scale(1); }
+}
+
+@keyframes quality-panel-enter {
+  from { opacity: 0; transform: translateY(12px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .photoImage,
+  .panelContent > * {
+    animation: none;
+  }
+}

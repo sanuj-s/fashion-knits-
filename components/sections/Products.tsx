@@ -8,7 +8,6 @@ import {
   motion,
   AnimatePresence,
   useInView,
-  useAnimationControls,
   useMotionValue,
   useReducedMotion,
   useSpring,
@@ -40,11 +39,6 @@ const TAB_PALETTES: Record<string, Palette> = {
 
 /* Grain noise as data-URI (feTurbulence SVG) */
 const GRAIN_BG = `url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='200' height='200'><filter id='n'><feTurbulence type='fractalNoise' baseFrequency='.85' numOctaves='3' stitchTiles='stitch'/></filter><rect width='100%' height='100%' filter='url(%23n)'/></svg>")`;
-const easeSineInOut = (progress: number) => -(Math.cos(Math.PI * progress) - 1) / 2;
-
-/* Standard garment image container height */
-const GARMENT_WRAP_HEIGHT_DESKTOP = 360;
-
 const subscribeToHydration = () => () => {};
 const getClientHydrationSnapshot = () => true;
 const getServerHydrationSnapshot = () => false;
@@ -137,11 +131,14 @@ export function Products() {
   const [selectedLabelTrimPreference, setSelectedLabelTrimPreference] = useState('');
   const [isDesignDetailsOpen, setIsDesignDetailsOpen] = useState(false);
   const [isCustomiseDesignOpen, setIsCustomiseDesignOpen] = useState(false);
+  const [rackDebug, setRackDebug] = useState(false);
+  const [rackMetrics, setRackMetrics] = useState({ width: 0, maxGarmentHeight: 0 });
 
   const router = useRouter();
   const panelRef = useRef<HTMLDivElement>(null);
   const detailRef = useRef<HTMLElement>(null);
   const stageRef = useRef<HTMLDivElement>(null);
+  const rackStageRef = useRef<HTMLDivElement>(null);
   const garmentRefs = useRef<Array<HTMLButtonElement | null>>([]);
   const panelBoundsRef = useRef<{ left: number; width: number } | null>(null);
   const backgroundFadeTimerRef = useRef<ReturnType<typeof setTimeout> | null>(null);
@@ -151,12 +148,39 @@ export function Products() {
   const prevAudience = AUDIENCE_COLLECTIONS[prevAudienceIndex];
   const showcaseGarments = audience.garments.filter((garment) => garment.showInHomepageShowcase !== false);
   const selectedGarment = showcaseGarments[selectedIndex];
+  const isBossLogoTee = selectedGarment.id === 'mens-concept-minimal-logo-tee';
   const rackWindowStart = Math.max(0, Math.min(selectedIndex - 2, showcaseGarments.length - 5));
   const rackGarments = showcaseGarments
     .slice(rackWindowStart, rackWindowStart + 5)
     .map((garment, offset) => ({ garment, index: rackWindowStart + offset }));
+  const rackSlotWidth = rackMetrics.width * 0.92 / Math.max(rackGarments.length, 1);
   const currentPalette = TAB_PALETTES[audience.id] ?? TAB_PALETTES.mens;
   const prevPalette = TAB_PALETTES[prevAudience.id] ?? TAB_PALETTES.mens;
+
+  useEffect(() => {
+    const enabled = process.env.NODE_ENV === 'development'
+      && new URLSearchParams(window.location.search).get('rackDebug') === '1';
+    setRackDebug(enabled);
+  }, []);
+
+  useEffect(() => {
+    const stage = rackStageRef.current;
+    if (!stage) return;
+    const measure = () => {
+      const styles = window.getComputedStyle(stage);
+      const rodY = Number.parseFloat(styles.getPropertyValue('--rod-y')) || 48;
+      const maxGarmentHeight = Math.max(0, stage.clientHeight - rodY - 44 - 24);
+      setRackMetrics({ width: stage.clientWidth, maxGarmentHeight });
+    };
+    const observer = new ResizeObserver(measure);
+    observer.observe(stage);
+    window.addEventListener('resize', measure);
+    measure();
+    return () => {
+      observer.disconnect();
+      window.removeEventListener('resize', measure);
+    };
+  }, []);
 
   /* Check reduced motion */
   const prefersReduced = useReducedMotion();
@@ -546,17 +570,19 @@ export function Products() {
               aria-labelledby={`audience-tab-${audience.id}`}
               className="products-stage relative mt-8 overflow-x-auto overflow-y-hidden overscroll-x-contain sm:mt-10 lg:overflow-visible"
             >
-              {/* Keep the freestanding rack uprights visible while the garment row scrolls on narrow screens. */}
-              <div aria-hidden="true" className="products-rack-sticky-frame pointer-events-none z-[1]">
-                <div className="products-rack-floor-shadow absolute" />
-                <div className="products-rack-upright products-rack-upright-left absolute" />
-                <div className="products-rack-upright products-rack-upright-right absolute" />
-                <div className="products-rack-foot products-rack-foot-left absolute" />
-                <div className="products-rack-foot products-rack-foot-right absolute" />
-              </div>
+              {/* Rail, posts, debug marks and every hook use this one stage coordinate system. */}
+              <div
+                className="products-stage-inner rack-stage relative mx-auto"
+                ref={rackStageRef}
+                data-rack-debug={rackDebug ? 'true' : undefined}
+                style={{ minWidth: '600px' }}
+              >
+                <div aria-hidden="true" className="products-rack-floor-shadow absolute z-0" />
+                <div aria-hidden="true" className="products-rack-upright products-rack-upright-left absolute z-[1]" data-rack-post="left" />
+                <div aria-hidden="true" className="products-rack-upright products-rack-upright-right absolute z-[1]" data-rack-post="right" />
+                <div aria-hidden="true" className="products-rack-foot products-rack-foot-left absolute z-[1]" />
+                <div aria-hidden="true" className="products-rack-foot products-rack-foot-right absolute z-[1]" />
 
-              {/* Inner wrapper ensures min-width for mobile scroll */}
-              <div className="products-stage-inner relative mx-auto" style={{ minWidth: '600px' }}>
                 {/* --- Background layer D: Spotlights with parallax (±10px) --- */}
                 <motion.div
                   className="pointer-events-none absolute -top-6 bottom-0 left-0 right-0 z-0"
@@ -569,13 +595,9 @@ export function Products() {
                   }}
                 >
                   <div
-                    className="h-full px-[6%]"
-                    style={{
-                      display: 'flex',
-                      justifyContent: 'center',
-                    }}
+                    className="products-spotlight-track h-full"
                   >
-                    {showcaseGarments.map((garment, i) => {
+                    {rackGarments.map(({ garment, index: i }) => {
                       const isHovered = hoveredGarment?.index === i;
                       const isItemSel = selectedIndex === i;
 
@@ -591,11 +613,7 @@ export function Products() {
                       return (
                         <div
                           key={`spotlight-${garment.id}`}
-                          className="relative h-full"
-                          style={{
-                            width: 'calc(100% / 5)',
-                            flex: '0 0 calc(100% / 5)',
-                          }}
+                          className="products-spotlight-cell relative h-full"
                         >
                           <motion.div
                             className="absolute inset-x-0 top-0 h-[88%]"
@@ -613,31 +631,28 @@ export function Products() {
                   </div>
                 </motion.div>
 
-                {/* --- Rail Shadow on wall (behind rail, offset 14px down, 25% opacity) --- */}
+                {/* The rail centerline is --rod-y; garments anchor to the same coordinate. */}
                 <div
                   className="products-rail-shadow pointer-events-none absolute z-[1]"
                   style={{
                     left: 0,
                     right: 0,
-                    top: 'var(--hook-offset, 18px)',
                     height: '14px',
                     borderRadius: '999px',
-                    transform: 'translateY(14px)',
                     filter: 'blur(8px)',
                     opacity: 0.25,
                     background: 'rgba(60,40,10,.5)',
                   }}
                 />
 
-                {/* --- THE RAIL (Spans full panel content width, z-index 2) --- */}
+                {/* --- THE RAIL (behind garments) --- */}
                 <motion.div
                   className="products-rail pointer-events-none absolute z-[2]"
+                  data-rack-rod="true"
                   style={{
                     left: 0,
                     right: 0,
-                    top: 'var(--hook-offset, 18px)',
-                    height: '14px',
-                    borderRadius: '999px',
+                    height: '10px',
                   }}
                   initial={
                     reducedMotion
@@ -699,13 +714,13 @@ export function Products() {
                   </div>
                 </motion.div>
 
-                {/* --- TWO WALL FLANGES (Left and Right end caps, z-index 2) --- */}
+                {/* --- TWO WALL FLANGES --- */}
                 {/* Left wall flange */}
                 <motion.div
                   className="pointer-events-none absolute z-[2]"
                   style={{
                     left: 0,
-                    top: 'calc(var(--hook-offset, 18px) + 5px)',
+                    top: 'var(--rod-y)',
                     transform: 'translate(-50%, -50%)',
                   }}
                   initial={reducedMotion ? { opacity: 0, scale: 1 } : { opacity: 0, scale: 0.8 }}
@@ -728,7 +743,7 @@ export function Products() {
                   className="pointer-events-none absolute z-[2]"
                   style={{
                     left: '100%',
-                    top: 'calc(var(--hook-offset, 18px) + 5px)',
+                    top: 'var(--rod-y)',
                     transform: 'translate(-50%, -50%)',
                   }}
                   initial={reducedMotion ? { opacity: 0, scale: 1 } : { opacity: 0, scale: 0.8 }}
@@ -746,22 +761,24 @@ export function Products() {
                   <RailFlangeCircle />
                 </motion.div>
 
-                {/* --- GARMENTS ROW (z-index 3, in FRONT of rail, with parallax shift) --- */}
                 <motion.div
+                  className="products-rack-track absolute z-[3]"
+                  data-rack-track="true"
                   style={{ x: garmentShiftX }}
-                  className="relative z-[3] w-full"
                 >
-                  {/* AnimatePresence for Tab Switch (B) */}
                   <AnimatePresence mode="wait">
                     <motion.div
                       key={`audience-grid-${audience.id}`}
                       role="listbox"
                       aria-label={`Select a ${audience.label} garment category`}
                       aria-activedescendant={selectedGarment.id}
-                      className="products-garments-row relative flex justify-center px-[6%]"
-                      style={{ '--item-count': rackGarments.length } as React.CSSProperties}
+                      className="products-garments-row relative h-full w-full"
+                      initial={reducedMotion ? { opacity: 0 } : { opacity: 0, x: 12 }}
+                      animate={{ opacity: 1, x: 0 }}
+                      exit={reducedMotion ? { opacity: 0 } : { opacity: 0, x: -12 }}
+                      transition={{ duration: reducedMotion ? 0.15 : 0.35, ease: [0.22, 1, 0.36, 1] }}
                     >
-                      {rackGarments.map(({ garment, index: garmentIdx }) => {
+                      {rackGarments.map(({ garment, index: garmentIdx }, slotIndex) => {
                         const isSelected = selectedIndex === garmentIdx;
                         const isHovered = hoveredGarment?.index === garmentIdx;
                         const hasHover = hoveredGarment !== null;
@@ -771,6 +788,11 @@ export function Products() {
                             key={garment.id}
                             garment={garment}
                             index={garmentIdx}
+                            slotIndex={slotIndex}
+                            slotCount={rackGarments.length}
+                            anchorWidth={garment.rackHookAnchor && rackMetrics.width > 0
+                              ? `${Math.min(rackSlotWidth * 0.74, rackMetrics.maxGarmentHeight * garment.rackHookAnchor.aspect)}px`
+                              : '74%'}
                             isSelected={isSelected}
                             isHovered={isHovered}
                             hasHover={hasHover}
@@ -779,6 +801,7 @@ export function Products() {
                             isSectionVisible={isSectionVisible}
                             isPageVisible={isPageVisible}
                             isInView={isInView}
+                            rackDebug={rackDebug}
                             btnRef={(node) => {
                               garmentRefs.current[garmentIdx] = node;
                             }}
@@ -804,6 +827,10 @@ export function Products() {
                     </motion.div>
                   </AnimatePresence>
                 </motion.div>
+
+                {rackDebug && (
+                  <div aria-hidden="true" className="products-rack-debug-line" />
+                )}
               </div>
             </div>
 
@@ -925,35 +952,39 @@ export function Products() {
                 </button>
               </div>
 
-              <div role="group" aria-label="Choose a garment view" className="products-angle-controls mt-3 grid grid-cols-5 gap-1.5">
-                {GARMENT_VIEW_ORDER.map((angle) => {
-                  const isAvailable = !!garmentView(selectedGarment, angle);
-                  const isActive = selectedView === angle;
-                  return (
-                    <button
-                      key={angle}
-                      type="button"
-                      aria-pressed={isActive}
-                      aria-label={isAvailable ? "Show " + GARMENT_ANGLE_LABELS[angle] + " view" : GARMENT_ANGLE_LABELS[angle] + " image not supplied"}
-                      onClick={() => {
-                        setSelectedView(angle);
-                        setIsZoomed(false);
-                      }}
-                      className="products-angle-button min-h-10 rounded-md border px-1 py-2 text-[8px] font-semibold uppercase tracking-[0.08em] transition-colors focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#907348]"
-                      data-active={isActive || undefined}
-                      data-available={isAvailable || undefined}
-                    >
-                      {GARMENT_ANGLE_LABELS[angle]}
-                    </button>
-                  );
-                })}
-              </div>
-              <p className="mt-2 flex items-start gap-2 text-[9px] leading-4 text-[#70685b]">
-                <RotateCw aria-hidden="true" className="mt-0.5 h-3.5 w-3.5 shrink-0" />
-                {availableViews.length > 1
-                  ? "Drag the image to inspect supplied angles."
-                  : "Only the front image is supplied. Back, side and close-up views require real matching garment photos; no 2D rotation is used."}
-              </p>
+              {!isBossLogoTee && (
+                <>
+                  <div role="group" aria-label="Choose a garment view" className="products-angle-controls mt-3 grid grid-cols-5 gap-1.5">
+                    {GARMENT_VIEW_ORDER.map((angle) => {
+                      const isAvailable = !!garmentView(selectedGarment, angle);
+                      const isActive = selectedView === angle;
+                      return (
+                        <button
+                          key={angle}
+                          type="button"
+                          aria-pressed={isActive}
+                          aria-label={isAvailable ? "Show " + GARMENT_ANGLE_LABELS[angle] + " view" : GARMENT_ANGLE_LABELS[angle] + " image not supplied"}
+                          onClick={() => {
+                            setSelectedView(angle);
+                            setIsZoomed(false);
+                          }}
+                          className="products-angle-button min-h-10 rounded-md border px-1 py-2 text-[8px] font-semibold uppercase tracking-[0.08em] transition-colors focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#907348]"
+                          data-active={isActive || undefined}
+                          data-available={isAvailable || undefined}
+                        >
+                          {GARMENT_ANGLE_LABELS[angle]}
+                        </button>
+                      );
+                    })}
+                  </div>
+                  <p className="mt-2 flex items-start gap-2 text-[9px] leading-4 text-[#70685b]">
+                    <RotateCw aria-hidden="true" className="mt-0.5 h-3.5 w-3.5 shrink-0" />
+                    {availableViews.length > 1
+                      ? "Drag the image to inspect supplied angles."
+                      : "Only the front image is supplied. Back, side and close-up views require real matching garment photos; no 2D rotation is used."}
+                  </p>
+                </>
+              )}
             </div>
 
             <div className="products-detail-info flex flex-col bg-[#f8f6f1] px-5 py-6 sm:px-8 sm:py-8 lg:px-10">
@@ -1168,6 +1199,10 @@ export function Products() {
 interface GarmentItemProps {
   garment: GarmentReference;
   index: number;
+  slotIndex: number;
+  slotCount: number;
+  anchorWidth: string;
+  rackDebug: boolean;
   isSelected: boolean;
   isHovered: boolean;
   hasHover: boolean;
@@ -1232,42 +1267,61 @@ function BrandingGarmentArtwork({
           className={`${imageClassName ?? ''} relative z-10 object-contain`}
           priority={priority}
         />
+        {garment.id === 'mens-concept-minimal-logo-tee' && imageSource === garment.detailFrontImage && (
+          <svg
+            aria-hidden="true"
+            className="pointer-events-none absolute inset-0 z-20 h-full w-full"
+            viewBox="0 0 1223 1286"
+            preserveAspectRatio="xMidYMid meet"
+          >
+            <text
+              x="790"
+              y="524"
+              textAnchor="middle"
+              textLength="116"
+              lengthAdjust="spacingAndGlyphs"
+              fill="#f5f3ee"
+              fontFamily="Georgia, 'Times New Roman', serif"
+              fontSize="41"
+              fontWeight="700"
+              letterSpacing="1"
+            >
+              BOSS
+            </text>
+          </svg>
+        )}
       </div>
     </div>
   );
 }
 
 function ShowcaseGarmentArtwork({ garment, priority }: { garment: GarmentReference; priority: boolean }) {
-  const fit = garment.showcaseFit;
-  const hasCompleteShowcaseImage = Boolean(garment.showcaseImage);
+  const anchor = garment.rackHookAnchor;
+  if (!anchor) return null;
 
   return (
-    <div className="relative h-full w-full">
-      <div
-        className="absolute bottom-0 z-10"
-        style={{
-          top: `${hasCompleteShowcaseImage ? fit?.showcaseImageTop ?? 0 : fit?.imageTop ?? 32}%`,
-          left: '50%',
-          width: `${hasCompleteShowcaseImage ? fit?.showcaseImageWidth ?? 100 : fit?.imageWidth ?? 100}%`,
-          transform: 'translateX(-50%)',
-        }}
-      >
-        <Image
-          src={garment.showcaseImage ?? garmentFrontImage(garment)}
-          alt=""
-          fill
-          sizes="(max-width: 767px) 22vw, 16rem"
-          className="products-garment-img relative z-10 object-contain"
-          priority={priority}
-        />
-      </div>
-    </div>
+    <Image
+      src={anchor.image}
+      alt=""
+      width={anchor.naturalWidth}
+      height={anchor.naturalHeight}
+      sizes="(max-width: 767px) 90px, (max-width: 1023px) 110px, 16rem"
+      className="products-garment-img"
+      data-garment={garment.id}
+      data-hook-x={anchor.hookX}
+      data-hook-y={anchor.hookY}
+      priority={priority}
+    />
   );
 }
 
 function GarmentItem({
   garment,
   index,
+  slotIndex,
+  slotCount,
+  anchorWidth,
+  rackDebug,
   isSelected,
   isHovered,
   hasHover,
@@ -1284,170 +1338,51 @@ function GarmentItem({
   onFocus,
   onBlur,
 }: GarmentItemProps) {
-  const [entranceSettled, setEntranceSettled] = useState(false);
-  const [dropSettled, setDropSettled] = useState(false);
-  const [cellAnimating, setCellAnimating] = useState(false);
-  const [imageAnimating, setImageAnimating] = useState(false);
-  const swingControls = useAnimationControls();
+  const anchor = garment.rackHookAnchor;
+  if (!anchor) return null;
 
-  // Alternating initial swing angle: ±6deg
-  const initialRotate = index % 2 === 0 ? 6 : -6;
-
-  // Neighbor state: when another garment is hovered
-  const isNeighbor = hasHover && !isHovered;
-
-  // Keep the active garment forward while leaving the rest of the rack readable.
-  let itemOpacity = 0.76;
-  if (isHovered || isSelected) {
-    itemOpacity = 1.0;
-  } else if (isNeighbor) {
-    itemOpacity = 0.68;
-  }
-
-  // Keep the selected item's requested scale if it is also hovered.
-  const garmentScale = garment.showcaseFit?.scale ?? garment.scale ?? 1;
-  const currentScale = prefersReduced
+  const { hookX, hookY } = anchor;
+  const slotWidth = 100 / slotCount;
+  const slotCenter = (slotIndex + 0.5) * slotWidth;
+  const garmentScale = garment.scale ?? 1;
+  const scale = prefersReduced
     ? garmentScale
-    : isSelected
-      ? garmentScale * 1.1
-      : isHovered
-        ? garmentScale * 1.04
-        : garmentScale;
-
-  // Hover y displacement: -8px
-  const targetY = prefersReduced || !entranceSettled ? 0 : isHovered ? -8 : 0;
-
-  // Hover drop shadow: 0 26px 24px rgba(40,30,15,.28)
-  const shadowFilter = (isHovered || isSelected) && !prefersReduced
-    ? 'drop-shadow(0 0 1px rgba(173,135,68,.62)) drop-shadow(0 24px 22px rgba(40,30,15,.28))'
-    : 'drop-shadow(0 14px 14px rgba(40,30,15,.22))';
-
-  // Neighbor saturation: saturate(.92)
-
-  const hiddenState = prefersReduced
-    ? { opacity: 0, y: 0, rotate: 0 }
-    : { opacity: 0, y: -28, rotate: initialRotate };
-  const entranceOpacity = isInView && !dropSettled ? 1 : itemOpacity;
-  const animateTarget = !isInView
-    ? hiddenState
-    : prefersReduced
-      ? { opacity: entranceOpacity, y: 0, rotate: 0 }
-      : { opacity: entranceOpacity, y: targetY, rotate: 0 };
-  const shouldRunIdleOrHoverSwing =
-    !prefersReduced && isInView && isSectionVisible && isPageVisible && entranceSettled;
-
-  useEffect(() => {
-    if (!isInView || dropSettled) return;
-    const dropDurationMs = prefersReduced ? 150 : 400 + index * 70;
-    const timer = setTimeout(() => setDropSettled(true), dropDurationMs);
-    return () => clearTimeout(timer);
-  }, [isInView, dropSettled, prefersReduced, index]);
-
-  useEffect(() => {
-    if (prefersReduced) {
-      swingControls.stop();
-      swingControls.set({ rotate: 0 });
-      return;
-    }
-
-    if (!shouldRunIdleOrHoverSwing) {
-      // Stop at the current angle so off-screen or hidden time does not advance the sway.
-      swingControls.stop();
-      return;
-    }
-
-    if (isHovered) {
-      swingControls.start(
-        { rotate: [0, hoverDir * 3, hoverDir * -2, 0] },
-        { duration: 0.9, ease: 'easeInOut' }
-      );
-      return;
-    }
-
-    swingControls.start(
-      { rotate: [-0.5, 0.5] },
-      {
-        duration: 5.5 + index * 0.4,
-        delay: index * 0.3,
-        repeat: Infinity,
-        repeatType: 'reverse',
-        ease: easeSineInOut,
-      }
-    );
-  }, [
-    prefersReduced,
-    shouldRunIdleOrHoverSwing,
-    isHovered,
-    hoverDir,
-    index,
-    swingControls,
-  ]);
+    : garmentScale * (isSelected ? 1.1 : isHovered ? 1.04 : 1);
+  const idleSwing = !prefersReduced && isInView && isSectionVisible && isPageVisible;
+  const rotation = !idleSwing ? 0 : isHovered
+    ? [0, hoverDir * 2.5, hoverDir * -1.5, 0]
+    : [-0.4, 0.4];
+  const dimFilter = hasHover && !isHovered && !isSelected
+    ? 'brightness(.92) saturate(.86) drop-shadow(0 12px 13px rgba(40,30,15,.2))'
+    : isHovered || isSelected
+      ? 'brightness(1.02) saturate(1.03) drop-shadow(0 0 1px rgba(173,135,68,.62)) drop-shadow(0 24px 22px rgba(40,30,15,.28))'
+      : 'brightness(.96) saturate(.92) drop-shadow(0 14px 14px rgba(40,30,15,.22))';
+  const rotationTransition = !idleSwing
+    ? { duration: 0 }
+    : isHovered
+      ? { duration: 0.9, ease: 'easeInOut' as const }
+      : {
+          duration: 5.5 + index * 0.4,
+          delay: index * 0.3,
+          repeat: Infinity,
+          repeatType: 'reverse' as const,
+          ease: 'easeInOut' as const,
+        };
 
   return (
     <motion.div
-      className="products-garment-cell relative flex flex-col items-center"
+      className="products-garment-cell"
       style={{
-        width: 'calc(100% / 5)',
-        flex: '0 0 calc(100% / 5)',
-        transformOrigin: '50% 0%',
-        transformStyle: 'preserve-3d',
-        zIndex: isSelected ? 8 : isHovered ? 6 : 1,
-        willChange: cellAnimating && !prefersReduced ? 'transform' : undefined,
+        left: `${slotCenter}%`,
+        width: `${slotWidth}%`,
+        zIndex: isSelected ? 8 : isHovered ? 6 : 3,
+        transform: 'translateX(-50%)',
       }}
-      // Entrance & Exit animations (A & B)
-      initial={hiddenState}
-      animate={animateTarget}
-      exit={
-        prefersReduced
-          ? { opacity: 0, y: 0, rotate: 0, transition: { opacity: { duration: 0.15 }, y: { duration: 0 }, rotate: { duration: 0 } } }
-          : {
-              opacity: 0,
-              y: -12,
-              rotate: 2,
-              transition: {
-                duration: 0.22,
-                delay: index * 0.03,
-                ease: 'easeInOut',
-              },
-            }
-      }
-      transition={
-        prefersReduced
-          ? {
-              opacity: { duration: dropSettled ? 0 : 0.15 },
-              y: { duration: 0 },
-              rotate: { duration: 0 },
-            }
-          : {
-              y: {
-                duration: entranceSettled ? 0.24 : 0.4,
-                delay: entranceSettled ? 0 : index * 0.07,
-                ease: entranceSettled ? 'easeOut' : [0.22, 1, 0.36, 1],
-              },
-              opacity: {
-                duration: dropSettled ? 0.12 : 0.35,
-                delay: dropSettled ? 0 : index * 0.07,
-                ease: 'easeOut',
-              },
-              // Pendulum Physics (C): underdamped spring: stiffness 38, damping 5.5, mass 1
-              rotate: {
-                type: 'spring',
-                stiffness: 38,
-                damping: 5.5,
-                mass: 1,
-                delay: entranceSettled ? 0 : index * 0.07 + 0.4,
-              },
-            }
-      }
-      onAnimationStart={() => {
-        if (!prefersReduced) setCellAnimating(true);
-      }}
-      onAnimationComplete={() => {
-        setCellAnimating(false);
-        if (isInView) setEntranceSettled(true);
-      }}
+      initial={{ opacity: 0 }}
+      animate={{ opacity: isInView ? 1 : 0 }}
+      exit={{ opacity: 0 }}
+      transition={{ opacity: { duration: prefersReduced ? 0.15 : 0.3, delay: index * 0.025 } }}
     >
-      {/* Garment button with transform-origin at hook apex (50% 0%) */}
       <button
         id={garment.id}
         ref={btnRef}
@@ -1462,186 +1397,85 @@ function GarmentItem({
         onPointerLeave={onPointerLeave}
         onFocus={onFocus}
         onBlur={onBlur}
-        className="products-garment-btn group flex w-full flex-col items-center"
+        className="products-garment-btn group"
         data-active={isSelected || undefined}
-        style={{
-          transformOrigin: '50% 0%',
-        }}
       >
-        {/* Subtle Idle Sway (F) & Single Gentle Hover Swing (D) */}
-        <motion.div
-          className="w-full"
+        {/* Translate the natural image box so its measured hook rest point sits on --rod-y. */}
+        <div
+          className="products-garment-anchor"
+          data-rack-debug-box={rackDebug ? 'true' : undefined}
           style={{
-            transformOrigin: '50% 0%',
-            willChange: shouldRunIdleOrHoverSwing && !isHovered
-              ? 'transform'
-              : undefined,
+            left: '50%',
+            top: 'var(--rod-y)',
+            width: anchorWidth,
+            transform: `translate(${-hookX * 100}%, ${-hookY * 100}%)`,
           }}
-          animate={swingControls}
         >
-          {/* Garment image wrapper */}
-          <div
-            className="products-garment-image-wrap relative w-full"
+          <motion.div
+            className="products-garment-motion"
+            initial={false}
+            animate={{ scale, rotate: rotation, filter: dimFilter }}
+            transition={{
+              scale: { duration: prefersReduced ? 0 : 0.25, ease: 'easeOut' },
+              filter: { duration: prefersReduced ? 0 : 0.25, ease: 'easeOut' },
+              rotate: rotationTransition,
+            }}
             style={{
-              height: `${GARMENT_WRAP_HEIGHT_DESKTOP}px`,
-              display: 'flex',
-              alignItems: 'flex-start',
-              justifyContent: 'center',
+              transformOrigin: `${hookX * 100}% ${hookY * 100}%`,
+              transformStyle: 'preserve-3d',
+              willChange: idleSwing ? 'transform' : undefined,
             }}
           >
-            {garment.showcaseArtOnly ? (
-              <div className="relative h-[min(300px,34vh)] min-h-[190px] w-[min(88%,16rem)]">
-                <motion.div
-                  className="absolute inset-0 w-full"
-                  initial={false}
-                  animate={{
-                    scale: currentScale,
-                    filter: shadowFilter,
-                    z: prefersReduced ? 0 : isSelected ? 38 : isHovered ? 14 : 0,
-                  }}
-                  style={{
-                    transformOrigin: '50% 0%',
-                    transformStyle: 'preserve-3d',
-                    willChange: imageAnimating && !prefersReduced ? 'transform' : undefined,
-                  }}
-                  transition={
-                    prefersReduced
-                      ? { scale: { duration: 0 }, filter: { duration: 0 } }
-                      : {
-                          scale: { duration: 0.25, ease: 'easeOut' },
-                          filter: { duration: 0.25, ease: 'easeOut' },
-                        }
-                  }
-                  onAnimationStart={() => {
-                    if (!prefersReduced) setImageAnimating(true);
-                  }}
-                  onAnimationComplete={() => setImageAnimating(false)}
-                >
-                  <ShowcaseGarmentArtwork garment={garment} priority={index === 0} />
-                </motion.div>
-              </div>
-            ) : (
-              <motion.div
-                className="w-full"
-                initial={false}
-                animate={{
-                  scale: currentScale,
-                  filter: shadowFilter,
-                  z: prefersReduced ? 0 : isSelected ? 38 : isHovered ? 14 : 0,
-                }}
-                style={{
-                  transformOrigin: '50% 0%',
-                  transformStyle: 'preserve-3d',
-                  willChange: imageAnimating && !prefersReduced ? 'transform' : undefined,
-                }}
-                transition={
-                  prefersReduced
-                    ? { scale: { duration: 0 }, filter: { duration: 0 } }
-                    : {
-                        scale: { duration: 0.25, ease: 'easeOut' },
-                        filter: { duration: 0.25, ease: 'easeOut' },
-                      }
-                }
-                onAnimationStart={() => {
-                  if (!prefersReduced) setImageAnimating(true);
-                }}
-                onAnimationComplete={() => setImageAnimating(false)}
-              >
-                <div className="relative h-[min(300px,34vh)] min-h-[190px] w-[min(78%,16rem)]">
-                  <BrandingGarmentArtwork
-                    garment={garment}
-                    imageSource={garmentFrontImage(garment)}
-                    alt=""
-                    sizes="(max-width: 767px) 50vw, 16rem"
-                    imageClassName="products-garment-img"
-                    priority={index === 0}
-                  />
-                </div>
-              </motion.div>
-            )}
-          </div>
-        </motion.div>
+            <ShowcaseGarmentArtwork garment={garment} priority={index === 0} />
+          </motion.div>
+        </div>
+
+        <div className="products-garment-label-container">
+          <span
+            className="products-garment-label text-center"
+            style={{
+              fontWeight: isSelected || isHovered ? 600 : 500,
+              color: isSelected || isHovered ? '#1a1814' : '#6b6256',
+              transition: prefersReduced ? 'none' : 'color 200ms ease',
+            }}
+          >
+            {garment.name}
+          </span>
+
+          {garment.isStyleConcept && (
+            <span className="mt-0.5 text-[7px] font-semibold uppercase tracking-[0.14em] text-[#8a704b]">New edit</span>
+          )}
+
+          {prefersReduced ? (
+            <motion.span
+              className="products-garment-selection-line"
+              style={{ backgroundColor: 'var(--accent)' }}
+              initial={false}
+              animate={{ opacity: isSelected ? 1 : 0 }}
+              transition={{ opacity: { duration: 0.15 } }}
+            />
+          ) : isSelected ? (
+            <motion.span
+              layoutId="active-garment-line"
+              className="products-garment-selection-line"
+              style={{ backgroundColor: 'var(--accent)' }}
+              initial={false}
+              animate={{ opacity: 1 }}
+              transition={{ type: 'spring', stiffness: 380, damping: 32 }}
+            />
+          ) : (
+            <motion.span
+              className="products-garment-selection-line"
+              style={{ backgroundColor: 'var(--accent)' }}
+              initial={{ scaleX: 0 }}
+              animate={{ scaleX: isHovered ? 1 : 0 }}
+              transition={{ scaleX: { duration: prefersReduced ? 0.15 : 0.35, ease: 'easeOut' } }}
+            />
+          )}
+        </div>
       </button>
 
-      {/* --- LABEL ROW (Fixed height keeps garment titles aligned) --- */}
-      <div
-        className="products-garment-label-container"
-        style={{
-          position: 'absolute',
-          bottom: 0,
-          left: '50%',
-          transform: 'translateX(-50%)',
-          width: '90%', // max-width 90% of cell
-          height: '44px',
-          display: 'flex',
-          flexDirection: 'column',
-          alignItems: 'center',
-          justifyContent: 'center',
-        }}
-      >
-        <span
-          className="products-garment-label text-center"
-          style={{
-            display: '-webkit-box',
-            WebkitLineClamp: 2,
-            WebkitBoxOrient: 'vertical',
-            overflow: 'hidden',
-            textWrap: 'balance',
-            textTransform: 'uppercase',
-            fontSize: '11px',
-            lineHeight: '1.25',
-            letterSpacing: '0.16em',
-            fontFamily: 'var(--font-inter)',
-            fontWeight: isSelected || isHovered ? 600 : 500,
-            color: isSelected || isHovered ? '#1a1814' : '#6b6256',
-            transition: prefersReduced ? 'none' : 'color 200ms ease',
-          }}
-        >
-          {garment.name}
-        </span>
-
-        {garment.isStyleConcept && (
-          <span className="mt-0.5 text-[7px] font-semibold uppercase tracking-[0.14em] text-[#8a704b]">New edit</span>
-        )}
-
-        {/* Selected item gold line: shared layoutId so it slides between items (E) */}
-        {prefersReduced ? (
-          <motion.span
-            className="absolute -bottom-1 h-px w-6"
-            style={{ backgroundColor: 'var(--accent)' }}
-            initial={false}
-            animate={{ opacity: isSelected ? 1 : 0 }}
-            transition={{ opacity: { duration: 0.15 } }}
-          />
-        ) : isSelected ? (
-          <motion.span
-            layoutId="active-garment-line"
-            className="absolute -bottom-1 h-px w-6"
-            style={{ backgroundColor: 'var(--accent)' }}
-            initial={false}
-            animate={{ opacity: 1 }}
-            transition={{ type: 'spring', stiffness: 380, damping: 32 }}
-          />
-        ) : null}
-
-        {/* Hovered non-selected line: grows from center scaleX 0->1 in 0.35s (D) */}
-        {!isSelected && (
-          <motion.span
-            className="absolute -bottom-1 h-px w-6"
-            style={{
-              backgroundColor: 'var(--accent)',
-              transformOrigin: 'center',
-            }}
-            initial={prefersReduced ? { opacity: 0 } : { scaleX: 0 }}
-            animate={prefersReduced ? { opacity: isHovered ? 1 : 0 } : { scaleX: isHovered ? 1 : 0 }}
-            transition={
-              prefersReduced
-                ? { opacity: { duration: 0.15 } }
-                : { scaleX: { duration: 0.35, ease: 'easeOut' } }
-            }
-          />
-        )}
-      </div>
+      {rackDebug && <span aria-hidden="true" className="products-rack-debug-crosshair" />}
     </motion.div>
   );
 }

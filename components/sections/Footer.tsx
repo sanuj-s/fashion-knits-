@@ -1,6 +1,7 @@
 import Link from 'next/link';
 import { ArrowUpRight, Mail, MapPin } from 'lucide-react';
 import { BrandLogo } from '@/components/ui/BrandLogo';
+import { UNIT3_PIN } from '@/src/data/company-content';
 
 const NAVIGATION = [
   ['Products', '/products'],
@@ -26,7 +27,7 @@ export function Footer() {
             <div className="mt-6 space-y-3 text-xs text-white/60">
               <p className="flex items-start gap-2.5"><MapPin aria-hidden="true" className="mt-0.5 h-4 w-4 shrink-0 text-accent" /> Head Office &amp; Unit 02 · 81/82 Angeripalayam Main Road, Tiruppur 641 603</p>
               <p className="flex items-start gap-2.5"><MapPin aria-hidden="true" className="mt-0.5 h-4 w-4 shrink-0 text-accent" /> Unit 01 · Shed No. 29, Netaji Apparel Park, New Tiruppur 641 666</p>
-              <p className="flex items-start gap-2.5"><MapPin aria-hidden="true" className="mt-0.5 h-4 w-4 shrink-0 text-accent" /> Unit 03 · SF No. 275, P.N. Road, Tiruppur</p>
+              <p className="flex items-start gap-2.5"><MapPin aria-hidden="true" className="mt-0.5 h-4 w-4 shrink-0 text-accent" /> Unit 03 · SF No. 275, P.N. Road, Tiruppur {UNIT3_PIN}</p>
             </div>
           </div>
 

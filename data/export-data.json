@@ -1,0 +1,5100 @@
+{
+  "meta": {
+    "asOf": "2026-12-14",
+    "about": "Indicative export data for Fashion Knits, Tiruppur. Transit ranges come from public forwarder and carrier sources, adjusted for South Indian ports. Production, order, payment and terms are policy defaults chosen like a mid-size knitwear exporter would; edit them in this file. Blocks marked review: true need business sign-off.",
+    "keyCountriesBy": "ISO 3166-1 alpha-2. For Natural Earth, read ISO_A2_EH (ISO_A2 is -99 for France, Norway and Kosovo).",
+    "reviewList": [
+      "global.production (sample, bulk and repeat days)",
+      "global.moq",
+      "global.payment",
+      "global.terms (offered terms, DDP on request)",
+      "FAQ answers on samples, inspection and claims",
+      "Countries with status 'restricted' or 'review'",
+      "Preferred gateway per country (confirm with your freight forwarder)",
+      "global.contact (WhatsApp number and reply hours)"
+    ],
+    "sources": [
+      {
+        "topic": "Suez return, India–Europe services",
+        "url": "https://gcaptain.com/maersk-hapag-lloyd-expand-suez-canal-return-with-three-more-gemini-services/"
+      },
+      {
+        "topic": "Suez status, Red Sea risk",
+        "url": "https://zedthree.io/briefs/suez-canal-return-red-sea"
+      },
+      {
+        "topic": "India to USA transit times 2026",
+        "url": "https://gofreight.com/blog/shipping-from-india-to-usa"
+      },
+      {
+        "topic": "India to USA and Germany transit times",
+        "url": "https://www.rohlig.com/route/india-united-states/"
+      },
+      {
+        "topic": "India to Germany transit times",
+        "url": "https://www.rohlig.com/route/india-germany/"
+      },
+      {
+        "topic": "Tiruppur MOQ and lead times",
+        "url": "https://www.einpresswire.com/article/922417719/texora-sourcing-introduces-flexible-knitwear-manufacturing-program-supporting-low-moq-and-scalable-export-production"
+      },
+      {
+        "topic": "Tiruppur lead time example",
+        "url": "https://www.fibre2fashion.com/industry-article/8922/submitArticleLink"
+      },
+      {
+        "topic": "India trade agreements 2026",
+        "url": "https://www.india-briefing.com/news/india-fta-tracker-2026-updates-42864.html/"
+      },
+      {
+        "topic": "India trade agreements list",
+        "url": "https://en.wikipedia.org/wiki/Free_trade_agreements_of_India"
+      },
+      {
+        "topic": "Sanctioned destinations 2026",
+        "url": "https://sanctionslawyers.net/ofac/what-are-the-7-sanctioned-countries"
+      },
+      {
+        "topic": "India–Pakistan trade suspension",
+        "url": "https://www.aljazeera.com/news/2026/11/11/how-are-pakistans-imports-from-india-growing-again-despite-tensions"
+      },
+      {
+        "topic": "Airport coordinates by IATA code",
+        "url": "https://ourairports.com/data/",
+        "details": "Coordinates resolved from the OurAirports public-domain airports.csv; legacy codes are matched against exact keyword entries within the country."
+      }
+    ]
+  },
+  "global": {
+    "review": true,
+    "origin": {
+      "city": "Tiruppur",
+      "state": "Tamil Nadu",
+      "country": "India",
+      "lat": 11.11,
+      "lon": 77.34,
+      "timezone": "Asia/Kolkata"
+    },
+    "production": {
+      "sampleDays": [
+        7,
+        14
+      ],
+      "bulkDays": [
+        45,
+        60
+      ],
+      "repeatDays": [
+        30,
+        45
+      ],
+      "basis": "After sample approval, fabric booking and order confirmation. Peak season can add time; the date is confirmed on your quote."
+    },
+    "moq": {
+      "perStyle": 500,
+      "perColourMin": 100,
+      "maxColoursPerStyle": 4,
+      "note": "500 pieces per style, split across up to four colours with at least 100 pieces per colour."
+    },
+    "payment": {
+      "standard": "30% advance by bank transfer with the order, 70% balance against copies of the shipping documents, before we release the originals.",
+      "alternative": "For larger repeat orders we can discuss an irrevocable letter of credit at sight."
+    },
+    "preCarriage": {
+      "seaPorts": [
+        {
+          "name": "V.O. Chidambaranar Port, Tuticorin",
+          "roadHours": [
+            6,
+            8
+          ],
+          "primary": true
+        },
+        {
+          "name": "Chennai / Kattupalli port",
+          "roadHours": [
+            8,
+            10
+          ]
+        },
+        {
+          "name": "Cochin (Vallarpadam) port",
+          "roadHours": [
+            4,
+            6
+          ]
+        }
+      ],
+      "airports": [
+        {
+          "name": "Coimbatore air cargo",
+          "iata": "CJB",
+          "roadHours": [
+            1,
+            2
+          ],
+          "primary": true
+        },
+        {
+          "name": "Chennai air cargo",
+          "iata": "MAA",
+          "roadHours": [
+            8,
+            10
+          ]
+        }
+      ],
+      "note": "Road times from Tiruppur are approximate."
+    },
+    "transitBasis": {
+      "sea": "Port to port from Tuticorin, Chennai or Cochin, including typical transshipment. Add road time to the Indian port and time for customs and import clearance.",
+      "air": "Airport to airport, including connections and cargo handling. Add 1 to 3 days for import clearance and delivery."
+    },
+    "terms": {
+      "sea": {
+        "offered": [
+          "FOB",
+          "CIF"
+        ],
+        "default": "FOB"
+      },
+      "air": {
+        "offered": [
+          "FCA",
+          "CPT"
+        ],
+        "default": "FCA"
+      },
+      "onRequest": [
+        "DDP"
+      ],
+      "standard": "Incoterms 2020",
+      "table": {
+        "FOB": {
+          "label": "Free On Board (sea only)",
+          "modes": [
+            "sea"
+          ],
+          "rows": {
+            "exportClearance": "us",
+            "mainFreight": "you",
+            "insurance": "you",
+            "importClearanceAndDuties": "you",
+            "deliveryToDoor": "you"
+          },
+          "risk": "Risk passes to you when the goods are on board the vessel at the Indian port."
+        },
+        "CIF": {
+          "label": "Cost, Insurance and Freight (sea only)",
+          "modes": [
+            "sea"
+          ],
+          "rows": {
+            "exportClearance": "us",
+            "mainFreight": "us",
+            "insurance": "us (minimum cover)",
+            "importClearanceAndDuties": "you",
+            "deliveryToDoor": "you"
+          },
+          "risk": "We pay freight and minimum insurance to your port, but risk still passes to you when the goods are on board at the Indian port."
+        },
+        "FCA": {
+          "label": "Free Carrier (air or any mode)",
+          "modes": [
+            "air",
+            "sea"
+          ],
+          "rows": {
+            "exportClearance": "us",
+            "mainFreight": "you",
+            "insurance": "you",
+            "importClearanceAndDuties": "you",
+            "deliveryToDoor": "you"
+          },
+          "risk": "Risk passes to you when we hand the goods to your carrier at the agreed place in India."
+        },
+        "CPT": {
+          "label": "Carriage Paid To (air or any mode)",
+          "modes": [
+            "air",
+            "sea"
+          ],
+          "rows": {
+            "exportClearance": "us",
+            "mainFreight": "us",
+            "insurance": "you",
+            "importClearanceAndDuties": "you",
+            "deliveryToDoor": "you"
+          },
+          "risk": "We pay freight to the agreed destination, but risk passes to you when the goods are handed to the first carrier in India."
+        },
+        "DDP": {
+          "label": "Delivered Duty Paid (on request)",
+          "modes": [
+            "air",
+            "sea"
+          ],
+          "onRequest": true,
+          "rows": {
+            "exportClearance": "us",
+            "mainFreight": "us",
+            "insurance": "us",
+            "importClearanceAndDuties": "us",
+            "deliveryToDoor": "us (you unload)"
+          },
+          "risk": "We carry the risk and cost until the goods reach your agreed address, ready for unloading. Offered case by case."
+        }
+      },
+      "closing": "Final terms are confirmed on your quote."
+    },
+    "documents": {
+      "weProvide": [
+        "Commercial invoice",
+        "Packing list",
+        "Shipping bill (Indian export customs declaration)",
+        "Bill of lading (sea) or air waybill (air)",
+        "Certificate of origin: non-preferential on request, preferential for destinations covered by an Indian trade agreement",
+        "Insurance certificate (CIF shipments)"
+      ],
+      "youArrange": [
+        "Importer registration or ID where your country requires one (for example an EORI number in the EU and UK, or an importer of record in the US)",
+        "A customs broker and the import declaration",
+        "Import duties and taxes, unless we ship DDP",
+        "Any import permit or product labelling rule in your market"
+      ]
+    },
+    "journey": {
+      "sea": [
+        {
+          "key": "production",
+          "title": "Production and quality check",
+          "detail": "Bulk production takes {production.bulkDays} days after sample approval and order confirmation. Quality checks run during and after production."
+        },
+        {
+          "key": "packing",
+          "title": "Packing and loading",
+          "detail": "Garments are poly-bagged and packed in export cartons with your shipping marks. A full order is loaded into a sealed container at our factory; smaller orders are consolidated at a container freight station near the port."
+        },
+        {
+          "key": "preCarriage",
+          "title": "Road to {originPort}",
+          "detail": "The container travels by road from Tiruppur to {originPort}, about {originRoadHours} hours."
+        },
+        {
+          "key": "exportClearance",
+          "title": "Export clearance",
+          "detail": "We file the shipping bill and export documents with Indian Customs. Once cleared, the container is loaded onto the vessel."
+        },
+        {
+          "key": "mainCarriage",
+          "title": "Sea freight",
+          "detail": "Port-to-port transit is typically {seaDays} days, depending on the vessel's route and any transshipment. We send you the bill of lading when the vessel sails."
+        },
+        {
+          "key": "arrival",
+          "title": "Arrival at {destinationGateway} and import clearance",
+          "detail": "Your customs broker clears the goods and pays duties and taxes, unless we ship DDP."
+        },
+        {
+          "key": "delivery",
+          "title": "Delivery",
+          "detail": "The goods are delivered to your warehouse. Under DDP we arrange this; under other terms your forwarder does."
+        }
+      ],
+      "air": [
+        {
+          "key": "production",
+          "title": "Production and quality check",
+          "detail": "Bulk production takes {production.bulkDays} days after sample approval and order confirmation. Urgent re-orders and samples can move faster; we confirm the date on your quote."
+        },
+        {
+          "key": "packing",
+          "title": "Packing and palletising",
+          "detail": "Cartons are packed to the airline's cargo requirements, with your shipping marks."
+        },
+        {
+          "key": "preCarriage",
+          "title": "Road to {originAirport}",
+          "detail": "The cartons travel by road from Tiruppur to {originAirport}, about {originRoadHours} hours."
+        },
+        {
+          "key": "exportClearance",
+          "title": "Export clearance",
+          "detail": "We file the shipping bill and Customs clears the goods at the air cargo terminal."
+        },
+        {
+          "key": "mainCarriage",
+          "title": "Air freight",
+          "detail": "Airport-to-airport transit is typically {airDays} days including connections. We send you the air waybill number at departure."
+        },
+        {
+          "key": "arrival",
+          "title": "Arrival at {destinationGateway} and import clearance",
+          "detail": "Your customs broker clears the goods and pays duties and taxes, unless we ship DDP."
+        },
+        {
+          "key": "delivery",
+          "title": "Delivery",
+          "detail": "The goods are delivered to your warehouse. Under DDP we arrange this; under other terms your forwarder does."
+        }
+      ]
+    },
+    "faqs": [
+      {
+        "q": "How long does production take?",
+        "a": "After sample approval and order confirmation, bulk production usually takes 45 to 60 days. Repeat orders on approved styles usually take 30 to 45 days. We confirm the date on your quote."
+      },
+      {
+        "q": "What is the minimum order?",
+        "a": "500 pieces per style, split across up to four colours with at least 100 pieces per colour. If you are placing a first trial order, message us and we will see what is possible."
+      },
+      {
+        "q": "Can I get a sample first?",
+        "a": "Yes. Development samples take 7 to 14 days. Sample and courier costs are charged and credited against your bulk order once you confirm it."
+      },
+      {
+        "q": "Should I choose sea or air freight?",
+        "a": "Sea suits bulk orders and costs the least per piece. Air suits urgent re-orders and samples and costs much more per kilo. Many buyers ship the bulk by sea and send a small first batch by air."
+      },
+      {
+        "q": "What are your payment terms?",
+        "a": "30% advance by bank transfer with the order and 70% against copies of the shipping documents, before we release the originals. For larger repeat orders we can discuss a letter of credit at sight."
+      },
+      {
+        "q": "Who pays import duties and taxes?",
+        "a": "You do under FOB, CIF, FCA and CPT. Under DDP we do. If your country has a trade agreement with India, a lower duty may apply, and we provide the origin documents you need."
+      },
+      {
+        "q": "Can I use my own freight forwarder?",
+        "a": "Yes. FOB for sea and FCA for air suit buyers with their own forwarder. We hand the goods over at the Indian port or airport, and your forwarder takes it from there."
+      },
+      {
+        "q": "Can I inspect the goods before they ship?",
+        "a": "Yes. You can send your own QC team or a third-party inspector to check the goods before shipping. We arrange access to the factory and the packing line."
+      },
+      {
+        "q": "How do I track my shipment?",
+        "a": "When the vessel sails or the flight departs, we send you the bill of lading or air waybill number. You can track it on the carrier's website, and we update you at each milestone."
+      },
+      {
+        "q": "What if the goods arrive damaged or late?",
+        "a": "Tell us the same day, with photos and the delivery documents. On insured shipments such as CIF we help you file the claim. On other terms the claim goes to your insurer or carrier, and we help with the documents."
+      }
+    ],
+    "contact": {
+      "whatsappNumber": null,
+      "replyHours": null,
+      "todo": "Add the business WhatsApp number in international format (digits only) and your reply hours, for example 'within 4 working hours'."
+    }
+  },
+  "lanes": {
+    "lk_mv": {
+      "label": "Sri Lanka and Maldives",
+      "sea": {
+        "days": [
+          3,
+          10
+        ]
+      },
+      "air": {
+        "days": [
+          1,
+          3
+        ]
+      }
+    },
+    "south_asia": {
+      "label": "Bangladesh, Nepal and Bhutan",
+      "sea": {
+        "days": [
+          8,
+          18
+        ]
+      },
+      "air": {
+        "days": [
+          2,
+          4
+        ]
+      }
+    },
+    "gulf": {
+      "label": "Gulf (UAE, Qatar, Bahrain, Kuwait, Oman, Iraq)",
+      "sea": {
+        "days": [
+          7,
+          16
+        ]
+      },
+      "air": {
+        "days": [
+          1,
+          3
+        ]
+      }
+    },
+    "red_sea": {
+      "label": "Red Sea, Jordan and Egypt",
+      "sea": {
+        "days": [
+          14,
+          28
+        ]
+      },
+      "air": {
+        "days": [
+          2,
+          4
+        ]
+      },
+      "routingNote": "Some container services have returned to the Suez Canal and others still sail around Africa, so transit varies with the vessel. The range covers both. Your booking confirms the routing. Status checked 14 December 2026."
+    },
+    "east_med": {
+      "label": "Eastern Mediterranean",
+      "sea": {
+        "days": [
+          18,
+          32
+        ]
+      },
+      "air": {
+        "days": [
+          2,
+          4
+        ]
+      },
+      "routingNote": "Some container services have returned to the Suez Canal and others still sail around Africa, so transit varies with the vessel. The range covers both. Your booking confirms the routing. Status checked 14 December 2026."
+    },
+    "se_asia": {
+      "label": "Southeast Asia",
+      "sea": {
+        "days": [
+          8,
+          22
+        ]
+      },
+      "air": {
+        "days": [
+          2,
+          5
+        ]
+      }
+    },
+    "east_asia": {
+      "label": "East Asia",
+      "sea": {
+        "days": [
+          16,
+          32
+        ]
+      },
+      "air": {
+        "days": [
+          2,
+          5
+        ]
+      }
+    },
+    "oceania": {
+      "label": "Australia, New Zealand and the Pacific",
+      "sea": {
+        "days": [
+          22,
+          42
+        ]
+      },
+      "air": {
+        "days": [
+          3,
+          6
+        ]
+      }
+    },
+    "eu_nw": {
+      "label": "North-West Europe and the UK",
+      "sea": {
+        "days": [
+          28,
+          45
+        ]
+      },
+      "air": {
+        "days": [
+          3,
+          6
+        ]
+      },
+      "routingNote": "Some container services have returned to the Suez Canal and others still sail around Africa, so transit varies with the vessel. The range covers both. Your booking confirms the routing. Status checked 14 December 2026."
+    },
+    "eu_med": {
+      "label": "Southern Europe and the Adriatic",
+      "sea": {
+        "days": [
+          22,
+          40
+        ]
+      },
+      "air": {
+        "days": [
+          3,
+          6
+        ]
+      },
+      "routingNote": "Some container services have returned to the Suez Canal and others still sail around Africa, so transit varies with the vessel. The range covers both. Your booking confirms the routing. Status checked 14 December 2026."
+    },
+    "eu_east": {
+      "label": "Black Sea, Caucasus and Central Asia",
+      "sea": {
+        "days": [
+          28,
+          48
+        ]
+      },
+      "air": {
+        "days": [
+          3,
+          6
+        ]
+      },
+      "routingNote": "Some container services have returned to the Suez Canal and others still sail around Africa, so transit varies with the vessel. The range covers both. Your booking confirms the routing. Status checked 14 December 2026."
+    },
+    "africa_east": {
+      "label": "East Africa and Indian Ocean islands",
+      "sea": {
+        "days": [
+          12,
+          28
+        ]
+      },
+      "air": {
+        "days": [
+          2,
+          5
+        ]
+      }
+    },
+    "africa_south": {
+      "label": "Southern Africa",
+      "sea": {
+        "days": [
+          18,
+          32
+        ]
+      },
+      "air": {
+        "days": [
+          3,
+          6
+        ]
+      }
+    },
+    "africa_west": {
+      "label": "West and Central Africa",
+      "sea": {
+        "days": [
+          28,
+          50
+        ]
+      },
+      "air": {
+        "days": [
+          3,
+          7
+        ]
+      }
+    },
+    "africa_north": {
+      "label": "North Africa",
+      "sea": {
+        "days": [
+          20,
+          40
+        ]
+      },
+      "air": {
+        "days": [
+          3,
+          6
+        ]
+      },
+      "routingNote": "Some container services have returned to the Suez Canal and others still sail around Africa, so transit varies with the vessel. The range covers both. Your booking confirms the routing. Status checked 14 December 2026."
+    },
+    "north_america": {
+      "label": "United States and Canada",
+      "sea": {
+        "days": [
+          32,
+          48
+        ]
+      },
+      "air": {
+        "days": [
+          3,
+          7
+        ]
+      },
+      "routingNote": "Some container services have returned to the Suez Canal and others still sail around Africa, so transit varies with the vessel. The range covers both. Your booking confirms the routing. Status checked 14 December 2026."
+    },
+    "central_america": {
+      "label": "Mexico, Central America, Caribbean and northern South America",
+      "sea": {
+        "days": [
+          36,
+          55
+        ]
+      },
+      "air": {
+        "days": [
+          4,
+          8
+        ]
+      }
+    },
+    "sa_east": {
+      "label": "South America, Atlantic coast",
+      "sea": {
+        "days": [
+          32,
+          50
+        ]
+      },
+      "air": {
+        "days": [
+          4,
+          8
+        ]
+      }
+    },
+    "sa_west": {
+      "label": "South America, Pacific coast",
+      "sea": {
+        "days": [
+          38,
+          58
+        ]
+      },
+      "air": {
+        "days": [
+          4,
+          8
+        ]
+      }
+    }
+  },
+  "statusMessages": {
+    "restricted": {
+      "title": "We can't ship to {country}",
+      "body": "We don't accept orders for this destination because of sanctions, banking and shipping-line restrictions. If you think this is a mistake, message our team."
+    },
+    "review": {
+      "title": "Orders to {country} are reviewed first",
+      "body": "Shipping lines, banks and insurers apply extra conditions to this destination. Message us before you plan an order, and our team will tell you what is possible."
+    },
+    "domestic": {
+      "title": "Orders within India",
+      "body": "Orders within India are handled by our sales team. Message us on WhatsApp or send an enquiry."
+    }
+  },
+  "countries": {
+    "GB": {
+      "name": "United Kingdom",
+      "continent": "Europe",
+      "status": "open",
+      "lane": "eu_nw",
+      "seaGateway": {
+        "name": "Felixstowe",
+        "lat": 51.95,
+        "lon": 1.31
+      },
+      "altPorts": [
+        "London Gateway",
+        "Southampton"
+      ],
+      "airport": {
+        "name": "London Heathrow",
+        "iata": "LHR",
+        "lat": 51.470748,
+        "lon": -0.459909
+      },
+      "landlocked": false,
+      "inland": null,
+      "tradeAgreement": "India–UK CETA, in force since 15 July 2026",
+      "notes": [
+        "You need a UK EORI number to import."
+      ]
+    },
+    "IE": {
+      "name": "Ireland",
+      "continent": "Europe",
+      "status": "open",
+      "lane": "eu_nw",
+      "seaGateway": {
+        "name": "Dublin Port",
+        "lat": 53.35,
+        "lon": -6.2
+      },
+      "airport": {
+        "name": "Dublin",
+        "iata": "DUB",
+        "lat": 53.428713,
+        "lon": -6.262121
+      },
+      "landlocked": false,
+      "inland": null,
+      "tradeAgreement": null,
+      "notes": [
+        "The India–EU free trade agreement was concluded in January 2026 and is not in force yet. Confirm which duty applies today. You need an EORI number to import into the EU."
+      ]
+    },
+    "FR": {
+      "name": "France",
+      "continent": "Europe",
+      "status": "open",
+      "lane": "eu_nw",
+      "seaGateway": {
+        "name": "Le Havre",
+        "lat": 49.48,
+        "lon": 0.11
+      },
+      "altPorts": [
+        "Marseille-Fos"
+      ],
+      "airport": {
+        "name": "Paris Charles de Gaulle",
+        "iata": "CDG",
+        "lat": 49.00896,
+        "lon": 2.554117
+      },
+      "landlocked": false,
+      "inland": null,
+      "tradeAgreement": null,
+      "notes": [
+        "The India–EU free trade agreement was concluded in January 2026 and is not in force yet. Confirm which duty applies today. You need an EORI number to import into the EU."
+      ]
+    },
+    "BE": {
+      "name": "Belgium",
+      "continent": "Europe",
+      "status": "open",
+      "lane": "eu_nw",
+      "seaGateway": {
+        "name": "Antwerp-Bruges",
+        "lat": 51.28,
+        "lon": 4.33
+      },
+      "airport": {
+        "name": "Brussels",
+        "iata": "BRU",
+        "lat": 50.901402,
+        "lon": 4.48444
+      },
+      "landlocked": false,
+      "inland": null,
+      "tradeAgreement": null,
+      "notes": [
+        "The India–EU free trade agreement was concluded in January 2026 and is not in force yet. Confirm which duty applies today. You need an EORI number to import into the EU."
+      ]
+    },
+    "NL": {
+      "name": "Netherlands",
+      "continent": "Europe",
+      "status": "open",
+      "lane": "eu_nw",
+      "seaGateway": {
+        "name": "Rotterdam",
+        "lat": 51.95,
+        "lon": 4.14
+      },
+      "altPorts": [
+        "Amsterdam"
+      ],
+      "airport": {
+        "name": "Amsterdam Schiphol",
+        "iata": "AMS",
+        "lat": 52.308601,
+        "lon": 4.76389
+      },
+      "landlocked": false,
+      "inland": null,
+      "tradeAgreement": null,
+      "notes": [
+        "The India–EU free trade agreement was concluded in January 2026 and is not in force yet. Confirm which duty applies today. You need an EORI number to import into the EU."
+      ]
+    },
+    "DE": {
+      "name": "Germany",
+      "continent": "Europe",
+      "status": "open",
+      "lane": "eu_nw",
+      "seaGateway": {
+        "name": "Hamburg",
+        "lat": 53.54,
+        "lon": 9.98
+      },
+      "altPorts": [
+        "Bremerhaven"
+      ],
+      "airport": {
+        "name": "Frankfurt",
+        "iata": "FRA",
+        "lat": 50.026706,
+        "lon": 8.55835
+      },
+      "landlocked": false,
+      "inland": null,
+      "tradeAgreement": null,
+      "notes": [
+        "The India–EU free trade agreement was concluded in January 2026 and is not in force yet. Confirm which duty applies today. You need an EORI number to import into the EU."
+      ]
+    },
+    "LU": {
+      "name": "Luxembourg",
+      "continent": "Europe",
+      "status": "open",
+      "lane": "eu_nw",
+      "seaGateway": {
+        "name": "Antwerp-Bruges",
+        "lat": 51.28,
+        "lon": 4.33
+      },
+      "airport": {
+        "name": "Luxembourg",
+        "iata": "LUX",
+        "lat": 49.626845,
+        "lon": 6.212134
+      },
+      "landlocked": true,
+      "inland": {
+        "mode": "road or rail",
+        "days": [
+          2,
+          5
+        ]
+      },
+      "tradeAgreement": null,
+      "notes": [
+        "Luxembourg has no sea port. Sea freight goes to Antwerp-Bruges and continues by road or rail.",
+        "The India–EU free trade agreement was concluded in January 2026 and is not in force yet. Confirm which duty applies today. You need an EORI number to import into the EU."
+      ]
+    },
+    "DK": {
+      "name": "Denmark",
+      "continent": "Europe",
+      "status": "open",
+      "lane": "eu_nw",
+      "seaGateway": {
+        "name": "Aarhus",
+        "lat": 56.16,
+        "lon": 10.22
+      },
+      "airport": {
+        "name": "Copenhagen",
+        "iata": "CPH",
+        "lat": 55.617900848389,
+        "lon": 12.656000137329
+      },
+      "landlocked": false,
+      "inland": null,
+      "tradeAgreement": null,
+      "notes": [
+        "The India–EU free trade agreement was concluded in January 2026 and is not in force yet. Confirm which duty applies today. You need an EORI number to import into the EU."
+      ]
+    },
+    "SE": {
+      "name": "Sweden",
+      "continent": "Europe",
+      "status": "open",
+      "lane": "eu_nw",
+      "seaGateway": {
+        "name": "Gothenburg",
+        "lat": 57.69,
+        "lon": 11.93
+      },
+      "airport": {
+        "name": "Stockholm Arlanda",
+        "iata": "ARN",
+        "lat": 59.64849,
+        "lon": 17.928829
+      },
+      "landlocked": false,
+      "inland": null,
+      "tradeAgreement": null,
+      "notes": [
+        "The India–EU free trade agreement was concluded in January 2026 and is not in force yet. Confirm which duty applies today. You need an EORI number to import into the EU."
+      ]
+    },
+    "NO": {
+      "name": "Norway",
+      "continent": "Europe",
+      "status": "open",
+      "lane": "eu_nw",
+      "seaGateway": {
+        "name": "Oslo",
+        "lat": 59.9,
+        "lon": 10.74
+      },
+      "airport": {
+        "name": "Oslo",
+        "iata": "OSL",
+        "lat": 60.193901,
+        "lon": 11.1004
+      },
+      "landlocked": false,
+      "inland": null,
+      "tradeAgreement": "India–EFTA TEPA, in force since 1 October 2025",
+      "notes": []
+    },
+    "FI": {
+      "name": "Finland",
+      "continent": "Europe",
+      "status": "open",
+      "lane": "eu_nw",
+      "seaGateway": {
+        "name": "Helsinki",
+        "lat": 60.21,
+        "lon": 25.19
+      },
+      "airport": {
+        "name": "Helsinki",
+        "iata": "HEL",
+        "lat": 60.318363,
+        "lon": 24.963341
+      },
+      "landlocked": false,
+      "inland": null,
+      "tradeAgreement": null,
+      "notes": [
+        "The India–EU free trade agreement was concluded in January 2026 and is not in force yet. Confirm which duty applies today. You need an EORI number to import into the EU."
+      ]
+    },
+    "IS": {
+      "name": "Iceland",
+      "continent": "Europe",
+      "status": "open",
+      "lane": "eu_nw",
+      "seaGateway": {
+        "name": "Reykjavik",
+        "lat": 64.15,
+        "lon": -21.94
+      },
+      "airport": {
+        "name": "Keflavik",
+        "iata": "KEF",
+        "lat": 63.985001,
+        "lon": -22.6056
+      },
+      "landlocked": false,
+      "inland": null,
+      "tradeAgreement": "India–EFTA TEPA, in force since 1 October 2025",
+      "notes": []
+    },
+    "EE": {
+      "name": "Estonia",
+      "continent": "Europe",
+      "status": "open",
+      "lane": "eu_nw",
+      "seaGateway": {
+        "name": "Tallinn",
+        "lat": 59.47,
+        "lon": 24.77
+      },
+      "airport": {
+        "name": "Tallinn",
+        "iata": "TLL",
+        "lat": 59.413246,
+        "lon": 24.83264
+      },
+      "landlocked": false,
+      "inland": null,
+      "tradeAgreement": null,
+      "notes": [
+        "The India–EU free trade agreement was concluded in January 2026 and is not in force yet. Confirm which duty applies today. You need an EORI number to import into the EU."
+      ]
+    },
+    "LV": {
+      "name": "Latvia",
+      "continent": "Europe",
+      "status": "open",
+      "lane": "eu_nw",
+      "seaGateway": {
+        "name": "Riga",
+        "lat": 56.96,
+        "lon": 24.1
+      },
+      "airport": {
+        "name": "Riga",
+        "iata": "RIX",
+        "lat": 56.920752,
+        "lon": 23.970711
+      },
+      "landlocked": false,
+      "inland": null,
+      "tradeAgreement": null,
+      "notes": [
+        "The India–EU free trade agreement was concluded in January 2026 and is not in force yet. Confirm which duty applies today. You need an EORI number to import into the EU."
+      ]
+    },
+    "LT": {
+      "name": "Lithuania",
+      "continent": "Europe",
+      "status": "open",
+      "lane": "eu_nw",
+      "seaGateway": {
+        "name": "Klaipėda",
+        "lat": 55.7,
+        "lon": 21.13
+      },
+      "airport": {
+        "name": "Vilnius",
+        "iata": "VNO",
+        "lat": 54.634102,
+        "lon": 25.285801
+      },
+      "landlocked": false,
+      "inland": null,
+      "tradeAgreement": null,
+      "notes": [
+        "The India–EU free trade agreement was concluded in January 2026 and is not in force yet. Confirm which duty applies today. You need an EORI number to import into the EU."
+      ]
+    },
+    "PL": {
+      "name": "Poland",
+      "continent": "Europe",
+      "status": "open",
+      "lane": "eu_nw",
+      "seaGateway": {
+        "name": "Gdańsk",
+        "lat": 54.4,
+        "lon": 18.72
+      },
+      "airport": {
+        "name": "Warsaw Chopin",
+        "iata": "WAW",
+        "lat": 52.165699,
+        "lon": 20.9671
+      },
+      "landlocked": false,
+      "inland": null,
+      "tradeAgreement": null,
+      "notes": [
+        "The India–EU free trade agreement was concluded in January 2026 and is not in force yet. Confirm which duty applies today. You need an EORI number to import into the EU."
+      ]
+    },
+    "CZ": {
+      "name": "Czechia",
+      "continent": "Europe",
+      "status": "open",
+      "lane": "eu_nw",
+      "seaGateway": {
+        "name": "Hamburg",
+        "lat": 53.54,
+        "lon": 9.98
+      },
+      "airport": {
+        "name": "Prague",
+        "iata": "PRG",
+        "lat": 50.100874,
+        "lon": 14.259911
+      },
+      "landlocked": true,
+      "inland": {
+        "mode": "road or rail",
+        "days": [
+          2,
+          5
+        ]
+      },
+      "tradeAgreement": null,
+      "notes": [
+        "Czechia has no sea port. Sea freight goes to Hamburg and continues by road or rail.",
+        "The India–EU free trade agreement was concluded in January 2026 and is not in force yet. Confirm which duty applies today. You need an EORI number to import into the EU."
+      ]
+    },
+    "CH": {
+      "name": "Switzerland",
+      "continent": "Europe",
+      "status": "open",
+      "lane": "eu_nw",
+      "seaGateway": {
+        "name": "Rotterdam",
+        "lat": 51.95,
+        "lon": 4.14
+      },
+      "airport": {
+        "name": "Zurich",
+        "iata": "ZRH",
+        "lat": 47.458056,
+        "lon": 8.548056
+      },
+      "landlocked": true,
+      "inland": {
+        "mode": "road or rail",
+        "days": [
+          2,
+          5
+        ]
+      },
+      "tradeAgreement": "India–EFTA TEPA, in force since 1 October 2025",
+      "notes": [
+        "Switzerland has no sea port. Sea freight goes to Rotterdam and continues by road or rail."
+      ]
+    },
+    "LI": {
+      "name": "Liechtenstein",
+      "continent": "Europe",
+      "status": "open",
+      "lane": "eu_nw",
+      "seaGateway": {
+        "name": "Rotterdam",
+        "lat": 51.95,
+        "lon": 4.14
+      },
+      "airport": {
+        "name": "Zurich",
+        "iata": "ZRH",
+        "lat": 47.458056,
+        "lon": 8.548056
+      },
+      "landlocked": true,
+      "inland": {
+        "mode": "road or rail",
+        "days": [
+          2,
+          5
+        ]
+      },
+      "tradeAgreement": "India–EFTA TEPA, in force since 1 October 2025",
+      "notes": [
+        "Liechtenstein has no sea port. Sea freight goes to Rotterdam and continues by road or rail."
+      ]
+    },
+    "AT": {
+      "name": "Austria",
+      "continent": "Europe",
+      "status": "open",
+      "lane": "eu_med",
+      "seaGateway": {
+        "name": "Koper",
+        "lat": 45.55,
+        "lon": 13.73
+      },
+      "airport": {
+        "name": "Vienna",
+        "iata": "VIE",
+        "lat": 48.110298,
+        "lon": 16.5697
+      },
+      "landlocked": true,
+      "inland": {
+        "mode": "road or rail",
+        "days": [
+          2,
+          5
+        ]
+      },
+      "tradeAgreement": null,
+      "notes": [
+        "Austria has no sea port. Sea freight goes to Koper and continues by road or rail.",
+        "The India–EU free trade agreement was concluded in January 2026 and is not in force yet. Confirm which duty applies today. You need an EORI number to import into the EU."
+      ]
+    },
+    "SK": {
+      "name": "Slovakia",
+      "continent": "Europe",
+      "status": "open",
+      "lane": "eu_med",
+      "seaGateway": {
+        "name": "Koper",
+        "lat": 45.55,
+        "lon": 13.73
+      },
+      "airport": {
+        "name": "Vienna",
+        "iata": "VIE",
+        "lat": 48.110298,
+        "lon": 16.5697
+      },
+      "landlocked": true,
+      "inland": {
+        "mode": "road or rail",
+        "days": [
+          2,
+          5
+        ]
+      },
+      "tradeAgreement": null,
+      "notes": [
+        "Slovakia has no sea port. Sea freight goes to Koper and continues by road or rail.",
+        "The India–EU free trade agreement was concluded in January 2026 and is not in force yet. Confirm which duty applies today. You need an EORI number to import into the EU."
+      ]
+    },
+    "HU": {
+      "name": "Hungary",
+      "continent": "Europe",
+      "status": "open",
+      "lane": "eu_med",
+      "seaGateway": {
+        "name": "Koper",
+        "lat": 45.55,
+        "lon": 13.73
+      },
+      "airport": {
+        "name": "Budapest",
+        "iata": "BUD",
+        "lat": 47.43018,
+        "lon": 19.262393
+      },
+      "landlocked": true,
+      "inland": {
+        "mode": "road or rail",
+        "days": [
+          2,
+          5
+        ]
+      },
+      "tradeAgreement": null,
+      "notes": [
+        "Hungary has no sea port. Sea freight goes to Koper and continues by road or rail.",
+        "The India–EU free trade agreement was concluded in January 2026 and is not in force yet. Confirm which duty applies today. You need an EORI number to import into the EU."
+      ]
+    },
+    "SI": {
+      "name": "Slovenia",
+      "continent": "Europe",
+      "status": "open",
+      "lane": "eu_med",
+      "seaGateway": {
+        "name": "Koper",
+        "lat": 45.55,
+        "lon": 13.73
+      },
+      "airport": {
+        "name": "Ljubljana",
+        "iata": "LJU",
+        "lat": 46.223701,
+        "lon": 14.4576
+      },
+      "landlocked": false,
+      "inland": null,
+      "tradeAgreement": null,
+      "notes": [
+        "The India–EU free trade agreement was concluded in January 2026 and is not in force yet. Confirm which duty applies today. You need an EORI number to import into the EU."
+      ]
+    },
+    "HR": {
+      "name": "Croatia",
+      "continent": "Europe",
+      "status": "open",
+      "lane": "eu_med",
+      "seaGateway": {
+        "name": "Rijeka",
+        "lat": 45.32,
+        "lon": 14.43
+      },
+      "airport": {
+        "name": "Zagreb",
+        "iata": "ZAG",
+        "lat": 45.742901,
+        "lon": 16.0688
+      },
+      "landlocked": false,
+      "inland": null,
+      "tradeAgreement": null,
+      "notes": [
+        "The India–EU free trade agreement was concluded in January 2026 and is not in force yet. Confirm which duty applies today. You need an EORI number to import into the EU."
+      ]
+    },
+    "ES": {
+      "name": "Spain",
+      "continent": "Europe",
+      "status": "open",
+      "lane": "eu_med",
+      "seaGateway": {
+        "name": "Valencia",
+        "lat": 39.45,
+        "lon": -0.32
+      },
+      "altPorts": [
+        "Barcelona",
+        "Algeciras"
+      ],
+      "airport": {
+        "name": "Madrid",
+        "iata": "MAD",
+        "lat": 40.493407,
+        "lon": -3.572249
+      },
+      "landlocked": false,
+      "inland": null,
+      "tradeAgreement": null,
+      "notes": [
+        "The India–EU free trade agreement was concluded in January 2026 and is not in force yet. Confirm which duty applies today. You need an EORI number to import into the EU."
+      ]
+    },
+    "PT": {
+      "name": "Portugal",
+      "continent": "Europe",
+      "status": "open",
+      "lane": "eu_med",
+      "seaGateway": {
+        "name": "Lisbon",
+        "lat": 38.7,
+        "lon": -9.15
+      },
+      "airport": {
+        "name": "Lisbon",
+        "iata": "LIS",
+        "lat": 38.7813,
+        "lon": -9.13592
+      },
+      "landlocked": false,
+      "inland": null,
+      "tradeAgreement": null,
+      "notes": [
+        "The India–EU free trade agreement was concluded in January 2026 and is not in force yet. Confirm which duty applies today. You need an EORI number to import into the EU."
+      ]
+    },
+    "IT": {
+      "name": "Italy",
+      "continent": "Europe",
+      "status": "open",
+      "lane": "eu_med",
+      "seaGateway": {
+        "name": "Genoa",
+        "lat": 44.41,
+        "lon": 8.92
+      },
+      "altPorts": [
+        "La Spezia"
+      ],
+      "airport": {
+        "name": "Milan Malpensa",
+        "iata": "MXP",
+        "lat": 45.6306,
+        "lon": 8.72811
+      },
+      "landlocked": false,
+      "inland": null,
+      "tradeAgreement": null,
+      "notes": [
+        "The India–EU free trade agreement was concluded in January 2026 and is not in force yet. Confirm which duty applies today. You need an EORI number to import into the EU."
+      ]
+    },
+    "MT": {
+      "name": "Malta",
+      "continent": "Europe",
+      "status": "open",
+      "lane": "eu_med",
+      "seaGateway": {
+        "name": "Marsaxlokk",
+        "lat": 35.84,
+        "lon": 14.54
+      },
+      "airport": {
+        "name": "Malta",
+        "iata": "MLA",
+        "lat": 35.845932,
+        "lon": 14.491546
+      },
+      "landlocked": false,
+      "inland": null,
+      "tradeAgreement": null,
+      "notes": [
+        "The India–EU free trade agreement was concluded in January 2026 and is not in force yet. Confirm which duty applies today. You need an EORI number to import into the EU."
+      ]
+    },
+    "GR": {
+      "name": "Greece",
+      "continent": "Europe",
+      "status": "open",
+      "lane": "eu_med",
+      "seaGateway": {
+        "name": "Piraeus",
+        "lat": 37.94,
+        "lon": 23.63
+      },
+      "airport": {
+        "name": "Athens",
+        "iata": "ATH",
+        "lat": 37.936401,
+        "lon": 23.9445
+      },
+      "landlocked": false,
+      "inland": null,
+      "tradeAgreement": null,
+      "notes": [
+        "The India–EU free trade agreement was concluded in January 2026 and is not in force yet. Confirm which duty applies today. You need an EORI number to import into the EU."
+      ]
+    },
+    "AL": {
+      "name": "Albania",
+      "continent": "Europe",
+      "status": "open",
+      "lane": "eu_med",
+      "seaGateway": {
+        "name": "Durrës",
+        "lat": 41.31,
+        "lon": 19.45
+      },
+      "airport": {
+        "name": "Tirana",
+        "iata": "TIA",
+        "lat": 41.4147,
+        "lon": 19.7206
+      },
+      "landlocked": false,
+      "inland": null,
+      "tradeAgreement": null,
+      "notes": []
+    },
+    "ME": {
+      "name": "Montenegro",
+      "continent": "Europe",
+      "status": "open",
+      "lane": "eu_med",
+      "seaGateway": {
+        "name": "Bar",
+        "lat": 42.09,
+        "lon": 19.09
+      },
+      "airport": {
+        "name": "Podgorica",
+        "iata": "TGD",
+        "lat": 42.359402,
+        "lon": 19.2519
+      },
+      "landlocked": false,
+      "inland": null,
+      "tradeAgreement": null,
+      "notes": []
+    },
+    "BA": {
+      "name": "Bosnia and Herzegovina",
+      "continent": "Europe",
+      "status": "open",
+      "lane": "eu_med",
+      "seaGateway": {
+        "name": "Ploče",
+        "lat": 43.05,
+        "lon": 17.43
+      },
+      "airport": {
+        "name": "Sarajevo",
+        "iata": "SJJ",
+        "lat": 43.8246,
+        "lon": 18.331499
+      },
+      "landlocked": false,
+      "inland": {
+        "mode": "road or rail",
+        "days": [
+          2,
+          5
+        ]
+      },
+      "tradeAgreement": null,
+      "notes": [
+        "Sea freight goes to Ploče and continues by road."
+      ]
+    },
+    "MK": {
+      "name": "North Macedonia",
+      "continent": "Europe",
+      "status": "open",
+      "lane": "eu_med",
+      "seaGateway": {
+        "name": "Thessaloniki",
+        "lat": 40.63,
+        "lon": 22.93
+      },
+      "airport": {
+        "name": "Skopje",
+        "iata": "SKP",
+        "lat": 41.958087,
+        "lon": 21.622581
+      },
+      "landlocked": true,
+      "inland": {
+        "mode": "road or rail",
+        "days": [
+          2,
+          5
+        ]
+      },
+      "tradeAgreement": null,
+      "notes": [
+        "North Macedonia has no sea port. Sea freight goes to Thessaloniki and continues by road or rail."
+      ]
+    },
+    "RS": {
+      "name": "Serbia",
+      "continent": "Europe",
+      "status": "open",
+      "lane": "eu_med",
+      "seaGateway": {
+        "name": "Thessaloniki",
+        "lat": 40.63,
+        "lon": 22.93
+      },
+      "airport": {
+        "name": "Belgrade",
+        "iata": "BEG",
+        "lat": 44.818401,
+        "lon": 20.309099
+      },
+      "landlocked": true,
+      "inland": {
+        "mode": "road or rail",
+        "days": [
+          4,
+          10
+        ]
+      },
+      "tradeAgreement": null,
+      "notes": [
+        "Serbia has no sea port. Sea freight goes to Thessaloniki and continues by road or rail."
+      ]
+    },
+    "XK": {
+      "name": "Kosovo",
+      "continent": "Europe",
+      "status": "open",
+      "lane": "eu_med",
+      "seaGateway": {
+        "name": "Durrës",
+        "lat": 41.31,
+        "lon": 19.45
+      },
+      "airport": {
+        "name": "Pristina",
+        "iata": "PRN",
+        "lat": 42.5728,
+        "lon": 21.035801
+      },
+      "landlocked": true,
+      "inland": {
+        "mode": "road or rail",
+        "days": [
+          2,
+          5
+        ]
+      },
+      "tradeAgreement": null,
+      "notes": [
+        "Kosovo has no sea port. Sea freight goes to Durrës and continues by road or rail."
+      ]
+    },
+    "AD": {
+      "name": "Andorra",
+      "continent": "Europe",
+      "status": "open",
+      "lane": "eu_med",
+      "seaGateway": {
+        "name": "Barcelona",
+        "lat": 41.35,
+        "lon": 2.17
+      },
+      "airport": {
+        "name": "Barcelona",
+        "iata": "BCN",
+        "lat": 41.2971,
+        "lon": 2.07846
+      },
+      "landlocked": true,
+      "inland": {
+        "mode": "road or rail",
+        "days": [
+          2,
+          5
+        ]
+      },
+      "tradeAgreement": null,
+      "notes": [
+        "Andorra has no sea port. Sea freight goes to Barcelona and continues by road or rail."
+      ]
+    },
+    "MC": {
+      "name": "Monaco",
+      "continent": "Europe",
+      "status": "open",
+      "lane": "eu_med",
+      "seaGateway": {
+        "name": "Genoa",
+        "lat": 44.41,
+        "lon": 8.92
+      },
+      "airport": {
+        "name": "Nice",
+        "iata": "NCE",
+        "lat": 43.658401,
+        "lon": 7.21587
+      },
+      "landlocked": false,
+      "inland": {
+        "mode": "road or rail",
+        "days": [
+          2,
+          5
+        ]
+      },
+      "tradeAgreement": null,
+      "notes": [
+        "Sea freight goes to Genoa and continues by road."
+      ]
+    },
+    "SM": {
+      "name": "San Marino",
+      "continent": "Europe",
+      "status": "open",
+      "lane": "eu_med",
+      "seaGateway": {
+        "name": "Ravenna",
+        "lat": 44.49,
+        "lon": 12.28
+      },
+      "airport": {
+        "name": "Bologna",
+        "iata": "BLQ",
+        "lat": 44.5354,
+        "lon": 11.2887
+      },
+      "landlocked": true,
+      "inland": {
+        "mode": "road or rail",
+        "days": [
+          2,
+          5
+        ]
+      },
+      "tradeAgreement": null,
+      "notes": [
+        "San Marino has no sea port. Sea freight goes to Ravenna and continues by road or rail."
+      ]
+    },
+    "RO": {
+      "name": "Romania",
+      "continent": "Europe",
+      "status": "open",
+      "lane": "eu_east",
+      "seaGateway": {
+        "name": "Constanța",
+        "lat": 44.17,
+        "lon": 28.66
+      },
+      "airport": {
+        "name": "Bucharest",
+        "iata": "OTP",
+        "lat": 44.571792,
+        "lon": 26.103285
+      },
+      "landlocked": false,
+      "inland": null,
+      "tradeAgreement": null,
+      "notes": [
+        "The India–EU free trade agreement was concluded in January 2026 and is not in force yet. Confirm which duty applies today. You need an EORI number to import into the EU."
+      ]
+    },
+    "BG": {
+      "name": "Bulgaria",
+      "continent": "Europe",
+      "status": "open",
+      "lane": "eu_east",
+      "seaGateway": {
+        "name": "Varna",
+        "lat": 43.19,
+        "lon": 27.93
+      },
+      "airport": {
+        "name": "Sofia",
+        "iata": "SOF",
+        "lat": 42.696357,
+        "lon": 23.417671
+      },
+      "landlocked": false,
+      "inland": null,
+      "tradeAgreement": null,
+      "notes": [
+        "The India–EU free trade agreement was concluded in January 2026 and is not in force yet. Confirm which duty applies today. You need an EORI number to import into the EU."
+      ]
+    },
+    "UA": {
+      "name": "Ukraine",
+      "continent": "Europe",
+      "status": "review",
+      "lane": "eu_east",
+      "seaGateway": {
+        "name": "Constanța",
+        "lat": 44.17,
+        "lon": 28.66
+      },
+      "airport": {
+        "name": "Warsaw Chopin",
+        "iata": "WAW",
+        "lat": 52.165699,
+        "lon": 20.9671
+      },
+      "landlocked": false,
+      "inland": {
+        "mode": "road or rail",
+        "days": [
+          4,
+          10
+        ]
+      },
+      "tradeAgreement": null,
+      "notes": [
+        "Sea freight goes to Constanța and continues by road.",
+        "Goods are delivered by road from Romania or Poland. Carriers and insurers set conditions for Ukraine, so we confirm routing and terms before you order.",
+        "Air freight goes to Warsaw and continues by road."
+      ]
+    },
+    "MD": {
+      "name": "Moldova",
+      "continent": "Europe",
+      "status": "open",
+      "lane": "eu_east",
+      "seaGateway": {
+        "name": "Constanța",
+        "lat": 44.17,
+        "lon": 28.66
+      },
+      "airport": {
+        "name": "Chișinău",
+        "iata": "KIV",
+        "lat": 46.92774,
+        "lon": 28.931704
+      },
+      "landlocked": true,
+      "inland": {
+        "mode": "road or rail",
+        "days": [
+          4,
+          10
+        ]
+      },
+      "tradeAgreement": null,
+      "notes": [
+        "Moldova has no sea port. Sea freight goes to Constanța and continues by road or rail."
+      ]
+    },
+    "BY": {
+      "name": "Belarus",
+      "continent": "Europe",
+      "status": "review",
+      "lane": "eu_east",
+      "seaGateway": null,
+      "airport": null,
+      "landlocked": false,
+      "inland": null,
+      "tradeAgreement": null,
+      "notes": []
+    },
+    "RU": {
+      "name": "Russia",
+      "continent": "Europe",
+      "status": "review",
+      "lane": "eu_east",
+      "seaGateway": null,
+      "airport": null,
+      "landlocked": false,
+      "inland": null,
+      "tradeAgreement": null,
+      "notes": []
+    },
+    "GE": {
+      "name": "Georgia",
+      "continent": "Asia",
+      "status": "open",
+      "lane": "eu_east",
+      "seaGateway": {
+        "name": "Poti",
+        "lat": 42.15,
+        "lon": 41.67
+      },
+      "airport": {
+        "name": "Tbilisi",
+        "iata": "TBS",
+        "lat": 41.669201,
+        "lon": 44.9547
+      },
+      "landlocked": false,
+      "inland": null,
+      "tradeAgreement": null,
+      "notes": []
+    },
+    "AM": {
+      "name": "Armenia",
+      "continent": "Asia",
+      "status": "open",
+      "lane": "eu_east",
+      "seaGateway": {
+        "name": "Poti",
+        "lat": 42.15,
+        "lon": 41.67
+      },
+      "airport": {
+        "name": "Yerevan",
+        "iata": "EVN",
+        "lat": 40.148941,
+        "lon": 44.397887
+      },
+      "landlocked": true,
+      "inland": {
+        "mode": "road or rail",
+        "days": [
+          4,
+          10
+        ]
+      },
+      "tradeAgreement": null,
+      "notes": [
+        "Armenia has no sea port. Sea freight goes to Poti and continues by road or rail."
+      ]
+    },
+    "AZ": {
+      "name": "Azerbaijan",
+      "continent": "Asia",
+      "status": "open",
+      "lane": "eu_east",
+      "seaGateway": {
+        "name": "Poti",
+        "lat": 42.15,
+        "lon": 41.67
+      },
+      "airport": {
+        "name": "Baku",
+        "iata": "GYD",
+        "lat": 40.47278,
+        "lon": 50.050931
+      },
+      "landlocked": true,
+      "inland": {
+        "mode": "road or rail",
+        "days": [
+          4,
+          10
+        ]
+      },
+      "tradeAgreement": null,
+      "notes": [
+        "Azerbaijan has no sea port. Sea freight goes to Poti and continues by road or rail.",
+        "Sea freight goes to Poti, Georgia, and continues by rail or road along the Middle Corridor. We confirm routing and transit time for each order."
+      ]
+    },
+    "KZ": {
+      "name": "Kazakhstan",
+      "continent": "Asia",
+      "status": "open",
+      "lane": "eu_east",
+      "seaGateway": {
+        "name": "Poti",
+        "lat": 42.15,
+        "lon": 41.67
+      },
+      "airport": {
+        "name": "Almaty",
+        "iata": "ALA",
+        "lat": 43.354267,
+        "lon": 77.042828
+      },
+      "landlocked": true,
+      "inland": {
+        "mode": "road or rail",
+        "days": [
+          8,
+          20
+        ]
+      },
+      "tradeAgreement": null,
+      "notes": [
+        "Kazakhstan has no sea port. Sea freight goes to Poti and continues by road or rail.",
+        "Sea freight goes to Poti, Georgia, and continues by rail or road along the Middle Corridor. We confirm routing and transit time for each order."
+      ]
+    },
+    "UZ": {
+      "name": "Uzbekistan",
+      "continent": "Asia",
+      "status": "open",
+      "lane": "eu_east",
+      "seaGateway": {
+        "name": "Poti",
+        "lat": 42.15,
+        "lon": 41.67
+      },
+      "airport": {
+        "name": "Tashkent",
+        "iata": "TAS",
+        "lat": 41.2579,
+        "lon": 69.281197
+      },
+      "landlocked": true,
+      "inland": {
+        "mode": "road or rail",
+        "days": [
+          8,
+          20
+        ]
+      },
+      "tradeAgreement": null,
+      "notes": [
+        "Uzbekistan has no sea port. Sea freight goes to Poti and continues by road or rail.",
+        "Sea freight goes to Poti, Georgia, and continues by rail or road along the Middle Corridor. We confirm routing and transit time for each order."
+      ]
+    },
+    "TM": {
+      "name": "Turkmenistan",
+      "continent": "Asia",
+      "status": "open",
+      "lane": "eu_east",
+      "seaGateway": {
+        "name": "Poti",
+        "lat": 42.15,
+        "lon": 41.67
+      },
+      "airport": {
+        "name": "Ashgabat",
+        "iata": "ASB",
+        "lat": 37.986801,
+        "lon": 58.361
+      },
+      "landlocked": true,
+      "inland": {
+        "mode": "road or rail",
+        "days": [
+          8,
+          20
+        ]
+      },
+      "tradeAgreement": null,
+      "notes": [
+        "Turkmenistan has no sea port. Sea freight goes to Poti and continues by road or rail.",
+        "Sea freight goes to Poti, Georgia, and continues by rail or road along the Middle Corridor. We confirm routing and transit time for each order."
+      ]
+    },
+    "KG": {
+      "name": "Kyrgyzstan",
+      "continent": "Asia",
+      "status": "open",
+      "lane": "eu_east",
+      "seaGateway": {
+        "name": "Poti",
+        "lat": 42.15,
+        "lon": 41.67
+      },
+      "airport": {
+        "name": "Bishkek",
+        "iata": "FRU",
+        "lat": 43.061298,
+        "lon": 74.4776
+      },
+      "landlocked": true,
+      "inland": {
+        "mode": "road or rail",
+        "days": [
+          8,
+          20
+        ]
+      },
+      "tradeAgreement": null,
+      "notes": [
+        "Kyrgyzstan has no sea port. Sea freight goes to Poti and continues by road or rail.",
+        "Sea freight goes to Poti, Georgia, and continues by rail or road along the Middle Corridor. We confirm routing and transit time for each order."
+      ]
+    },
+    "TJ": {
+      "name": "Tajikistan",
+      "continent": "Asia",
+      "status": "open",
+      "lane": "eu_east",
+      "seaGateway": {
+        "name": "Poti",
+        "lat": 42.15,
+        "lon": 41.67
+      },
+      "airport": {
+        "name": "Dushanbe",
+        "iata": "DYU",
+        "lat": 38.543746,
+        "lon": 68.822977
+      },
+      "landlocked": true,
+      "inland": {
+        "mode": "road or rail",
+        "days": [
+          8,
+          20
+        ]
+      },
+      "tradeAgreement": null,
+      "notes": [
+        "Tajikistan has no sea port. Sea freight goes to Poti and continues by road or rail.",
+        "Sea freight goes to Poti, Georgia, and continues by rail or road along the Middle Corridor. We confirm routing and transit time for each order."
+      ]
+    },
+    "TR": {
+      "name": "Türkiye",
+      "continent": "Asia",
+      "status": "open",
+      "lane": "east_med",
+      "seaGateway": {
+        "name": "Ambarlı (Istanbul)",
+        "lat": 40.96,
+        "lon": 28.69
+      },
+      "airport": {
+        "name": "Istanbul",
+        "iata": "IST",
+        "lat": 41.274874,
+        "lon": 28.732136
+      },
+      "landlocked": false,
+      "inland": null,
+      "tradeAgreement": null,
+      "notes": []
+    },
+    "CY": {
+      "name": "Cyprus",
+      "continent": "Asia",
+      "status": "open",
+      "lane": "east_med",
+      "seaGateway": {
+        "name": "Limassol",
+        "lat": 34.65,
+        "lon": 33.02
+      },
+      "airport": {
+        "name": "Larnaca",
+        "iata": "LCA",
+        "lat": 34.875099,
+        "lon": 33.624901
+      },
+      "landlocked": false,
+      "inland": null,
+      "tradeAgreement": null,
+      "notes": [
+        "The India–EU free trade agreement was concluded in January 2026 and is not in force yet. Confirm which duty applies today. You need an EORI number to import into the EU."
+      ]
+    },
+    "IL": {
+      "name": "Israel",
+      "continent": "Asia",
+      "status": "open",
+      "lane": "east_med",
+      "seaGateway": {
+        "name": "Haifa",
+        "lat": 32.82,
+        "lon": 35.0
+      },
+      "airport": {
+        "name": "Tel Aviv Ben Gurion",
+        "iata": "TLV",
+        "lat": 32.011398,
+        "lon": 34.8867
+      },
+      "landlocked": false,
+      "inland": null,
+      "tradeAgreement": null,
+      "notes": []
+    },
+    "LB": {
+      "name": "Lebanon",
+      "continent": "Asia",
+      "status": "open",
+      "lane": "east_med",
+      "seaGateway": {
+        "name": "Beirut",
+        "lat": 33.9,
+        "lon": 35.52
+      },
+      "airport": {
+        "name": "Beirut",
+        "iata": "BEY",
+        "lat": 33.819833,
+        "lon": 35.487443
+      },
+      "landlocked": false,
+      "inland": null,
+      "tradeAgreement": null,
+      "notes": []
+    },
+    "SY": {
+      "name": "Syria",
+      "continent": "Asia",
+      "status": "review",
+      "lane": "east_med",
+      "seaGateway": {
+        "name": "Latakia",
+        "lat": 35.52,
+        "lon": 35.78
+      },
+      "airport": {
+        "name": "Damascus",
+        "iata": "DAM",
+        "lat": 33.4114990234375,
+        "lon": 36.51559829711914
+      },
+      "landlocked": false,
+      "inland": null,
+      "tradeAgreement": null,
+      "notes": []
+    },
+    "PS": {
+      "name": "Palestine",
+      "continent": "Asia",
+      "status": "review",
+      "lane": "east_med",
+      "seaGateway": {
+        "name": "Ashdod",
+        "lat": 31.82,
+        "lon": 34.64
+      },
+      "airport": null,
+      "landlocked": false,
+      "inland": {
+        "mode": "road or rail",
+        "days": [
+          2,
+          5
+        ]
+      },
+      "tradeAgreement": null,
+      "notes": [
+        "Sea freight goes to Ashdod and continues by road."
+      ]
+    },
+    "JO": {
+      "name": "Jordan",
+      "continent": "Asia",
+      "status": "open",
+      "lane": "red_sea",
+      "seaGateway": {
+        "name": "Aqaba",
+        "lat": 29.52,
+        "lon": 35.0
+      },
+      "airport": {
+        "name": "Amman",
+        "iata": "AMM",
+        "lat": 31.7226009369,
+        "lon": 35.9931983948
+      },
+      "landlocked": false,
+      "inland": null,
+      "tradeAgreement": null,
+      "notes": []
+    },
+    "SA": {
+      "name": "Saudi Arabia",
+      "continent": "Asia",
+      "status": "open",
+      "lane": "red_sea",
+      "seaGateway": {
+        "name": "Jeddah Islamic Port",
+        "lat": 21.48,
+        "lon": 39.16
+      },
+      "airport": {
+        "name": "Jeddah",
+        "iata": "JED",
+        "lat": 21.680241,
+        "lon": 39.157436
+      },
+      "landlocked": false,
+      "inland": null,
+      "tradeAgreement": null,
+      "notes": []
+    },
+    "YE": {
+      "name": "Yemen",
+      "continent": "Asia",
+      "status": "review",
+      "lane": "red_sea",
+      "seaGateway": {
+        "name": "Aden",
+        "lat": 12.79,
+        "lon": 45.02
+      },
+      "airport": {
+        "name": "Aden",
+        "iata": "ADE",
+        "lat": 12.829564,
+        "lon": 45.029976
+      },
+      "landlocked": false,
+      "inland": null,
+      "tradeAgreement": null,
+      "notes": []
+    },
+    "AE": {
+      "name": "United Arab Emirates",
+      "continent": "Asia",
+      "status": "open",
+      "lane": "gulf",
+      "seaGateway": {
+        "name": "Jebel Ali",
+        "lat": 25.01,
+        "lon": 55.06
+      },
+      "altPorts": [
+        "Khalifa Port (Abu Dhabi)"
+      ],
+      "airport": {
+        "name": "Dubai",
+        "iata": "DXB",
+        "lat": 25.24979,
+        "lon": 55.370992
+      },
+      "landlocked": false,
+      "inland": null,
+      "tradeAgreement": "India–UAE CEPA, in force since May 2022",
+      "notes": []
+    },
+    "QA": {
+      "name": "Qatar",
+      "continent": "Asia",
+      "status": "open",
+      "lane": "gulf",
+      "seaGateway": {
+        "name": "Hamad Port",
+        "lat": 24.97,
+        "lon": 51.62
+      },
+      "airport": {
+        "name": "Doha",
+        "iata": "DOH",
+        "lat": 25.273056,
+        "lon": 51.608056
+      },
+      "landlocked": false,
+      "inland": null,
+      "tradeAgreement": null,
+      "notes": []
+    },
+    "BH": {
+      "name": "Bahrain",
+      "continent": "Asia",
+      "status": "open",
+      "lane": "gulf",
+      "seaGateway": {
+        "name": "Khalifa Bin Salman Port",
+        "lat": 26.18,
+        "lon": 50.65
+      },
+      "airport": {
+        "name": "Bahrain",
+        "iata": "BAH",
+        "lat": 26.267295,
+        "lon": 50.63764
+      },
+      "landlocked": false,
+      "inland": null,
+      "tradeAgreement": null,
+      "notes": []
+    },
+    "KW": {
+      "name": "Kuwait",
+      "continent": "Asia",
+      "status": "open",
+      "lane": "gulf",
+      "seaGateway": {
+        "name": "Shuwaikh Port",
+        "lat": 29.36,
+        "lon": 47.93
+      },
+      "airport": {
+        "name": "Kuwait",
+        "iata": "KWI",
+        "lat": 29.224487,
+        "lon": 47.969813
+      },
+      "landlocked": false,
+      "inland": null,
+      "tradeAgreement": null,
+      "notes": []
+    },
+    "OM": {
+      "name": "Oman",
+      "continent": "Asia",
+      "status": "open",
+      "lane": "gulf",
+      "seaGateway": {
+        "name": "Sohar",
+        "lat": 24.46,
+        "lon": 56.63
+      },
+      "airport": {
+        "name": "Muscat",
+        "iata": "MCT",
+        "lat": 23.600218,
+        "lon": 58.285268
+      },
+      "landlocked": false,
+      "inland": null,
+      "tradeAgreement": "India–Oman CEPA, in force since 1 June 2026",
+      "notes": []
+    },
+    "IQ": {
+      "name": "Iraq",
+      "continent": "Asia",
+      "status": "open",
+      "lane": "gulf",
+      "seaGateway": {
+        "name": "Umm Qasr",
+        "lat": 30.03,
+        "lon": 47.93
+      },
+      "airport": {
+        "name": "Baghdad",
+        "iata": "BGW",
+        "lat": 33.262501,
+        "lon": 44.2346
+      },
+      "landlocked": false,
+      "inland": null,
+      "tradeAgreement": null,
+      "notes": []
+    },
+    "IR": {
+      "name": "Iran",
+      "continent": "Asia",
+      "status": "restricted",
+      "lane": null,
+      "seaGateway": null,
+      "airport": null,
+      "landlocked": false,
+      "inland": null,
+      "tradeAgreement": null,
+      "notes": []
+    },
+    "LK": {
+      "name": "Sri Lanka",
+      "continent": "Asia",
+      "status": "open",
+      "lane": "lk_mv",
+      "seaGateway": {
+        "name": "Colombo",
+        "lat": 6.95,
+        "lon": 79.85
+      },
+      "airport": {
+        "name": "Colombo",
+        "iata": "CMB",
+        "lat": 7.180759906768799,
+        "lon": 79.88410186767578
+      },
+      "landlocked": false,
+      "inland": null,
+      "tradeAgreement": "India–Sri Lanka FTA, in force since 2000",
+      "notes": []
+    },
+    "MV": {
+      "name": "Maldives",
+      "continent": "Asia",
+      "status": "open",
+      "lane": "lk_mv",
+      "seaGateway": {
+        "name": "Malé",
+        "lat": 4.18,
+        "lon": 73.51
+      },
+      "airport": {
+        "name": "Malé",
+        "iata": "MLE",
+        "lat": 4.19183,
+        "lon": 73.529099
+      },
+      "landlocked": false,
+      "inland": null,
+      "tradeAgreement": null,
+      "notes": []
+    },
+    "BD": {
+      "name": "Bangladesh",
+      "continent": "Asia",
+      "status": "open",
+      "lane": "south_asia",
+      "seaGateway": {
+        "name": "Chattogram",
+        "lat": 22.27,
+        "lon": 91.8
+      },
+      "airport": {
+        "name": "Dhaka",
+        "iata": "DAC",
+        "lat": 23.843347,
+        "lon": 90.397783
+      },
+      "landlocked": false,
+      "inland": null,
+      "tradeAgreement": null,
+      "notes": []
+    },
+    "NP": {
+      "name": "Nepal",
+      "continent": "Asia",
+      "status": "open",
+      "lane": "south_asia",
+      "seaGateway": {
+        "name": "Kolkata",
+        "lat": 22.54,
+        "lon": 88.32
+      },
+      "airport": {
+        "name": "Kathmandu",
+        "iata": "KTM",
+        "lat": 27.6966,
+        "lon": 85.3591
+      },
+      "landlocked": true,
+      "inland": {
+        "mode": "road or rail",
+        "days": [
+          4,
+          10
+        ]
+      },
+      "tradeAgreement": null,
+      "notes": [
+        "Nepal has no sea port. Sea freight goes to Kolkata and continues by road or rail."
+      ]
+    },
+    "BT": {
+      "name": "Bhutan",
+      "continent": "Asia",
+      "status": "open",
+      "lane": "south_asia",
+      "seaGateway": {
+        "name": "Kolkata",
+        "lat": 22.54,
+        "lon": 88.32
+      },
+      "airport": {
+        "name": "Paro",
+        "iata": "PBH",
+        "lat": 27.4032,
+        "lon": 89.424599
+      },
+      "landlocked": true,
+      "inland": {
+        "mode": "road or rail",
+        "days": [
+          4,
+          10
+        ]
+      },
+      "tradeAgreement": null,
+      "notes": [
+        "Bhutan has no sea port. Sea freight goes to Kolkata and continues by road or rail."
+      ]
+    },
+    "PK": {
+      "name": "Pakistan",
+      "continent": "Asia",
+      "status": "restricted",
+      "lane": null,
+      "seaGateway": null,
+      "airport": null,
+      "landlocked": false,
+      "inland": null,
+      "tradeAgreement": null,
+      "notes": [
+        "Trade between India and Pakistan is suspended, so we cannot ship to this destination."
+      ],
+      "statusMessageOverride": "Trade between India and Pakistan is suspended, so we can't ship to this destination."
+    },
+    "AF": {
+      "name": "Afghanistan",
+      "continent": "Asia",
+      "status": "review",
+      "lane": null,
+      "seaGateway": null,
+      "airport": null,
+      "landlocked": false,
+      "inland": null,
+      "tradeAgreement": null,
+      "notes": []
+    },
+    "IN": {
+      "name": "India",
+      "continent": "Asia",
+      "status": "domestic",
+      "lane": null,
+      "seaGateway": null,
+      "airport": null,
+      "landlocked": false,
+      "inland": null,
+      "tradeAgreement": null,
+      "notes": []
+    },
+    "SG": {
+      "name": "Singapore",
+      "continent": "Asia",
+      "status": "open",
+      "lane": "se_asia",
+      "seaGateway": {
+        "name": "Singapore",
+        "lat": 1.26,
+        "lon": 103.84
+      },
+      "airport": {
+        "name": "Singapore Changi",
+        "iata": "SIN",
+        "lat": 1.35019,
+        "lon": 103.994003
+      },
+      "landlocked": false,
+      "inland": null,
+      "tradeAgreement": "India–Singapore CECA, in force since 2005",
+      "notes": []
+    },
+    "MY": {
+      "name": "Malaysia",
+      "continent": "Asia",
+      "status": "open",
+      "lane": "se_asia",
+      "seaGateway": {
+        "name": "Port Klang",
+        "lat": 3.0,
+        "lon": 101.39
+      },
+      "airport": {
+        "name": "Kuala Lumpur",
+        "iata": "KUL",
+        "lat": 2.74558,
+        "lon": 101.709999
+      },
+      "landlocked": false,
+      "inland": null,
+      "tradeAgreement": "India–Malaysia CECA, in force since 2011",
+      "notes": []
+    },
+    "TH": {
+      "name": "Thailand",
+      "continent": "Asia",
+      "status": "open",
+      "lane": "se_asia",
+      "seaGateway": {
+        "name": "Laem Chabang",
+        "lat": 13.08,
+        "lon": 100.88
+      },
+      "airport": {
+        "name": "Bangkok Suvarnabhumi",
+        "iata": "BKK",
+        "lat": 13.6811,
+        "lon": 100.747002
+      },
+      "landlocked": false,
+      "inland": null,
+      "tradeAgreement": "India–ASEAN Trade in Goods Agreement",
+      "notes": []
+    },
+    "VN": {
+      "name": "Vietnam",
+      "continent": "Asia",
+      "status": "open",
+      "lane": "se_asia",
+      "seaGateway": {
+        "name": "Cai Mep (Ho Chi Minh City)",
+        "lat": 10.53,
+        "lon": 107.03
+      },
+      "airport": {
+        "name": "Ho Chi Minh City",
+        "iata": "SGN",
+        "lat": 10.8188,
+        "lon": 106.652
+      },
+      "landlocked": false,
+      "inland": null,
+      "tradeAgreement": "India–ASEAN Trade in Goods Agreement",
+      "notes": []
+    },
+    "ID": {
+      "name": "Indonesia",
+      "continent": "Asia",
+      "status": "open",
+      "lane": "se_asia",
+      "seaGateway": {
+        "name": "Tanjung Priok (Jakarta)",
+        "lat": -6.1,
+        "lon": 106.88
+      },
+      "airport": {
+        "name": "Jakarta",
+        "iata": "CGK",
+        "lat": -6.12557,
+        "lon": 106.655998
+      },
+      "landlocked": false,
+      "inland": null,
+      "tradeAgreement": "India–ASEAN Trade in Goods Agreement",
+      "notes": []
+    },
+    "PH": {
+      "name": "Philippines",
+      "continent": "Asia",
+      "status": "open",
+      "lane": "se_asia",
+      "seaGateway": {
+        "name": "Manila",
+        "lat": 14.58,
+        "lon": 120.96
+      },
+      "airport": {
+        "name": "Manila",
+        "iata": "MNL",
+        "lat": 14.5086,
+        "lon": 121.019997
+      },
+      "landlocked": false,
+      "inland": null,
+      "tradeAgreement": "India–ASEAN Trade in Goods Agreement",
+      "notes": []
+    },
+    "KH": {
+      "name": "Cambodia",
+      "continent": "Asia",
+      "status": "open",
+      "lane": "se_asia",
+      "seaGateway": {
+        "name": "Sihanoukville",
+        "lat": 10.63,
+        "lon": 103.51
+      },
+      "airport": {
+        "name": "Phnom Penh",
+        "iata": "PNH",
+        "lat": 11.547155,
+        "lon": 104.844699
+      },
+      "landlocked": false,
+      "inland": null,
+      "tradeAgreement": "India–ASEAN Trade in Goods Agreement",
+      "notes": []
+    },
+    "LA": {
+      "name": "Laos",
+      "continent": "Asia",
+      "status": "open",
+      "lane": "se_asia",
+      "seaGateway": {
+        "name": "Laem Chabang",
+        "lat": 13.08,
+        "lon": 100.88
+      },
+      "airport": {
+        "name": "Vientiane",
+        "iata": "VTE",
+        "lat": 17.985052,
+        "lon": 102.566692
+      },
+      "landlocked": true,
+      "inland": {
+        "mode": "road or rail",
+        "days": [
+          4,
+          10
+        ]
+      },
+      "tradeAgreement": "India–ASEAN Trade in Goods Agreement",
+      "notes": [
+        "Laos has no sea port. Sea freight goes to Laem Chabang and continues by road or rail."
+      ]
+    },
+    "MM": {
+      "name": "Myanmar",
+      "continent": "Asia",
+      "status": "review",
+      "lane": "se_asia",
+      "seaGateway": {
+        "name": "Yangon",
+        "lat": 16.77,
+        "lon": 96.17
+      },
+      "airport": {
+        "name": "Yangon",
+        "iata": "RGN",
+        "lat": 16.907300949099998,
+        "lon": 96.1332015991
+      },
+      "landlocked": false,
+      "inland": null,
+      "tradeAgreement": "India–ASEAN Trade in Goods Agreement",
+      "notes": []
+    },
+    "BN": {
+      "name": "Brunei",
+      "continent": "Asia",
+      "status": "open",
+      "lane": "se_asia",
+      "seaGateway": {
+        "name": "Muara",
+        "lat": 5.03,
+        "lon": 115.07
+      },
+      "airport": {
+        "name": "Bandar Seri Begawan",
+        "iata": "BWN",
+        "lat": 4.9442,
+        "lon": 114.928001
+      },
+      "landlocked": false,
+      "inland": null,
+      "tradeAgreement": "India–ASEAN Trade in Goods Agreement",
+      "notes": []
+    },
+    "TL": {
+      "name": "Timor-Leste",
+      "continent": "Asia",
+      "status": "open",
+      "lane": "se_asia",
+      "seaGateway": {
+        "name": "Dili",
+        "lat": -8.56,
+        "lon": 125.58
+      },
+      "airport": {
+        "name": "Dili",
+        "iata": "DIL",
+        "lat": -8.546562,
+        "lon": 125.524507
+      },
+      "landlocked": false,
+      "inland": null,
+      "tradeAgreement": null,
+      "notes": []
+    },
+    "CN": {
+      "name": "China",
+      "continent": "Asia",
+      "status": "open",
+      "lane": "east_asia",
+      "seaGateway": {
+        "name": "Shanghai",
+        "lat": 31.36,
+        "lon": 121.6
+      },
+      "altPorts": [
+        "Ningbo",
+        "Shenzhen"
+      ],
+      "airport": {
+        "name": "Shanghai Pudong",
+        "iata": "PVG",
+        "lat": 31.1434,
+        "lon": 121.805
+      },
+      "landlocked": false,
+      "inland": null,
+      "tradeAgreement": null,
+      "notes": []
+    },
+    "HK": {
+      "name": "Hong Kong",
+      "continent": "Asia",
+      "status": "open",
+      "lane": "east_asia",
+      "seaGateway": {
+        "name": "Hong Kong",
+        "lat": 22.3,
+        "lon": 114.12
+      },
+      "airport": {
+        "name": "Hong Kong",
+        "iata": "HKG",
+        "lat": 22.31184,
+        "lon": 113.914862
+      },
+      "landlocked": false,
+      "inland": null,
+      "tradeAgreement": null,
+      "notes": []
+    },
+    "TW": {
+      "name": "Taiwan",
+      "continent": "Asia",
+      "status": "open",
+      "lane": "east_asia",
+      "seaGateway": {
+        "name": "Kaohsiung",
+        "lat": 22.61,
+        "lon": 120.28
+      },
+      "airport": {
+        "name": "Taipei Taoyuan",
+        "iata": "TPE",
+        "lat": 25.0777,
+        "lon": 121.233002
+      },
+      "landlocked": false,
+      "inland": null,
+      "tradeAgreement": null,
+      "notes": []
+    },
+    "JP": {
+      "name": "Japan",
+      "continent": "Asia",
+      "status": "open",
+      "lane": "east_asia",
+      "seaGateway": {
+        "name": "Yokohama",
+        "lat": 35.45,
+        "lon": 139.66
+      },
+      "altPorts": [
+        "Tokyo",
+        "Osaka / Kobe"
+      ],
+      "airport": {
+        "name": "Tokyo Narita",
+        "iata": "NRT",
+        "lat": 35.76858,
+        "lon": 140.388714
+      },
+      "landlocked": false,
+      "inland": null,
+      "tradeAgreement": "India–Japan CEPA, in force since 2011",
+      "notes": []
+    },
+    "KR": {
+      "name": "South Korea",
+      "continent": "Asia",
+      "status": "open",
+      "lane": "east_asia",
+      "seaGateway": {
+        "name": "Busan",
+        "lat": 35.1,
+        "lon": 129.04
+      },
+      "airport": {
+        "name": "Seoul Incheon",
+        "iata": "ICN",
+        "lat": 37.469101,
+        "lon": 126.450996
+      },
+      "landlocked": false,
+      "inland": null,
+      "tradeAgreement": "India–Korea CEPA, in force since 2010",
+      "notes": []
+    },
+    "KP": {
+      "name": "North Korea",
+      "continent": "Asia",
+      "status": "restricted",
+      "lane": null,
+      "seaGateway": null,
+      "airport": null,
+      "landlocked": false,
+      "inland": null,
+      "tradeAgreement": null,
+      "notes": []
+    },
+    "MN": {
+      "name": "Mongolia",
+      "continent": "Asia",
+      "status": "open",
+      "lane": "east_asia",
+      "seaGateway": {
+        "name": "Tianjin (Xingang)",
+        "lat": 38.99,
+        "lon": 117.74
+      },
+      "airport": {
+        "name": "Ulaanbaatar",
+        "iata": "UBN",
+        "lat": 47.646916,
+        "lon": 106.819833
+      },
+      "landlocked": true,
+      "inland": {
+        "mode": "road or rail",
+        "days": [
+          8,
+          20
+        ]
+      },
+      "tradeAgreement": null,
+      "notes": [
+        "Mongolia has no sea port. Sea freight goes to Tianjin (Xingang) and continues by road or rail."
+      ]
+    },
+    "EG": {
+      "name": "Egypt",
+      "continent": "Africa",
+      "status": "open",
+      "lane": "red_sea",
+      "seaGateway": {
+        "name": "Alexandria",
+        "lat": 31.2,
+        "lon": 29.88
+      },
+      "airport": {
+        "name": "Cairo",
+        "iata": "CAI",
+        "lat": 30.111534,
+        "lon": 31.396694
+      },
+      "landlocked": false,
+      "inland": null,
+      "tradeAgreement": null,
+      "notes": []
+    },
+    "LY": {
+      "name": "Libya",
+      "continent": "Africa",
+      "status": "review",
+      "lane": "africa_north",
+      "seaGateway": {
+        "name": "Tripoli",
+        "lat": 32.9,
+        "lon": 13.18
+      },
+      "airport": {
+        "name": "Tripoli Mitiga",
+        "iata": "MJI",
+        "lat": 32.89177,
+        "lon": 13.287878
+      },
+      "landlocked": false,
+      "inland": null,
+      "tradeAgreement": null,
+      "notes": []
+    },
+    "TN": {
+      "name": "Tunisia",
+      "continent": "Africa",
+      "status": "open",
+      "lane": "africa_north",
+      "seaGateway": {
+        "name": "Radès",
+        "lat": 36.8,
+        "lon": 10.28
+      },
+      "airport": {
+        "name": "Tunis",
+        "iata": "TUN",
+        "lat": 36.851002,
+        "lon": 10.2272
+      },
+      "landlocked": false,
+      "inland": null,
+      "tradeAgreement": null,
+      "notes": []
+    },
+    "DZ": {
+      "name": "Algeria",
+      "continent": "Africa",
+      "status": "open",
+      "lane": "africa_north",
+      "seaGateway": {
+        "name": "Algiers",
+        "lat": 36.77,
+        "lon": 3.07
+      },
+      "airport": {
+        "name": "Algiers",
+        "iata": "ALG",
+        "lat": 36.693886,
+        "lon": 3.214531
+      },
+      "landlocked": false,
+      "inland": null,
+      "tradeAgreement": null,
+      "notes": []
+    },
+    "MA": {
+      "name": "Morocco",
+      "continent": "Africa",
+      "status": "open",
+      "lane": "africa_north",
+      "seaGateway": {
+        "name": "Casablanca",
+        "lat": 33.6,
+        "lon": -7.62
+      },
+      "airport": {
+        "name": "Casablanca",
+        "iata": "CMN",
+        "lat": 33.3675,
+        "lon": -7.58997
+      },
+      "landlocked": false,
+      "inland": null,
+      "tradeAgreement": null,
+      "notes": []
+    },
+    "SD": {
+      "name": "Sudan",
+      "continent": "Africa",
+      "status": "review",
+      "lane": "red_sea",
+      "seaGateway": {
+        "name": "Port Sudan",
+        "lat": 19.62,
+        "lon": 37.22
+      },
+      "airport": {
+        "name": "Port Sudan",
+        "iata": "PZU",
+        "lat": 19.434558,
+        "lon": 37.234125
+      },
+      "landlocked": false,
+      "inland": null,
+      "tradeAgreement": null,
+      "notes": []
+    },
+    "ER": {
+      "name": "Eritrea",
+      "continent": "Africa",
+      "status": "review",
+      "lane": "red_sea",
+      "seaGateway": {
+        "name": "Massawa",
+        "lat": 15.61,
+        "lon": 39.45
+      },
+      "airport": {
+        "name": "Asmara",
+        "iata": "ASM",
+        "lat": 15.2919,
+        "lon": 38.910702
+      },
+      "landlocked": false,
+      "inland": null,
+      "tradeAgreement": null,
+      "notes": []
+    },
+    "DJ": {
+      "name": "Djibouti",
+      "continent": "Africa",
+      "status": "open",
+      "lane": "red_sea",
+      "seaGateway": {
+        "name": "Djibouti",
+        "lat": 11.6,
+        "lon": 43.14
+      },
+      "airport": {
+        "name": "Djibouti",
+        "iata": "JIB",
+        "lat": 11.5473,
+        "lon": 43.1595
+      },
+      "landlocked": false,
+      "inland": null,
+      "tradeAgreement": null,
+      "notes": []
+    },
+    "ET": {
+      "name": "Ethiopia",
+      "continent": "Africa",
+      "status": "open",
+      "lane": "red_sea",
+      "seaGateway": {
+        "name": "Djibouti",
+        "lat": 11.6,
+        "lon": 43.14
+      },
+      "airport": {
+        "name": "Addis Ababa",
+        "iata": "ADD",
+        "lat": 8.97789,
+        "lon": 38.799301
+      },
+      "landlocked": true,
+      "inland": {
+        "mode": "road or rail",
+        "days": [
+          4,
+          10
+        ]
+      },
+      "tradeAgreement": null,
+      "notes": [
+        "Ethiopia has no sea port. Sea freight goes to Djibouti and continues by road or rail."
+      ]
+    },
+    "SO": {
+      "name": "Somalia",
+      "continent": "Africa",
+      "status": "review",
+      "lane": "africa_east",
+      "seaGateway": {
+        "name": "Mogadishu",
+        "lat": 2.03,
+        "lon": 45.34
+      },
+      "airport": {
+        "name": "Mogadishu",
+        "iata": "MGQ",
+        "lat": 2.01444,
+        "lon": 45.304699
+      },
+      "landlocked": false,
+      "inland": null,
+      "tradeAgreement": null,
+      "notes": []
+    },
+    "KE": {
+      "name": "Kenya",
+      "continent": "Africa",
+      "status": "open",
+      "lane": "africa_east",
+      "seaGateway": {
+        "name": "Mombasa",
+        "lat": -4.06,
+        "lon": 39.67
+      },
+      "airport": {
+        "name": "Nairobi",
+        "iata": "NBO",
+        "lat": -1.318886,
+        "lon": 36.928233
+      },
+      "landlocked": false,
+      "inland": null,
+      "tradeAgreement": null,
+      "notes": []
+    },
+    "TZ": {
+      "name": "Tanzania",
+      "continent": "Africa",
+      "status": "open",
+      "lane": "africa_east",
+      "seaGateway": {
+        "name": "Dar es Salaam",
+        "lat": -6.82,
+        "lon": 39.29
+      },
+      "airport": {
+        "name": "Dar es Salaam",
+        "iata": "DAR",
+        "lat": -6.873499,
+        "lon": 39.207288
+      },
+      "landlocked": false,
+      "inland": null,
+      "tradeAgreement": null,
+      "notes": []
+    },
+    "UG": {
+      "name": "Uganda",
+      "continent": "Africa",
+      "status": "open",
+      "lane": "africa_east",
+      "seaGateway": {
+        "name": "Mombasa",
+        "lat": -4.06,
+        "lon": 39.67
+      },
+      "airport": {
+        "name": "Entebbe",
+        "iata": "EBB",
+        "lat": 0.042386,
+        "lon": 32.443501
+      },
+      "landlocked": true,
+      "inland": {
+        "mode": "road or rail",
+        "days": [
+          4,
+          10
+        ]
+      },
+      "tradeAgreement": null,
+      "notes": [
+        "Uganda has no sea port. Sea freight goes to Mombasa and continues by road or rail."
+      ]
+    },
+    "RW": {
+      "name": "Rwanda",
+      "continent": "Africa",
+      "status": "open",
+      "lane": "africa_east",
+      "seaGateway": {
+        "name": "Mombasa",
+        "lat": -4.06,
+        "lon": 39.67
+      },
+      "airport": {
+        "name": "Kigali",
+        "iata": "KGL",
+        "lat": -1.96863,
+        "lon": 30.1395
+      },
+      "landlocked": true,
+      "inland": {
+        "mode": "road or rail",
+        "days": [
+          8,
+          20
+        ]
+      },
+      "tradeAgreement": null,
+      "notes": [
+        "Rwanda has no sea port. Sea freight goes to Mombasa and continues by road or rail."
+      ]
+    },
+    "BI": {
+      "name": "Burundi",
+      "continent": "Africa",
+      "status": "open",
+      "lane": "africa_east",
+      "seaGateway": {
+        "name": "Dar es Salaam",
+        "lat": -6.82,
+        "lon": 39.29
+      },
+      "airport": {
+        "name": "Bujumbura",
+        "iata": "BJM",
+        "lat": -3.32402,
+        "lon": 29.318501
+      },
+      "landlocked": true,
+      "inland": {
+        "mode": "road or rail",
+        "days": [
+          8,
+          20
+        ]
+      },
+      "tradeAgreement": null,
+      "notes": [
+        "Burundi has no sea port. Sea freight goes to Dar es Salaam and continues by road or rail."
+      ]
+    },
+    "SS": {
+      "name": "South Sudan",
+      "continent": "Africa",
+      "status": "review",
+      "lane": "africa_east",
+      "seaGateway": null,
+      "airport": null,
+      "landlocked": false,
+      "inland": null,
+      "tradeAgreement": null,
+      "notes": []
+    },
+    "SC": {
+      "name": "Seychelles",
+      "continent": "Africa",
+      "status": "open",
+      "lane": "africa_east",
+      "seaGateway": {
+        "name": "Port Victoria",
+        "lat": -4.62,
+        "lon": 55.46
+      },
+      "airport": {
+        "name": "Mahé",
+        "iata": "SEZ",
+        "lat": -4.67434,
+        "lon": 55.521801
+      },
+      "landlocked": false,
+      "inland": null,
+      "tradeAgreement": null,
+      "notes": []
+    },
+    "MU": {
+      "name": "Mauritius",
+      "continent": "Africa",
+      "status": "open",
+      "lane": "africa_east",
+      "seaGateway": {
+        "name": "Port Louis",
+        "lat": -20.16,
+        "lon": 57.5
+      },
+      "airport": {
+        "name": "Mauritius",
+        "iata": "MRU",
+        "lat": -20.430201,
+        "lon": 57.683601
+      },
+      "landlocked": false,
+      "inland": null,
+      "tradeAgreement": "India–Mauritius CECPA, in force since 2021",
+      "notes": []
+    },
+    "MG": {
+      "name": "Madagascar",
+      "continent": "Africa",
+      "status": "open",
+      "lane": "africa_east",
+      "seaGateway": {
+        "name": "Toamasina",
+        "lat": -18.15,
+        "lon": 49.42
+      },
+      "airport": {
+        "name": "Antananarivo",
+        "iata": "TNR",
+        "lat": -18.7969,
+        "lon": 47.478802
+      },
+      "landlocked": false,
+      "inland": null,
+      "tradeAgreement": null,
+      "notes": []
+    },
+    "KM": {
+      "name": "Comoros",
+      "continent": "Africa",
+      "status": "open",
+      "lane": "africa_east",
+      "seaGateway": {
+        "name": "Moroni",
+        "lat": -11.7,
+        "lon": 43.25
+      },
+      "airport": {
+        "name": "Moroni",
+        "iata": "HAH",
+        "lat": -11.5337,
+        "lon": 43.2719
+      },
+      "landlocked": false,
+      "inland": null,
+      "tradeAgreement": null,
+      "notes": []
+    },
+    "MZ": {
+      "name": "Mozambique",
+      "continent": "Africa",
+      "status": "open",
+      "lane": "africa_east",
+      "seaGateway": {
+        "name": "Maputo",
+        "lat": -25.97,
+        "lon": 32.57
+      },
+      "airport": {
+        "name": "Maputo",
+        "iata": "MPM",
+        "lat": -25.920799,
+        "lon": 32.572601
+      },
+      "landlocked": false,
+      "inland": null,
+      "tradeAgreement": null,
+      "notes": []
+    },
+    "MW": {
+      "name": "Malawi",
+      "continent": "Africa",
+      "status": "open",
+      "lane": "africa_east",
+      "seaGateway": {
+        "name": "Beira",
+        "lat": -19.83,
+        "lon": 34.84
+      },
+      "airport": {
+        "name": "Lilongwe",
+        "iata": "LLW",
+        "lat": -13.7894,
+        "lon": 33.780998
+      },
+      "landlocked": true,
+      "inland": {
+        "mode": "road or rail",
+        "days": [
+          4,
+          10
+        ]
+      },
+      "tradeAgreement": null,
+      "notes": [
+        "Malawi has no sea port. Sea freight goes to Beira and continues by road or rail."
+      ]
+    },
+    "ZM": {
+      "name": "Zambia",
+      "continent": "Africa",
+      "status": "open",
+      "lane": "africa_east",
+      "seaGateway": {
+        "name": "Dar es Salaam",
+        "lat": -6.82,
+        "lon": 39.29
+      },
+      "airport": {
+        "name": "Lusaka",
+        "iata": "LUN",
+        "lat": -15.330833,
+        "lon": 28.452722
+      },
+      "landlocked": true,
+      "inland": {
+        "mode": "road or rail",
+        "days": [
+          8,
+          20
+        ]
+      },
+      "tradeAgreement": null,
+      "notes": [
+        "Zambia has no sea port. Sea freight goes to Dar es Salaam and continues by road or rail."
+      ]
+    },
+    "ZW": {
+      "name": "Zimbabwe",
+      "continent": "Africa",
+      "status": "open",
+      "lane": "africa_east",
+      "seaGateway": {
+        "name": "Beira",
+        "lat": -19.83,
+        "lon": 34.84
+      },
+      "airport": {
+        "name": "Harare",
+        "iata": "HRE",
+        "lat": -17.931801,
+        "lon": 31.0928
+      },
+      "landlocked": true,
+      "inland": {
+        "mode": "road or rail",
+        "days": [
+          4,
+          10
+        ]
+      },
+      "tradeAgreement": null,
+      "notes": [
+        "Zimbabwe has no sea port. Sea freight goes to Beira and continues by road or rail."
+      ]
+    },
+    "ZA": {
+      "name": "South Africa",
+      "continent": "Africa",
+      "status": "open",
+      "lane": "africa_south",
+      "seaGateway": {
+        "name": "Durban",
+        "lat": -29.87,
+        "lon": 31.03
+      },
+      "airport": {
+        "name": "Johannesburg",
+        "iata": "JNB",
+        "lat": -26.140081,
+        "lon": 28.246801
+      },
+      "landlocked": false,
+      "inland": null,
+      "tradeAgreement": null,
+      "notes": []
+    },
+    "NA": {
+      "name": "Namibia",
+      "continent": "Africa",
+      "status": "open",
+      "lane": "africa_south",
+      "seaGateway": {
+        "name": "Walvis Bay",
+        "lat": -22.95,
+        "lon": 14.5
+      },
+      "airport": {
+        "name": "Windhoek",
+        "iata": "WDH",
+        "lat": -22.4799,
+        "lon": 17.4709
+      },
+      "landlocked": false,
+      "inland": null,
+      "tradeAgreement": null,
+      "notes": []
+    },
+    "BW": {
+      "name": "Botswana",
+      "continent": "Africa",
+      "status": "open",
+      "lane": "africa_south",
+      "seaGateway": {
+        "name": "Durban",
+        "lat": -29.87,
+        "lon": 31.03
+      },
+      "airport": {
+        "name": "Gaborone",
+        "iata": "GBE",
+        "lat": -24.555201,
+        "lon": 25.9182
+      },
+      "landlocked": true,
+      "inland": {
+        "mode": "road or rail",
+        "days": [
+          4,
+          10
+        ]
+      },
+      "tradeAgreement": null,
+      "notes": [
+        "Botswana has no sea port. Sea freight goes to Durban and continues by road or rail."
+      ]
+    },
+    "LS": {
+      "name": "Lesotho",
+      "continent": "Africa",
+      "status": "open",
+      "lane": "africa_south",
+      "seaGateway": {
+        "name": "Durban",
+        "lat": -29.87,
+        "lon": 31.03
+      },
+      "airport": {
+        "name": "Maseru",
+        "iata": "MSU",
+        "lat": -29.456277,
+        "lon": 27.554456
+      },
+      "landlocked": true,
+      "inland": {
+        "mode": "road or rail",
+        "days": [
+          4,
+          10
+        ]
+      },
+      "tradeAgreement": null,
+      "notes": [
+        "Lesotho has no sea port. Sea freight goes to Durban and continues by road or rail."
+      ]
+    },
+    "SZ": {
+      "name": "Eswatini",
+      "continent": "Africa",
+      "status": "open",
+      "lane": "africa_south",
+      "seaGateway": {
+        "name": "Durban",
+        "lat": -29.87,
+        "lon": 31.03
+      },
+      "airport": {
+        "name": "King Mswati III",
+        "iata": "SHO",
+        "lat": -26.358611,
+        "lon": 31.716944
+      },
+      "landlocked": true,
+      "inland": {
+        "mode": "road or rail",
+        "days": [
+          4,
+          10
+        ]
+      },
+      "tradeAgreement": null,
+      "notes": [
+        "Eswatini has no sea port. Sea freight goes to Durban and continues by road or rail."
+      ]
+    },
+    "AO": {
+      "name": "Angola",
+      "continent": "Africa",
+      "status": "open",
+      "lane": "africa_west",
+      "seaGateway": {
+        "name": "Luanda",
+        "lat": -8.8,
+        "lon": 13.24
+      },
+      "airport": {
+        "name": "Luanda",
+        "iata": "LAD",
+        "lat": -8.85837,
+        "lon": 13.2312
+      },
+      "landlocked": false,
+      "inland": null,
+      "tradeAgreement": null,
+      "notes": []
+    },
+    "NG": {
+      "name": "Nigeria",
+      "continent": "Africa",
+      "status": "open",
+      "lane": "africa_west",
+      "seaGateway": {
+        "name": "Lagos (Apapa)",
+        "lat": 6.45,
+        "lon": 3.36
+      },
+      "airport": {
+        "name": "Lagos",
+        "iata": "LOS",
+        "lat": 6.57737,
+        "lon": 3.32116
+      },
+      "landlocked": false,
+      "inland": null,
+      "tradeAgreement": null,
+      "notes": []
+    },
+    "GH": {
+      "name": "Ghana",
+      "continent": "Africa",
+      "status": "open",
+      "lane": "africa_west",
+      "seaGateway": {
+        "name": "Tema",
+        "lat": 5.63,
+        "lon": 0.02
+      },
+      "airport": {
+        "name": "Accra",
+        "iata": "ACC",
+        "lat": 5.605189800262451,
+        "lon": -0.16678600013256073
+      },
+      "landlocked": false,
+      "inland": null,
+      "tradeAgreement": null,
+      "notes": []
+    },
+    "CI": {
+      "name": "Côte d'Ivoire",
+      "continent": "Africa",
+      "status": "open",
+      "lane": "africa_west",
+      "seaGateway": {
+        "name": "Abidjan",
+        "lat": 5.28,
+        "lon": -4.02
+      },
+      "airport": {
+        "name": "Abidjan",
+        "iata": "ABJ",
+        "lat": 5.26139,
+        "lon": -3.92629
+      },
+      "landlocked": false,
+      "inland": null,
+      "tradeAgreement": null,
+      "notes": []
+    },
+    "SN": {
+      "name": "Senegal",
+      "continent": "Africa",
+      "status": "open",
+      "lane": "africa_west",
+      "seaGateway": {
+        "name": "Dakar",
+        "lat": 14.68,
+        "lon": -17.43
+      },
+      "airport": {
+        "name": "Dakar",
+        "iata": "DSS",
+        "lat": 14.670878,
+        "lon": -17.072829
+      },
+      "landlocked": false,
+      "inland": null,
+      "tradeAgreement": null,
+      "notes": []
+    },
+    "GM": {
+      "name": "Gambia",
+      "continent": "Africa",
+      "status": "open",
+      "lane": "africa_west",
+      "seaGateway": {
+        "name": "Banjul",
+        "lat": 13.45,
+        "lon": -16.58
+      },
+      "airport": {
+        "name": "Banjul",
+        "iata": "BJL",
+        "lat": 13.338,
+        "lon": -16.652201
+      },
+      "landlocked": false,
+      "inland": null,
+      "tradeAgreement": null,
+      "notes": []
+    },
+    "GN": {
+      "name": "Guinea",
+      "continent": "Africa",
+      "status": "open",
+      "lane": "africa_west",
+      "seaGateway": {
+        "name": "Conakry",
+        "lat": 9.51,
+        "lon": -13.71
+      },
+      "airport": {
+        "name": "Conakry",
+        "iata": "CKY",
+        "lat": 9.57689,
+        "lon": -13.612
+      },
+      "landlocked": false,
+      "inland": null,
+      "tradeAgreement": null,
+      "notes": []
+    },
+    "GW": {
+      "name": "Guinea-Bissau",
+      "continent": "Africa",
+      "status": "open",
+      "lane": "africa_west",
+      "seaGateway": {
+        "name": "Bissau",
+        "lat": 11.86,
+        "lon": -15.58
+      },
+      "airport": {
+        "name": "Bissau",
+        "iata": "OXB",
+        "lat": 11.894262,
+        "lon": -15.653596
+      },
+      "landlocked": false,
+      "inland": null,
+      "tradeAgreement": null,
+      "notes": []
+    },
+    "SL": {
+      "name": "Sierra Leone",
+      "continent": "Africa",
+      "status": "open",
+      "lane": "africa_west",
+      "seaGateway": {
+        "name": "Freetown",
+        "lat": 8.49,
+        "lon": -13.23
+      },
+      "airport": {
+        "name": "Freetown",
+        "iata": "FNA",
+        "lat": 8.61644,
+        "lon": -13.1955
+      },
+      "landlocked": false,
+      "inland": null,
+      "tradeAgreement": null,
+      "notes": []
+    },
+    "LR": {
+      "name": "Liberia",
+      "continent": "Africa",
+      "status": "open",
+      "lane": "africa_west",
+      "seaGateway": {
+        "name": "Monrovia",
+        "lat": 6.35,
+        "lon": -10.8
+      },
+      "airport": {
+        "name": "Monrovia",
+        "iata": "ROB",
+        "lat": 6.23379,
+        "lon": -10.3623
+      },
+      "landlocked": false,
+      "inland": null,
+      "tradeAgreement": null,
+      "notes": []
+    },
+    "TG": {
+      "name": "Togo",
+      "continent": "Africa",
+      "status": "open",
+      "lane": "africa_west",
+      "seaGateway": {
+        "name": "Lomé",
+        "lat": 6.14,
+        "lon": 1.28
+      },
+      "airport": {
+        "name": "Lomé",
+        "iata": "LFW",
+        "lat": 6.16561,
+        "lon": 1.25451
+      },
+      "landlocked": false,
+      "inland": null,
+      "tradeAgreement": null,
+      "notes": []
+    },
+    "BJ": {
+      "name": "Benin",
+      "continent": "Africa",
+      "status": "open",
+      "lane": "africa_west",
+      "seaGateway": {
+        "name": "Cotonou",
+        "lat": 6.35,
+        "lon": 2.43
+      },
+      "airport": {
+        "name": "Cotonou",
+        "iata": "COO",
+        "lat": 6.35723,
+        "lon": 2.38435
+      },
+      "landlocked": false,
+      "inland": null,
+      "tradeAgreement": null,
+      "notes": []
+    },
+    "ML": {
+      "name": "Mali",
+      "continent": "Africa",
+      "status": "open",
+      "lane": "africa_west",
+      "seaGateway": {
+        "name": "Abidjan",
+        "lat": 5.28,
+        "lon": -4.02
+      },
+      "airport": {
+        "name": "Bamako",
+        "iata": "BKO",
+        "lat": 12.5335,
+        "lon": -7.94994
+      },
+      "landlocked": true,
+      "inland": {
+        "mode": "road or rail",
+        "days": [
+          8,
+          20
+        ]
+      },
+      "tradeAgreement": null,
+      "notes": [
+        "Mali has no sea port. Sea freight goes to Abidjan and continues by road or rail."
+      ]
+    },
+    "BF": {
+      "name": "Burkina Faso",
+      "continent": "Africa",
+      "status": "open",
+      "lane": "africa_west",
+      "seaGateway": {
+        "name": "Abidjan",
+        "lat": 5.28,
+        "lon": -4.02
+      },
+      "airport": {
+        "name": "Ouagadougou",
+        "iata": "OUA",
+        "lat": 12.3532,
+        "lon": -1.51242
+      },
+      "landlocked": true,
+      "inland": {
+        "mode": "road or rail",
+        "days": [
+          8,
+          20
+        ]
+      },
+      "tradeAgreement": null,
+      "notes": [
+        "Burkina Faso has no sea port. Sea freight goes to Abidjan and continues by road or rail."
+      ]
+    },
+    "NE": {
+      "name": "Niger",
+      "continent": "Africa",
+      "status": "open",
+      "lane": "africa_west",
+      "seaGateway": {
+        "name": "Cotonou",
+        "lat": 6.35,
+        "lon": 2.43
+      },
+      "airport": {
+        "name": "Niamey",
+        "iata": "NIM",
+        "lat": 13.4815,
+        "lon": 2.18361
+      },
+      "landlocked": true,
+      "inland": {
+        "mode": "road or rail",
+        "days": [
+          8,
+          20
+        ]
+      },
+      "tradeAgreement": null,
+      "notes": [
+        "Niger has no sea port. Sea freight goes to Cotonou and continues by road or rail."
+      ]
+    },
+    "TD": {
+      "name": "Chad",
+      "continent": "Africa",
+      "status": "open",
+      "lane": "africa_west",
+      "seaGateway": {
+        "name": "Douala",
+        "lat": 4.05,
+        "lon": 9.7
+      },
+      "airport": {
+        "name": "N'Djamena",
+        "iata": "NDJ",
+        "lat": 12.1337,
+        "lon": 15.034
+      },
+      "landlocked": true,
+      "inland": {
+        "mode": "road or rail",
+        "days": [
+          8,
+          20
+        ]
+      },
+      "tradeAgreement": null,
+      "notes": [
+        "Chad has no sea port. Sea freight goes to Douala and continues by road or rail."
+      ]
+    },
+    "CF": {
+      "name": "Central African Republic",
+      "continent": "Africa",
+      "status": "review",
+      "lane": "africa_west",
+      "seaGateway": null,
+      "airport": null,
+      "landlocked": false,
+      "inland": null,
+      "tradeAgreement": null,
+      "notes": []
+    },
+    "MR": {
+      "name": "Mauritania",
+      "continent": "Africa",
+      "status": "open",
+      "lane": "africa_west",
+      "seaGateway": {
+        "name": "Nouakchott",
+        "lat": 18.0,
+        "lon": -16.04
+      },
+      "airport": {
+        "name": "Nouakchott",
+        "iata": "NKC",
+        "lat": 18.31,
+        "lon": -15.969722
+      },
+      "landlocked": false,
+      "inland": null,
+      "tradeAgreement": null,
+      "notes": []
+    },
+    "CM": {
+      "name": "Cameroon",
+      "continent": "Africa",
+      "status": "open",
+      "lane": "africa_west",
+      "seaGateway": {
+        "name": "Douala",
+        "lat": 4.05,
+        "lon": 9.7
+      },
+      "airport": {
+        "name": "Douala",
+        "iata": "DLA",
+        "lat": 4.00608,
+        "lon": 9.71948
+      },
+      "landlocked": false,
+      "inland": null,
+      "tradeAgreement": null,
+      "notes": []
+    },
+    "GA": {
+      "name": "Gabon",
+      "continent": "Africa",
+      "status": "open",
+      "lane": "africa_west",
+      "seaGateway": {
+        "name": "Libreville",
+        "lat": 0.29,
+        "lon": 9.5
+      },
+      "airport": {
+        "name": "Libreville",
+        "iata": "LBV",
+        "lat": 0.458951,
+        "lon": 9.41214
+      },
+      "landlocked": false,
+      "inland": null,
+      "tradeAgreement": null,
+      "notes": []
+    },
+    "CG": {
+      "name": "Republic of the Congo",
+      "continent": "Africa",
+      "status": "open",
+      "lane": "africa_west",
+      "seaGateway": {
+        "name": "Pointe-Noire",
+        "lat": -4.78,
+        "lon": 11.85
+      },
+      "airport": {
+        "name": "Brazzaville",
+        "iata": "BZV",
+        "lat": -4.2517,
+        "lon": 15.253
+      },
+      "landlocked": false,
+      "inland": null,
+      "tradeAgreement": null,
+      "notes": []
+    },
+    "CD": {
+      "name": "Democratic Republic of the Congo",
+      "continent": "Africa",
+      "status": "open",
+      "lane": "africa_west",
+      "seaGateway": {
+        "name": "Matadi",
+        "lat": -5.82,
+        "lon": 13.45
+      },
+      "airport": {
+        "name": "Kinshasa",
+        "iata": "FIH",
+        "lat": -4.38575,
+        "lon": 15.4446
+      },
+      "landlocked": false,
+      "inland": null,
+      "tradeAgreement": null,
+      "notes": []
+    },
+    "GQ": {
+      "name": "Equatorial Guinea",
+      "continent": "Africa",
+      "status": "open",
+      "lane": "africa_west",
+      "seaGateway": {
+        "name": "Malabo",
+        "lat": 3.75,
+        "lon": 8.78
+      },
+      "airport": {
+        "name": "Malabo",
+        "iata": "SSG",
+        "lat": 3.75527,
+        "lon": 8.70872
+      },
+      "landlocked": false,
+      "inland": null,
+      "tradeAgreement": null,
+      "notes": []
+    },
+    "ST": {
+      "name": "São Tomé and Príncipe",
+      "continent": "Africa",
+      "status": "open",
+      "lane": "africa_west",
+      "seaGateway": {
+        "name": "São Tomé",
+        "lat": 0.34,
+        "lon": 6.73
+      },
+      "airport": {
+        "name": "São Tomé",
+        "iata": "TMS",
+        "lat": 0.378175,
+        "lon": 6.71215
+      },
+      "landlocked": false,
+      "inland": null,
+      "tradeAgreement": null,
+      "notes": []
+    },
+    "CV": {
+      "name": "Cabo Verde",
+      "continent": "Africa",
+      "status": "open",
+      "lane": "africa_west",
+      "seaGateway": {
+        "name": "Praia",
+        "lat": 14.92,
+        "lon": -23.51
+      },
+      "airport": {
+        "name": "Praia",
+        "iata": "RAI",
+        "lat": 14.941126,
+        "lon": -23.484728
+      },
+      "landlocked": false,
+      "inland": null,
+      "tradeAgreement": null,
+      "notes": []
+    },
+    "US": {
+      "name": "United States of America",
+      "continent": "North America",
+      "status": "open",
+      "lane": "north_america",
+      "seaGateway": {
+        "name": "Port of New York and New Jersey",
+        "lat": 40.67,
+        "lon": -74.04
+      },
+      "altPorts": [
+        "Los Angeles / Long Beach",
+        "Savannah",
+        "Houston"
+      ],
+      "airport": {
+        "name": "New York JFK",
+        "iata": "JFK",
+        "lat": 40.639447,
+        "lon": -73.779317
+      },
+      "landlocked": false,
+      "inland": null,
+      "tradeAgreement": null,
+      "notes": [
+        "US duties on Indian-origin goods changed several times during 2025 and 2026. Confirm the current rate with your customs broker or confirm with our team. Your broker files the Importer Security Filing (ISF) at least 24 hours before the goods are loaded, and we send the data it needs."
+      ]
+    },
+    "CA": {
+      "name": "Canada",
+      "continent": "North America",
+      "status": "open",
+      "lane": "north_america",
+      "seaGateway": {
+        "name": "Montréal",
+        "lat": 45.5,
+        "lon": -73.54
+      },
+      "altPorts": [
+        "Vancouver",
+        "Halifax"
+      ],
+      "airport": {
+        "name": "Toronto Pearson",
+        "iata": "YYZ",
+        "lat": 43.675935,
+        "lon": -79.629421
+      },
+      "landlocked": false,
+      "inland": null,
+      "tradeAgreement": null,
+      "notes": [
+        "Your customs broker will need your Canada Business Number with an import account."
+      ]
+    },
+    "MX": {
+      "name": "Mexico",
+      "continent": "North America",
+      "status": "open",
+      "lane": "central_america",
+      "seaGateway": {
+        "name": "Manzanillo",
+        "lat": 19.05,
+        "lon": -104.32
+      },
+      "airport": {
+        "name": "Mexico City",
+        "iata": "MEX",
+        "lat": 19.435822,
+        "lon": -99.07033
+      },
+      "landlocked": false,
+      "inland": null,
+      "tradeAgreement": null,
+      "notes": []
+    },
+    "GT": {
+      "name": "Guatemala",
+      "continent": "North America",
+      "status": "open",
+      "lane": "central_america",
+      "seaGateway": {
+        "name": "Puerto Quetzal",
+        "lat": 13.93,
+        "lon": -90.78
+      },
+      "airport": {
+        "name": "Guatemala City",
+        "iata": "GUA",
+        "lat": 14.582896,
+        "lon": -90.527515
+      },
+      "landlocked": false,
+      "inland": null,
+      "tradeAgreement": null,
+      "notes": []
+    },
+    "BZ": {
+      "name": "Belize",
+      "continent": "North America",
+      "status": "open",
+      "lane": "central_america",
+      "seaGateway": {
+        "name": "Belize City",
+        "lat": 17.49,
+        "lon": -88.19
+      },
+      "airport": {
+        "name": "Belize City",
+        "iata": "BZE",
+        "lat": 17.539951,
+        "lon": -88.303556
+      },
+      "landlocked": false,
+      "inland": null,
+      "tradeAgreement": null,
+      "notes": []
+    },
+    "HN": {
+      "name": "Honduras",
+      "continent": "North America",
+      "status": "open",
+      "lane": "central_america",
+      "seaGateway": {
+        "name": "Puerto Cortés",
+        "lat": 15.84,
+        "lon": -87.95
+      },
+      "airport": {
+        "name": "San Pedro Sula",
+        "iata": "SAP",
+        "lat": 15.4526,
+        "lon": -87.923599
+      },
+      "landlocked": false,
+      "inland": null,
+      "tradeAgreement": null,
+      "notes": []
+    },
+    "SV": {
+      "name": "El Salvador",
+      "continent": "North America",
+      "status": "open",
+      "lane": "central_america",
+      "seaGateway": {
+        "name": "Acajutla",
+        "lat": 13.58,
+        "lon": -89.84
+      },
+      "airport": {
+        "name": "San Salvador",
+        "iata": "SAL",
+        "lat": 13.44447,
+        "lon": -89.055784
+      },
+      "landlocked": false,
+      "inland": null,
+      "tradeAgreement": null,
+      "notes": []
+    },
+    "NI": {
+      "name": "Nicaragua",
+      "continent": "North America",
+      "status": "open",
+      "lane": "central_america",
+      "seaGateway": {
+        "name": "Corinto",
+        "lat": 12.48,
+        "lon": -87.17
+      },
+      "airport": {
+        "name": "Managua",
+        "iata": "MGA",
+        "lat": 12.1415,
+        "lon": -86.168198
+      },
+      "landlocked": false,
+      "inland": null,
+      "tradeAgreement": null,
+      "notes": []
+    },
+    "CR": {
+      "name": "Costa Rica",
+      "continent": "North America",
+      "status": "open",
+      "lane": "central_america",
+      "seaGateway": {
+        "name": "Caldera",
+        "lat": 9.91,
+        "lon": -84.71
+      },
+      "airport": {
+        "name": "San José",
+        "iata": "SJO",
+        "lat": 9.99386,
+        "lon": -84.208801
+      },
+      "landlocked": false,
+      "inland": null,
+      "tradeAgreement": null,
+      "notes": []
+    },
+    "PA": {
+      "name": "Panama",
+      "continent": "North America",
+      "status": "open",
+      "lane": "central_america",
+      "seaGateway": {
+        "name": "Manzanillo International (Colón)",
+        "lat": 9.36,
+        "lon": -79.88
+      },
+      "airport": {
+        "name": "Panama City Tocumen",
+        "iata": "PTY",
+        "lat": 9.07136,
+        "lon": -79.383499
+      },
+      "landlocked": false,
+      "inland": null,
+      "tradeAgreement": null,
+      "notes": []
+    },
+    "CU": {
+      "name": "Cuba",
+      "continent": "North America",
+      "status": "restricted",
+      "lane": null,
+      "seaGateway": null,
+      "airport": null,
+      "landlocked": false,
+      "inland": null,
+      "tradeAgreement": null,
+      "notes": []
+    },
+    "DO": {
+      "name": "Dominican Republic",
+      "continent": "North America",
+      "status": "open",
+      "lane": "central_america",
+      "seaGateway": {
+        "name": "Caucedo",
+        "lat": 18.43,
+        "lon": -69.63
+      },
+      "airport": {
+        "name": "Santo Domingo",
+        "iata": "SDQ",
+        "lat": 18.42970085144,
+        "lon": -69.668899536133
+      },
+      "landlocked": false,
+      "inland": null,
+      "tradeAgreement": null,
+      "notes": []
+    },
+    "HT": {
+      "name": "Haiti",
+      "continent": "North America",
+      "status": "review",
+      "lane": "central_america",
+      "seaGateway": {
+        "name": "Port-au-Prince",
+        "lat": 18.56,
+        "lon": -72.35
+      },
+      "airport": {
+        "name": "Port-au-Prince",
+        "iata": "PAP",
+        "lat": 18.580023,
+        "lon": -72.292596
+      },
+      "landlocked": false,
+      "inland": null,
+      "tradeAgreement": null,
+      "notes": []
+    },
+    "JM": {
+      "name": "Jamaica",
+      "continent": "North America",
+      "status": "open",
+      "lane": "central_america",
+      "seaGateway": {
+        "name": "Kingston",
+        "lat": 17.96,
+        "lon": -76.8
+      },
+      "airport": {
+        "name": "Kingston",
+        "iata": "KIN",
+        "lat": 17.935699462890625,
+        "lon": -76.7874984741211
+      },
+      "landlocked": false,
+      "inland": null,
+      "tradeAgreement": null,
+      "notes": []
+    },
+    "BS": {
+      "name": "Bahamas",
+      "continent": "North America",
+      "status": "open",
+      "lane": "central_america",
+      "seaGateway": {
+        "name": "Freeport",
+        "lat": 26.52,
+        "lon": -78.77
+      },
+      "airport": {
+        "name": "Nassau",
+        "iata": "NAS",
+        "lat": 25.039,
+        "lon": -77.466202
+      },
+      "landlocked": false,
+      "inland": null,
+      "tradeAgreement": null,
+      "notes": []
+    },
+    "TT": {
+      "name": "Trinidad and Tobago",
+      "continent": "North America",
+      "status": "open",
+      "lane": "central_america",
+      "seaGateway": {
+        "name": "Port of Spain",
+        "lat": 10.65,
+        "lon": -61.52
+      },
+      "airport": {
+        "name": "Port of Spain",
+        "iata": "POS",
+        "lat": 10.59535,
+        "lon": -61.337568
+      },
+      "landlocked": false,
+      "inland": null,
+      "tradeAgreement": null,
+      "notes": []
+    },
+    "BB": {
+      "name": "Barbados",
+      "continent": "North America",
+      "status": "open",
+      "lane": "central_america",
+      "seaGateway": {
+        "name": "Bridgetown",
+        "lat": 13.1,
+        "lon": -59.62
+      },
+      "airport": {
+        "name": "Bridgetown",
+        "iata": "BGI",
+        "lat": 13.074667,
+        "lon": -59.491034
+      },
+      "landlocked": false,
+      "inland": null,
+      "tradeAgreement": null,
+      "notes": []
+    },
+    "AG": {
+      "name": "Antigua and Barbuda",
+      "continent": "North America",
+      "status": "open",
+      "lane": "central_america",
+      "seaGateway": {
+        "name": "St. John's",
+        "lat": 17.13,
+        "lon": -61.85
+      },
+      "airport": {
+        "name": "Antigua",
+        "iata": "ANU",
+        "lat": 17.1367,
+        "lon": -61.792702
+      },
+      "landlocked": false,
+      "inland": null,
+      "tradeAgreement": null,
+      "notes": []
+    },
+    "LC": {
+      "name": "Saint Lucia",
+      "continent": "North America",
+      "status": "open",
+      "lane": "central_america",
+      "seaGateway": {
+        "name": "Castries",
+        "lat": 14.01,
+        "lon": -61.0
+      },
+      "airport": {
+        "name": "Hewanorra",
+        "iata": "UVF",
+        "lat": 13.7332,
+        "lon": -60.952599
+      },
+      "landlocked": false,
+      "inland": null,
+      "tradeAgreement": null,
+      "notes": []
+    },
+    "GD": {
+      "name": "Grenada",
+      "continent": "North America",
+      "status": "open",
+      "lane": "central_america",
+      "seaGateway": {
+        "name": "St. George's",
+        "lat": 12.05,
+        "lon": -61.75
+      },
+      "airport": {
+        "name": "Grenada",
+        "iata": "GND",
+        "lat": 12.003996,
+        "lon": -61.785302
+      },
+      "landlocked": false,
+      "inland": null,
+      "tradeAgreement": null,
+      "notes": []
+    },
+    "VC": {
+      "name": "Saint Vincent and the Grenadines",
+      "continent": "North America",
+      "status": "open",
+      "lane": "central_america",
+      "seaGateway": {
+        "name": "Kingstown",
+        "lat": 13.15,
+        "lon": -61.23
+      },
+      "airport": {
+        "name": "Argyle",
+        "iata": "SVD",
+        "lat": 13.159725,
+        "lon": -61.148801
+      },
+      "landlocked": false,
+      "inland": null,
+      "tradeAgreement": null,
+      "notes": []
+    },
+    "KN": {
+      "name": "Saint Kitts and Nevis",
+      "continent": "North America",
+      "status": "open",
+      "lane": "central_america",
+      "seaGateway": {
+        "name": "Basseterre",
+        "lat": 17.3,
+        "lon": -62.72
+      },
+      "airport": {
+        "name": "Basseterre",
+        "iata": "SKB",
+        "lat": 17.310845,
+        "lon": -62.719117
+      },
+      "landlocked": false,
+      "inland": null,
+      "tradeAgreement": null,
+      "notes": []
+    },
+    "DM": {
+      "name": "Dominica",
+      "continent": "North America",
+      "status": "open",
+      "lane": "central_america",
+      "seaGateway": {
+        "name": "Roseau",
+        "lat": 15.3,
+        "lon": -61.39
+      },
+      "airport": {
+        "name": "Douglas–Charles",
+        "iata": "DOM",
+        "lat": 15.546673,
+        "lon": -61.301082
+      },
+      "landlocked": false,
+      "inland": null,
+      "tradeAgreement": null,
+      "notes": []
+    },
+    "CO": {
+      "name": "Colombia",
+      "continent": "South America",
+      "status": "open",
+      "lane": "central_america",
+      "seaGateway": {
+        "name": "Cartagena",
+        "lat": 10.4,
+        "lon": -75.52
+      },
+      "airport": {
+        "name": "Bogotá",
+        "iata": "BOG",
+        "lat": 4.70159,
+        "lon": -74.1469
+      },
+      "landlocked": false,
+      "inland": null,
+      "tradeAgreement": null,
+      "notes": []
+    },
+    "VE": {
+      "name": "Venezuela",
+      "continent": "South America",
+      "status": "review",
+      "lane": "central_america",
+      "seaGateway": {
+        "name": "La Guaira",
+        "lat": 10.6,
+        "lon": -66.93
+      },
+      "airport": {
+        "name": "Caracas",
+        "iata": "CCS",
+        "lat": 10.602214,
+        "lon": -66.991174
+      },
+      "landlocked": false,
+      "inland": null,
+      "tradeAgreement": null,
+      "notes": []
+    },
+    "GY": {
+      "name": "Guyana",
+      "continent": "South America",
+      "status": "open",
+      "lane": "central_america",
+      "seaGateway": {
+        "name": "Georgetown",
+        "lat": 6.8,
+        "lon": -58.17
+      },
+      "airport": {
+        "name": "Georgetown",
+        "iata": "GEO",
+        "lat": 6.49855,
+        "lon": -58.254101
+      },
+      "landlocked": false,
+      "inland": null,
+      "tradeAgreement": null,
+      "notes": []
+    },
+    "SR": {
+      "name": "Suriname",
+      "continent": "South America",
+      "status": "open",
+      "lane": "central_america",
+      "seaGateway": {
+        "name": "Paramaribo",
+        "lat": 5.85,
+        "lon": -55.2
+      },
+      "airport": {
+        "name": "Paramaribo",
+        "iata": "PBM",
+        "lat": 5.45283,
+        "lon": -55.187801
+      },
+      "landlocked": false,
+      "inland": null,
+      "tradeAgreement": null,
+      "notes": []
+    },
+    "BR": {
+      "name": "Brazil",
+      "continent": "South America",
+      "status": "open",
+      "lane": "sa_east",
+      "seaGateway": {
+        "name": "Santos",
+        "lat": -23.97,
+        "lon": -46.3
+      },
+      "airport": {
+        "name": "São Paulo Guarulhos",
+        "iata": "GRU",
+        "lat": -23.431274,
+        "lon": -46.469954
+      },
+      "landlocked": false,
+      "inland": null,
+      "tradeAgreement": null,
+      "notes": []
+    },
+    "AR": {
+      "name": "Argentina",
+      "continent": "South America",
+      "status": "open",
+      "lane": "sa_east",
+      "seaGateway": {
+        "name": "Buenos Aires",
+        "lat": -34.6,
+        "lon": -58.37
+      },
+      "airport": {
+        "name": "Buenos Aires Ezeiza",
+        "iata": "EZE",
+        "lat": -34.8222,
+        "lon": -58.5358
+      },
+      "landlocked": false,
+      "inland": null,
+      "tradeAgreement": null,
+      "notes": []
+    },
+    "UY": {
+      "name": "Uruguay",
+      "continent": "South America",
+      "status": "open",
+      "lane": "sa_east",
+      "seaGateway": {
+        "name": "Montevideo",
+        "lat": -34.9,
+        "lon": -56.21
+      },
+      "airport": {
+        "name": "Montevideo",
+        "iata": "MVD",
+        "lat": -34.835647,
+        "lon": -56.026497
+      },
+      "landlocked": false,
+      "inland": null,
+      "tradeAgreement": null,
+      "notes": []
+    },
+    "PY": {
+      "name": "Paraguay",
+      "continent": "South America",
+      "status": "open",
+      "lane": "sa_east",
+      "seaGateway": {
+        "name": "Buenos Aires",
+        "lat": -34.6,
+        "lon": -58.37
+      },
+      "airport": {
+        "name": "Asunción",
+        "iata": "ASU",
+        "lat": -25.240156,
+        "lon": -57.519227
+      },
+      "landlocked": true,
+      "inland": {
+        "mode": "road or rail",
+        "days": [
+          4,
+          10
+        ]
+      },
+      "tradeAgreement": null,
+      "notes": [
+        "Paraguay has no sea port. Sea freight goes to Buenos Aires and continues by road or rail."
+      ]
+    },
+    "CL": {
+      "name": "Chile",
+      "continent": "South America",
+      "status": "open",
+      "lane": "sa_west",
+      "seaGateway": {
+        "name": "San Antonio",
+        "lat": -33.59,
+        "lon": -71.62
+      },
+      "airport": {
+        "name": "Santiago",
+        "iata": "SCL",
+        "lat": -33.390252,
+        "lon": -70.794697
+      },
+      "landlocked": false,
+      "inland": null,
+      "tradeAgreement": null,
+      "notes": []
+    },
+    "PE": {
+      "name": "Peru",
+      "continent": "South America",
+      "status": "open",
+      "lane": "sa_west",
+      "seaGateway": {
+        "name": "Callao",
+        "lat": -12.05,
+        "lon": -77.15
+      },
+      "airport": {
+        "name": "Lima",
+        "iata": "LIM",
+        "lat": -12.0219,
+        "lon": -77.114305
+      },
+      "landlocked": false,
+      "inland": null,
+      "tradeAgreement": null,
+      "notes": []
+    },
+    "EC": {
+      "name": "Ecuador",
+      "continent": "South America",
+      "status": "open",
+      "lane": "sa_west",
+      "seaGateway": {
+        "name": "Guayaquil",
+        "lat": -2.28,
+        "lon": -79.92
+      },
+      "airport": {
+        "name": "Guayaquil",
+        "iata": "GYE",
+        "lat": -2.15742,
+        "lon": -79.883598
+      },
+      "landlocked": false,
+      "inland": null,
+      "tradeAgreement": null,
+      "notes": []
+    },
+    "BO": {
+      "name": "Bolivia",
+      "continent": "South America",
+      "status": "open",
+      "lane": "sa_west",
+      "seaGateway": {
+        "name": "Arica",
+        "lat": -18.48,
+        "lon": -70.32
+      },
+      "airport": {
+        "name": "La Paz El Alto",
+        "iata": "LPB",
+        "lat": -16.510272,
+        "lon": -68.189416
+      },
+      "landlocked": true,
+      "inland": {
+        "mode": "road or rail",
+        "days": [
+          4,
+          10
+        ]
+      },
+      "tradeAgreement": null,
+      "notes": [
+        "Bolivia has no sea port. Sea freight goes to Arica and continues by road or rail."
+      ]
+    },
+    "AU": {
+      "name": "Australia",
+      "continent": "Oceania",
+      "status": "open",
+      "lane": "oceania",
+      "seaGateway": {
+        "name": "Port Botany, Sydney",
+        "lat": -33.97,
+        "lon": 151.22
+      },
+      "altPorts": [
+        "Melbourne",
+        "Brisbane",
+        "Fremantle"
+      ],
+      "airport": {
+        "name": "Sydney",
+        "iata": "SYD",
+        "lat": -33.946098,
+        "lon": 151.177002
+      },
+      "landlocked": false,
+      "inland": null,
+      "tradeAgreement": "India–Australia ECTA, in force since December 2022",
+      "notes": []
+    },
+    "NZ": {
+      "name": "New Zealand",
+      "continent": "Oceania",
+      "status": "open",
+      "lane": "oceania",
+      "seaGateway": {
+        "name": "Auckland",
+        "lat": -36.84,
+        "lon": 174.77
+      },
+      "airport": {
+        "name": "Auckland",
+        "iata": "AKL",
+        "lat": -37.01199,
+        "lon": 174.786331
+      },
+      "landlocked": false,
+      "inland": null,
+      "tradeAgreement": "India–New Zealand FTA, in force since 20 October 2026",
+      "notes": []
+    },
+    "PG": {
+      "name": "Papua New Guinea",
+      "continent": "Oceania",
+      "status": "open",
+      "lane": "oceania",
+      "seaGateway": {
+        "name": "Port Moresby",
+        "lat": -9.47,
+        "lon": 147.15
+      },
+      "airport": {
+        "name": "Port Moresby",
+        "iata": "POM",
+        "lat": -9.443380355834961,
+        "lon": 147.22000122070312
+      },
+      "landlocked": false,
+      "inland": null,
+      "tradeAgreement": null,
+      "notes": []
+    },
+    "FJ": {
+      "name": "Fiji",
+      "continent": "Oceania",
+      "status": "open",
+      "lane": "oceania",
+      "seaGateway": {
+        "name": "Suva",
+        "lat": -18.13,
+        "lon": 178.43
+      },
+      "airport": {
+        "name": "Nadi",
+        "iata": "NAN",
+        "lat": -17.761822,
+        "lon": 177.437843
+      },
+      "landlocked": false,
+      "inland": null,
+      "tradeAgreement": null,
+      "notes": []
+    },
+    "SB": {
+      "name": "Solomon Islands",
+      "continent": "Oceania",
+      "status": "open",
+      "lane": "oceania",
+      "seaGateway": {
+        "name": "Honiara",
+        "lat": -9.43,
+        "lon": 159.95
+      },
+      "airport": {
+        "name": "Honiara",
+        "iata": "HIR",
+        "lat": -9.428,
+        "lon": 160.054993
+      },
+      "landlocked": false,
+      "inland": null,
+      "tradeAgreement": null,
+      "notes": []
+    },
+    "VU": {
+      "name": "Vanuatu",
+      "continent": "Oceania",
+      "status": "open",
+      "lane": "oceania",
+      "seaGateway": {
+        "name": "Port Vila",
+        "lat": -17.74,
+        "lon": 168.31
+      },
+      "airport": {
+        "name": "Port Vila",
+        "iata": "VLI",
+        "lat": -17.699301,
+        "lon": 168.320007
+      },
+      "landlocked": false,
+      "inland": null,
+      "tradeAgreement": null,
+      "notes": []
+    },
+    "WS": {
+      "name": "Samoa",
+      "continent": "Oceania",
+      "status": "open",
+      "lane": "oceania",
+      "seaGateway": {
+        "name": "Apia",
+        "lat": -13.83,
+        "lon": -171.75
+      },
+      "airport": {
+        "name": "Apia",
+        "iata": "APW",
+        "lat": -13.83,
+        "lon": -172.007996
+      },
+      "landlocked": false,
+      "inland": null,
+      "tradeAgreement": null,
+      "notes": []
+    },
+    "TO": {
+      "name": "Tonga",
+      "continent": "Oceania",
+      "status": "open",
+      "lane": "oceania",
+      "seaGateway": {
+        "name": "Nuku'alofa",
+        "lat": -21.13,
+        "lon": -175.2
+      },
+      "airport": {
+        "name": "Nuku'alofa",
+        "iata": "TBU",
+        "lat": -21.241438,
+        "lon": -175.149164
+      },
+      "landlocked": false,
+      "inland": null,
+      "tradeAgreement": null,
+      "notes": []
+    },
+    "KI": {
+      "name": "Kiribati",
+      "continent": "Oceania",
+      "status": "open",
+      "lane": "oceania",
+      "seaGateway": {
+        "name": "Tarawa",
+        "lat": 1.36,
+        "lon": 172.93
+      },
+      "airport": {
+        "name": "Tarawa",
+        "iata": "TRW",
+        "lat": 1.38164,
+        "lon": 173.147003
+      },
+      "landlocked": false,
+      "inland": null,
+      "tradeAgreement": null,
+      "notes": []
+    }
+  }
+}

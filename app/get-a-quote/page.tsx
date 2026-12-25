@@ -19,6 +19,9 @@ export default async function GetAQuotePage({
     fabric?: string | string[];
     color?: string | string[];
     customizations?: string | string[];
+    country?: string | string[];
+    countryName?: string | string[];
+    mode?: string | string[];
   }>;
 }) {
   const params = await searchParams;
@@ -30,10 +33,13 @@ export default async function GetAQuotePage({
   const fabric = first(params.fabric);
   const color = first(params.color);
   const customizations = first(params.customizations);
+  const country = first(params.countryName) ?? first(params.country);
+  const mode = first(params.mode);
 
   return (
     <>
       <Contact
+        initialCountry={country}
         initialProductInterest={productCategory ?? product}
         initialGarment={productId && productName && productCategory ? {
           id: productId,
@@ -43,6 +49,7 @@ export default async function GetAQuotePage({
           color,
           customizations,
         } : undefined}
+        initialFreightMode={mode}
       />
       <Footer />
     </>

@@ -48,6 +48,8 @@ export async function POST(request: Request) {
   const email = readField(fields.email, 254);
   const phone = readField(fields.phone, 50);
   const country = readField(fields.country, 100);
+  const requestedFreightMode = readField(fields.freightMode, 20);
+  const freightMode = requestedFreightMode === 'sea' || requestedFreightMode === 'air' ? requestedFreightMode : '';
   const productInterest = readField(fields.productInterest, 120);
   const targetQuantity = readField(fields.targetQuantity, 100);
   const message = readField(fields.message, 3000);
@@ -67,6 +69,7 @@ export async function POST(request: Request) {
     `Company / brand: ${company}`,
     `Email: ${email}`,
     `Country: ${country}`,
+    `Preferred freight mode: ${freightMode || 'Not specified'}`,
     `Phone: ${phone || 'Not provided'}`,
     `Product interest: ${productInterest || 'Not specified'}`,
     `Estimated quantity: ${targetQuantity || 'Not specified'}`,

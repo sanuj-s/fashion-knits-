@@ -89,8 +89,8 @@ export function WorkforceScale() {
               : { duration: 26, ease: 'easeInOut', repeat: Infinity, repeatType: 'mirror' }}
           >
             <Image
-              src="/assets/images/workforce-production-illustrative.webp"
-              alt="AI-generated illustrative garment production scene with several workers at sewing stations"
+              src="/assets/images/fashion-knits-production-floor.webp"
+              alt="Fashion Knits garment production floor with sewing machines, workers, and a yellow-marked central aisle"
               fill
               sizes="(max-width: 767px) 100vw, 72vw"
               className="object-cover"
@@ -124,9 +124,6 @@ export function WorkforceScale() {
               : { delay: 3.8, duration: 1.6, ease: 'easeInOut', repeat: Infinity, repeatDelay: 10 }}
           />
 
-          <figcaption className="absolute bottom-4 left-7 max-w-[82%] text-[7px] font-medium uppercase leading-[1.35] tracking-[0.1em] text-white/90 sm:left-10 sm:text-[9px] sm:tracking-[0.14em] md:bottom-6 md:left-8">
-            AI-generated illustration · not a facility photo
-          </figcaption>
         </motion.figure>
 
         <div aria-hidden="true" className="pointer-events-none absolute inset-y-0 right-[-1.25rem] z-[1] hidden w-[74%] bg-gradient-to-r from-transparent via-[#191816]/80 to-[#191816] md:block" />

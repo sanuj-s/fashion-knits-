@@ -189,6 +189,30 @@ const MACHINE_DETAILS: Record<EquipmentName, MachineDetails> = {
       { id: 'fabric-bed', label: 'Fabric bed', detail: 'The table supports the fabric while the cutter follows the planned shapes.', x: 73, y: 65 },
     ],
   },
+  'Eastman EC-700N cutting machine': {
+    id: 'eastman-ec-700n', name: 'Eastman EC-700N cutting machine', manufacturer: 'Eastman', model: 'EC-700N', process: 'pattern-cut',
+    imageSource: 'Eastman EC-700N cutting machine', imageWidth: 1280, imageHeight: 589,
+    primaryFunction: 'Fabric cutting for garment production',
+    overview: 'The Eastman EC-700N cutting machine is shown with its cutting table at Fashion Knits. It supports fabric preparation before stitching and assembly.',
+    garmentOutcome: 'Fabric components prepared for subsequent stitching and garment assembly.',
+    buyerPrompt: 'Discuss fabric type, panel requirements and the planned production route with the Fashion Knits team.',
+    capabilities: [
+      { title: 'Fabric cutting', detail: 'The machine is used to cut fabric as part of garment preparation.', sourceLabel: 'Fashion Knits equipment' },
+      { title: 'Production preparation', detail: 'Cut fabric components proceed to the applicable stitching and assembly operations.', sourceLabel: 'Garment production process' },
+    ],
+    howSteps: [
+      { title: 'Prepare the fabric', detail: 'Fabric is arranged on the cutting table for the planned garment components.' },
+      { title: 'Cut the components', detail: 'The cutting operation separates fabric components for the next production steps.' },
+      { title: 'Move to assembly', detail: 'Prepared components proceed to stitching and garment assembly.' },
+    ],
+    technicalFacts: [{ label: 'Manufacturer', value: 'Eastman', scope: 'company inventory' }, { label: 'Model shown', value: 'EC-700N', scope: 'company inventory' }],
+    configurationContext: 'The Fashion Knits equipment listing identifies this machine as an Eastman EC-700N. No further model-specific configuration details are listed here.',
+    sources: [],
+    hotspots: [
+      { id: 'cutting-machine', label: 'Cutting machine', detail: 'The EC-700N machine is positioned beside the fabric cutting table.', x: 67, y: 37 },
+      { id: 'cutting-table', label: 'Cutting table', detail: 'The table provides the work surface for fabric cutting.', x: 38, y: 68 },
+    ],
+  },
   'Kornit Storm 931 digital printing machine': {
     id: 'kornit-storm-931',
     name: 'Kornit Storm 931 digital printing machine',

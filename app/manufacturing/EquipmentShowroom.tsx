@@ -33,6 +33,18 @@ const machineTransition = {
 const indexText = (index: number) => String(index + 1).padStart(2, '0');
 const countText = (count: number) => String(count).padStart(2, '0');
 
+function scrollButtonWithinHorizontalScroller(button: HTMLButtonElement | null, behavior: ScrollBehavior) {
+  const scroller = button?.parentElement;
+  if (!button || !scroller) return;
+
+  const buttonRect = button.getBoundingClientRect();
+  const scrollerRect = scroller.getBoundingClientRect();
+  const left = scroller.scrollLeft + buttonRect.left - scrollerRect.left - (scroller.clientWidth - buttonRect.width) / 2;
+  const maxLeft = Math.max(0, scroller.scrollWidth - scroller.clientWidth);
+
+  scroller.scrollTo({ left: Math.max(0, Math.min(maxLeft, left)), behavior });
+}
+
 const DETAIL_TABS = [
   { id: 'overview', label: 'Overview', Icon: Eye },
   { id: 'capabilities', label: 'Capabilities', Icon: Sparkles },
@@ -65,10 +77,8 @@ function EquipmentVisual({
 }) {
   const frameAspect = 4 / 3;
   const imageAspect = machine.imageWidth / machine.imageHeight;
-  const visibleWidth = Math.min(1, frameAspect / imageAspect);
-  const visibleHeight = Math.min(1, imageAspect / frameAspect);
-  const horizontalFocus = getCoverFocus(machine.hotspots.map((hotspot) => hotspot.x / 100), visibleWidth);
-  const verticalFocus = getCoverFocus(machine.hotspots.map((hotspot) => hotspot.y / 100), visibleHeight);
+  const visibleWidth = Math.min(1, imageAspect / frameAspect);
+  const visibleHeight = Math.min(1, frameAspect / imageAspect);
 
   return (
     <div
@@ -95,14 +105,14 @@ function EquipmentVisual({
             fill
             sizes="(max-width: 767px) 92vw, (max-width: 1279px) 90vw, 62vw"
             className={styles.machineImage}
-            style={{ objectPosition: `${horizontalFocus.position}% ${verticalFocus.position}%` }}
+            style={{ objectPosition: 'center' }}
             priority={machine.id === 'lectra'}
           />
 
           <div className={styles.hotspotLayer} role="group" aria-label={`Inspectable machine features for ${machine.name}`}>
             {machine.hotspots.map((hotspot, index) => {
-              const x = ((hotspot.x / 100 - horizontalFocus.offset) / visibleWidth) * 100;
-              const y = ((hotspot.y / 100 - verticalFocus.offset) / visibleHeight) * 100;
+              const x = ((1 - visibleWidth) / 2 + (hotspot.x / 100) * visibleWidth) * 100;
+              const y = ((1 - visibleHeight) / 2 + (hotspot.y / 100) * visibleHeight) * 100;
 
               return (
                 <button
@@ -162,11 +172,7 @@ export function EquipmentShowroom() {
     if (!activeStageButton) return;
 
     requestAnimationFrame(() => {
-      activeStageButton.scrollIntoView({
-        block: 'nearest',
-        inline: 'center',
-        behavior: reduceMotion ? 'auto' : 'smooth',
-      });
+      scrollButtonWithinHorizontalScroller(activeStageButton, reduceMotion ? 'auto' : 'smooth');
     });
   }, [activeStageIndex, reduceMotion]);
 
@@ -175,11 +181,7 @@ export function EquipmentShowroom() {
     setSelectedMachineIndex(boundedIndex);
     setSelectedHotspot(null);
     requestAnimationFrame(() => {
-      selectorButtonRefs.current[boundedIndex]?.scrollIntoView({
-        block: 'nearest',
-        inline: 'center',
-        behavior: reduceMotion ? 'auto' : 'smooth',
-      });
+      scrollButtonWithinHorizontalScroller(selectorButtonRefs.current[boundedIndex], reduceMotion ? 'auto' : 'smooth');
     });
   };
 

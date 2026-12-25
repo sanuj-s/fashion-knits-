@@ -52,8 +52,9 @@ export const CUSTOMER_BRANDS = [
 ] as const;
 
 export const EQUIPMENT_ITEMS = [
-  { name: 'Lectra fully automatic cutting machine', group: 'Pattern & Cut', image: '/assets/manufacturing-equipment/lectra-automatic-cutting.webp' },
-  { name: 'Bullmer E80 fully automatic cutting machine', group: 'Pattern & Cut', image: '/assets/manufacturing-equipment/bullmer-e80-cutting.webp' },
+  { name: 'Lectra fully automatic cutting machine', group: 'Pattern & Cut', image: '/assets/manufacturing-equipment/lectra-ai-enhanced.webp' },
+  { name: 'Bullmer E80 fully automatic cutting machine', group: 'Pattern & Cut', image: '/assets/manufacturing-equipment/bullmer-e80-ai-enhanced.webp' },
+  { name: 'Eastman EC-700N cutting machine', group: 'Pattern & Cut', image: '/assets/manufacturing-equipment/eastman-ec-700n-ai-enhanced.webp' },
   { name: 'Kornit Storm 931 digital printing machine', group: 'Print & Embroider', image: '/assets/manufacturing-equipment/kornit-storm-931-digital-printing.webp' },
   { name: 'M&R Challenger II printing machine', group: 'Print & Embroider', image: '/assets/manufacturing-equipment/mr-challenger-ii-printing.webp' },
   { name: 'Sportsman EX printing machine', group: 'Print & Embroider', image: '/assets/manufacturing-equipment/sportsman-ex-printing.webp' },
@@ -61,6 +62,8 @@ export const EQUIPMENT_ITEMS = [
   { name: 'Barudan embroidery machine', group: 'Print & Embroider', image: '/assets/manufacturing-equipment/barudan-embroidery.webp' },
   { name: 'Tajima embroidery machines', group: 'Print & Embroider', image: '/assets/manufacturing-equipment/tajima-embroidery.webp' },
 ] as const;
+
+export const UNIT3_PIN = '{UNIT3_PIN}';
 
 export const COMPANY_LOCATIONS = [
   {
@@ -73,6 +76,6 @@ export const COMPANY_LOCATIONS = [
   },
   {
     name: 'Unit 3',
-    address: 'SF No. 275, P.N. Road, Tiruppur, Tamil Nadu, India.',
+    address: `SF No. 275, P.N. Road, Tiruppur ${UNIT3_PIN}, Tamil Nadu, India.`,
   },
 ] as const;

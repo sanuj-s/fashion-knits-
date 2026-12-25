@@ -20,8 +20,8 @@
   z-index: -1;
   inset: 0;
   background-image:
-    linear-gradient(90deg, rgba(20, 19, 18, 0.96) 0%, rgba(20, 19, 18, 0.86) 32%, rgba(20, 19, 18, 0.55) 62%, rgba(20, 19, 18, 0.26) 100%),
-    linear-gradient(0deg, rgba(20, 19, 18, 0.82) 0%, transparent 35%, rgba(20, 19, 18, 0.42) 100%);
+    linear-gradient(90deg, rgba(20, 19, 18, 0.88) 0%, rgba(20, 19, 18, 0.7) 34%, rgba(20, 19, 18, 0.4) 68%, rgba(20, 19, 18, 0.18) 100%),
+    linear-gradient(0deg, rgba(20, 19, 18, 0.7) 0%, transparent 34%, rgba(20, 19, 18, 0.26) 100%);
   pointer-events: none;
 }
 
@@ -55,6 +55,10 @@
   width: min(100%, 58rem);
 }
 
+.heroTitle {
+  font-size: clamp(3.8rem, 9.5vw, 8.5rem);
+}
+
 .heroCta {
   transition:
     color 220ms ease,
@@ -77,7 +81,7 @@
   padding-top: 0.9rem;
   color: rgba(255, 255, 255, 0.76);
   font-family: var(--font-mono);
-  font-size: 9px;
+  font-size: 12px;
   letter-spacing: 0.13em;
   line-height: 1.6;
   text-transform: uppercase;
@@ -147,21 +151,6 @@
   white-space: nowrap;
 }
 
-.aiTag {
-  z-index: 1;
-  display: inline-flex;
-  align-items: center;
-  border: 1px solid rgba(255, 255, 255, 0.58);
-  background: rgba(20, 19, 18, 0.76);
-  padding: 0.45rem 0.6rem;
-  color: #fff;
-  font-size: 10px;
-  font-weight: 600;
-  letter-spacing: 0.16em;
-  line-height: 1.25;
-  text-transform: uppercase;
-}
-
 .capabilityBackdrop {
   position: absolute;
   inset: 0;
@@ -195,34 +184,18 @@
 .equipmentMedia {
   position: relative;
   display: flex;
-  aspect-ratio: 1.15 / 1;
+  aspect-ratio: 4 / 3;
   align-items: center;
   justify-content: center;
   overflow: hidden;
   background: #f9f7f3;
 }
 
-.equipmentMediaCutout {
-  background: #eae6de;
-}
-
-.equipmentPlate {
-  position: relative;
-  width: 100%;
-  height: 100%;
-  background: #eae6de;
-  padding: 1.35rem;
-}
-
 .equipmentImage {
-  object-fit: contain;
-  padding: 1.25rem;
+  object-fit: cover;
+  padding: 0;
+  filter: contrast(1.1) saturate(0.98);
   transition: transform 800ms cubic-bezier(0.22, 1, 0.36, 1);
-}
-
-.equipmentCutoutImage {
-  mix-blend-mode: multiply;
-  padding: 0.85rem;
 }
 
 .equipmentTitleRule {
@@ -234,8 +207,7 @@
   background: #b79860;
 }
 
-.equipmentNumber,
-.equipmentVisualTag {
+.equipmentNumber {
   position: absolute;
   z-index: 1;
   top: 1rem;
@@ -247,31 +219,22 @@
 
 .equipmentNumber {
   left: 1rem;
-  color: rgba(32, 31, 29, 0.52);
+  top: auto;
+  bottom: 1rem;
+  color: rgba(32, 31, 29, 0.82);
+  font-size: 12px;
 }
 
-.equipmentVisualTag {
-  right: 1rem;
-  border: 1px solid rgba(255, 255, 255, 0.58);
-  background: rgba(20, 19, 18, 0.76);
-  padding: 0.35rem 0.5rem;
-  color: #fff;
-  font-size: 10px;
-  letter-spacing: 0.16em;
-}
 
 @media (hover: hover) and (pointer: fine) {
   .equipmentPanel:hover .equipmentImage {
     transform: scale(1.04);
+    filter: contrast(1.14) saturate(1.02);
   }
 
   .equipmentPanel:hover .equipmentAccentLine {
     transform: scaleX(1);
   }
-}
-
-.photoRequest {
-  border-left: 2px solid #b79860;
 }
 
 .portraitLine {
@@ -284,6 +247,8 @@
 }
 
 .portraitCaption {
+  color: rgba(255, 255, 255, 0.82);
+  font-size: 12px;
   position: relative;
 }
 
@@ -409,26 +374,23 @@
   animation: appointment-content-arrive 300ms cubic-bezier(0.22, 1, 0.36, 1) both;
 }
 
-.reviewTag {
-  display: inline-flex;
-  align-items: center;
-  border: 1px dashed var(--accent);
-  padding: 0.18rem 0.38rem;
-  color: #d8c18f;
-  font-family: var(--font-mono);
-  font-size: 8px;
-  font-weight: 600;
-  letter-spacing: 0.15em;
-  line-height: 1.2;
-  white-space: nowrap;
-}
-
 .mdNote {
   max-width: 62rem;
 }
 
 .locationGrid {
   align-items: stretch;
+}
+
+.locationImageCaption {
+  border-bottom: 1px solid rgba(32, 31, 29, 0.12);
+  padding: 0.65rem 1rem;
+  color: rgba(32, 31, 29, 0.78);
+  font-family: var(--font-mono);
+  font-size: 12px;
+  letter-spacing: 0.1em;
+  line-height: 1.5;
+  text-transform: uppercase;
 }
 
 @media (hover: hover) and (pointer: fine) {
@@ -442,11 +404,15 @@
 .locationCard {
   display: flex;
   height: 100%;
+  min-height: 16rem;
   flex-direction: column;
 }
 
 .locationCardBody {
+  display: flex;
   flex: 1;
+  flex-direction: column;
+  align-items: flex-start;
 }
 
 .locationRole {
@@ -465,9 +431,10 @@
   min-height: 2.5rem;
   align-items: center;
   gap: 0.45rem;
-  margin-top: 0.7rem;
+  margin-top: auto;
+  padding-top: 0.7rem;
   color: #806844;
-  font-size: 10px;
+  font-size: 12px;
   font-weight: 700;
   letter-spacing: 0.12em;
   text-transform: uppercase;
@@ -490,17 +457,6 @@
 .ctaContacts a:focus-visible {
   outline: 2px solid var(--accent);
   outline-offset: 4px;
-}
-
-.locationImageCaption {
-  border-bottom: 1px solid rgba(32, 31, 29, 0.12);
-  padding: 0.6rem 1rem;
-  color: rgba(32, 31, 29, 0.56);
-  font-family: var(--font-mono);
-  font-size: 9px;
-  letter-spacing: 0.14em;
-  line-height: 1.5;
-  text-transform: uppercase;
 }
 
 .anchorAlias {
