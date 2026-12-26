@@ -15,29 +15,49 @@ const PROCESS_AREAS = [
     number: '01',
     title: 'Pattern & Cut',
     Icon: Scissors,
-    intro: 'In-house CAD supports pattern making and cutting as the garment moves from buyer specification to production.',
-    details: ['In-house CAD for pattern making', 'Lectra fully automatic cutting machine', 'Bullmer E80 fully automatic cutting machine'],
+    intro: 'Pattern preparation and fabric cutting turn a garment specification into the components needed for assembly.',
+    details: [
+      { title: 'CAD pattern making', body: 'In-house CAD supports the preparation of garment patterns from buyer specifications and approved measurements.' },
+      { title: 'Automatic cutting', body: 'The equipment listing includes Lectra and Bullmer E80 automatic cutters, plus an Eastman EC-700N cutting machine.' },
+      { title: 'Panel preparation', body: 'Cut pieces are prepared for the next sewing operations according to the style and fabric requirements.' },
+    ],
+    link: { label: 'Explore cutting equipment', href: '#equipment' },
   },
   {
     number: '02',
     title: 'Print & Embroider',
     Icon: Printer,
-    intro: 'Print and embroidery operations support artwork placement and garment decoration across the production program.',
-    details: ['5 in-house automatic printing machines', '5 embroidery machines', 'Digital, screen-printing and embroidery equipment'],
+    intro: 'Decoration options cover digital printing, screen printing and embroidery for styles that require artwork or stitched details.',
+    details: [
+      { title: 'Digital printing', body: 'The Kornit Storm 931 is listed for digital garment printing, where artwork is applied directly to the garment surface.' },
+      { title: 'Screen printing', body: 'The M&R Challenger II, Sportsman EX and M&R Alpha 8 Oval are listed for print work using prepared screens.' },
+      { title: 'Embroidery', body: 'Barudan and Tajima machines are listed for stitched decoration. Artwork, placement and thread colours guide the sample discussion.' },
+    ],
+    link: { label: 'Explore decoration equipment', href: '#equipment' },
   },
   {
     number: '03',
     title: 'Sew & Finish',
     Icon: Shirt,
-    intro: 'Product-focused production lines and trained operators carry styles through sewing, checking, ironing and packing.',
-    details: ['Dedicated production lines across plants', 'Operators trained for product categories', 'Final checking, ironing and packaging'],
+    intro: 'Product-focused sewing lines bring cut components together, followed by garment checking, ironing and packing.',
+    details: [
+      { title: 'Sewing & assembly', body: 'Trained operators work on product categories, assembling cut panels and components into the required garment shapes.' },
+      { title: 'Checking & finishing', body: 'Garments are checked against the order requirements before ironing and final presentation.' },
+      { title: 'Packing', body: 'Finished garments are packed to the buyer’s requirements, including the agreed presentation and export-carton arrangement.' },
+    ],
+    link: { label: 'Explore quality & testing', href: '/quality' },
   },
   {
     number: '04',
     title: 'Workforce & Facilities',
     Icon: Users,
-    intro: 'Production sites in Tiruppur are supported by worker accommodation and services listed for the manufacturing facilities.',
-    details: ['Hostel facility', 'Catering facility', 'Transport facility for workers'],
+    intro: 'Fashion Knits lists manufacturing locations in Tiruppur, with product-focused operators and worker support facilities.',
+    details: [
+      { title: 'Production teams', body: 'Operators are trained for specific product categories, supporting the different sewing and finishing needs of each style.' },
+      { title: 'Tiruppur locations', body: 'The listed sites are Head Office & Unit 2 on Angeripalayam Main Road, Unit 1 at Netaji Apparel Park and Unit 3 on P.N. Road.' },
+      { title: 'Worker facilities', body: 'The company profile lists hostel accommodation, catering and transport for workers. Availability can be confirmed for each site.' },
+    ],
+    link: { label: 'View facility locations', href: '#facilities-title' },
   },
 ];
 
@@ -95,9 +115,22 @@ export function ManufacturingClient() {
                   <h3 className="mt-5 text-[clamp(1.8rem,3vw,3rem)] font-medium leading-[0.98] tracking-[-0.055em]">{active.title}</h3>
                   <p className="mt-4 max-w-2xl text-sm leading-7 text-white/65 sm:text-base">{active.intro}</p>
                 </div>
-                <ul className="relative mt-8 grid gap-2 border-t border-white/15 pt-5 sm:grid-cols-3">
-                  {active.details.map((detail) => <li key={detail} className="flex items-start gap-2 text-xs leading-5 text-white/75"><span aria-hidden="true" className="mt-1.5 h-1.5 w-1.5 shrink-0 rounded-full bg-[#d6bd8b]" />{detail}</li>)}
-                </ul>
+                <div className="relative mt-7 border-t border-white/15 pt-5">
+                  <dl className="grid gap-4 sm:grid-cols-3 sm:gap-5">
+                    {active.details.map(({ title, body }) => (
+                      <div key={title}>
+                        <dt className="flex items-start gap-2 text-sm font-semibold text-[#dfbd7d]">
+                          <span aria-hidden="true" className="mt-1.5 h-1.5 w-1.5 shrink-0 rounded-full bg-[#d6bd8b]" />
+                          {title}
+                        </dt>
+                        <dd className="mt-1.5 text-sm leading-6 text-white/75">{body}</dd>
+                      </div>
+                    ))}
+                  </dl>
+                  <Link href={active.link.href} className="mt-5 inline-flex items-center gap-2 text-sm font-medium text-[#dfbd7d] underline underline-offset-4 hover:text-white focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-[#dfbd7d]">
+                    {active.link.label} <ArrowUpRight aria-hidden="true" className="h-4 w-4" />
+                  </Link>
+                </div>
               </motion.article>
             </AnimatePresence>
           </div>

@@ -36,11 +36,11 @@
     "alphaThreshold": 40
   },
   "mens-tshirts-polos": {
-    "image": "/assets/products/detail-hanger/mens-boss-polo.webp",
+    "image": "/assets/products/showcase/mens-navy-polo-centered.webp",
     "naturalWidth": 826,
     "naturalHeight": 1181,
     "aspect": 0.699407,
-    "hookX": 0.634309,
+    "hookX": 0.492663,
     "hookY": 0.093988,
     "apexY": 0.060119,
     "curlHalfHeight": 40,

@@ -3,7 +3,7 @@
 import React, { useEffect, useRef, useState, useSyncExternalStore } from 'react';
 import Image from 'next/image';
 import { useRouter } from 'next/navigation';
-import { ArrowLeft, ArrowRight, Camera, ChevronDown, RotateCw, ZoomIn, ZoomOut } from 'lucide-react';
+import { ArrowLeft, ArrowRight, ChevronDown, ZoomIn, ZoomOut } from 'lucide-react';
 import {
   motion,
   AnimatePresence,
@@ -15,9 +15,6 @@ import {
 } from 'motion/react';
 import {
   AUDIENCE_COLLECTIONS,
-  GARMENT_ANGLE_LABELS,
-  GARMENT_VIEW_ORDER,
-  type GarmentAngle,
   type GarmentReference,
 } from '@/lib/products-data';
 
@@ -45,12 +42,6 @@ const getServerHydrationSnapshot = () => false;
 
 function garmentFrontImage(garment: GarmentReference) {
   return garment.detailFrontImage ?? garment.views.front;
-}
-
-function garmentView(garment: GarmentReference, angle: GarmentAngle) {
-  if (angle === 'detail') return garment.views.detail;
-  if (angle === 'front') return garmentFrontImage(garment);
-  return garment.views[angle];
 }
 
 function garmentTypeFor(name: string) {
@@ -120,7 +111,6 @@ export function Products() {
   const [supportsFineHover, setSupportsFineHover] = useState(false);
   const [supportsParallax, setSupportsParallax] = useState(false);
   const [isPageVisible, setIsPageVisible] = useState(true);
-  const [selectedView, setSelectedView] = useState<GarmentAngle>('front');
   const [isZoomed, setIsZoomed] = useState(false);
   const [selectedFabric, setSelectedFabric] = useState('');
   const [selectedColor, setSelectedColor] = useState('');
@@ -142,13 +132,11 @@ export function Products() {
   const garmentRefs = useRef<Array<HTMLButtonElement | null>>([]);
   const panelBoundsRef = useRef<{ left: number; width: number } | null>(null);
   const backgroundFadeTimerRef = useRef<ReturnType<typeof setTimeout> | null>(null);
-  const rotationPointerRef = useRef<{ pointerId: number; startX: number; startIndex: number } | null>(null);
 
   const audience = AUDIENCE_COLLECTIONS[audienceIndex];
   const prevAudience = AUDIENCE_COLLECTIONS[prevAudienceIndex];
   const showcaseGarments = audience.garments.filter((garment) => garment.showInHomepageShowcase !== false);
   const selectedGarment = showcaseGarments[selectedIndex];
-  const isBossLogoTee = selectedGarment.id === 'mens-concept-minimal-logo-tee';
   const rackWindowStart = Math.max(0, Math.min(selectedIndex - 2, showcaseGarments.length - 5));
   const rackGarments = showcaseGarments
     .slice(rackWindowStart, rackWindowStart + 5)
@@ -191,8 +179,7 @@ export function Products() {
   );
   const reducedMotion = hasHydrated && !!prefersReduced;
   const hoveredGarment = pointerHoveredGarment ?? focusedGarment;
-  const availableViews = GARMENT_VIEW_ORDER.filter((angle) => garmentView(selectedGarment, angle));
-  const selectedViewImage = garmentView(selectedGarment, selectedView);
+  const selectedImage = garmentFrontImage(selectedGarment);
   const buyerCustomizations = [
     ...selectedCustomizations,
     selectedFabricWeight && `Fabric weight preference: ${selectedFabricWeight}`,
@@ -289,7 +276,6 @@ export function Products() {
   const selectGarment = (index: number, moveFocus = false) => {
     const nextIndex = (index + showcaseGarments.length) % showcaseGarments.length;
     setSelectedIndex(nextIndex);
-    setSelectedView('front');
     setIsZoomed(false);
     setSelectedFabric('');
     setSelectedColor('');
@@ -320,7 +306,6 @@ export function Products() {
     setAudienceIndex(nextIndex);
     setIsCrossfadingBg(true);
     setSelectedIndex(0);
-    setSelectedView('front');
     setIsZoomed(false);
     setSelectedFabric('');
     setSelectedColor('');
@@ -331,7 +316,6 @@ export function Products() {
     setSelectedLabelTrimPreference('');
     setIsDesignDetailsOpen(false);
     setIsCustomiseDesignOpen(false);
-    revealSelectedDetails();
     setPointerHoveredGarment(null);
     setFocusedGarment(null);
     setShineKey((k) => k + 1);
@@ -346,7 +330,7 @@ export function Products() {
 
     if (moveFocus) {
       requestAnimationFrame(() => {
-        document.getElementById(`audience-tab-${AUDIENCE_COLLECTIONS[nextIndex].id}`)?.focus();
+        document.getElementById(`audience-tab-${AUDIENCE_COLLECTIONS[nextIndex].id}`)?.focus({ preventScroll: true });
       });
     }
   };
@@ -388,31 +372,6 @@ export function Products() {
     if (selectedColor) params.set('color', selectedColor);
     if (buyerCustomizations.length) params.set('customizations', buyerCustomizations.join(', '));
     router.push(`/get-a-quote?${params.toString()}`);
-  };
-
-  const handleViewerPointerDown = (event: React.PointerEvent<HTMLDivElement>) => {
-    if (availableViews.length < 2) return;
-    const activeIndex = availableViews.indexOf(selectedView);
-    rotationPointerRef.current = {
-      pointerId: event.pointerId,
-      startX: event.clientX,
-      startIndex: activeIndex >= 0 ? activeIndex : 0,
-    };
-    event.currentTarget.setPointerCapture(event.pointerId);
-  };
-
-  const handleViewerPointerMove = (event: React.PointerEvent<HTMLDivElement>) => {
-    const drag = rotationPointerRef.current;
-    if (!drag || drag.pointerId !== event.pointerId || availableViews.length < 2) return;
-    const steps = Math.trunc((drag.startX - event.clientX) / 44);
-    if (!steps) return;
-    const nextIndex = ((drag.startIndex + steps) % availableViews.length + availableViews.length) % availableViews.length;
-    setSelectedView(availableViews[nextIndex]);
-    setIsZoomed(false);
-  };
-
-  const handleViewerPointerEnd = (event: React.PointerEvent<HTMLDivElement>) => {
-    if (rotationPointerRef.current?.pointerId === event.pointerId) rotationPointerRef.current = null;
   };
 
   return (
@@ -905,86 +864,30 @@ export function Products() {
             <div className="products-detail-gallery p-3 sm:p-5">
               <div className="products-detail-visual relative min-h-[280px] overflow-hidden sm:min-h-[370px]">
                 <div className="products-detail-light" aria-hidden="true" />
-                {selectedViewImage ? (
-                  <div
-                    className="products-viewer-frame relative mx-auto h-[280px] w-full max-w-[420px] select-none sm:h-[370px]"
-                    onPointerDown={handleViewerPointerDown}
-                    onPointerMove={handleViewerPointerMove}
-                    onPointerUp={handleViewerPointerEnd}
-                    onPointerCancel={handleViewerPointerEnd}
-                    style={{ touchAction: availableViews.length > 1 ? 'pan-y' : 'auto' }}
-                  >
-                    <div className={"relative h-full w-full transition-transform duration-300 " + (isZoomed ? "scale-[1.28]" : "scale-100")}>
-                      <BrandingGarmentArtwork
-                        garment={selectedGarment}
-                        imageSource={selectedViewImage}
-                        alt={selectedGarment.name + " — " + GARMENT_ANGLE_LABELS[selectedView] + " view"}
-                        sizes="(max-width: 1023px) 88vw, 420px"
-                        imageClassName="products-detail-image"
-                      />
-                    </div>
+                <div className="products-viewer-frame relative mx-auto h-[280px] w-full max-w-[420px] select-none sm:h-[370px]">
+                  <div className={"relative h-full w-full transition-transform duration-300 " + (isZoomed ? "scale-[1.28]" : "scale-100")}>
+                    <BrandingGarmentArtwork
+                      garment={selectedGarment}
+                      imageSource={selectedImage}
+                      alt={selectedGarment.name + " — front view"}
+                      sizes="(min-width: 1600px) 700px, (min-width: 1024px) 40vw, 88vw"
+                      imageClassName="products-detail-image"
+                    />
                   </div>
-                ) : (
-                  <div role="status" className="products-angle-placeholder absolute inset-0 flex flex-col items-center justify-center px-8 text-center">
-                    <span className="grid h-14 w-14 place-items-center rounded-full border border-[#8c7858]/25 bg-white/50 text-[#78684d]">
-                      <Camera aria-hidden="true" className="h-6 w-6" />
-                    </span>
-                    <span className="mt-4 text-[9px] font-semibold uppercase tracking-[0.18em] text-[#6d5d44]">
-                      {GARMENT_ANGLE_LABELS[selectedView]} image needed
-                    </span>
-                    <span className="mt-2 max-w-[260px] text-xs leading-5 text-[#62594c]">
-                      Supply a real view of this same style to enable inspection from this angle.
-                    </span>
-                  </div>
-                )}
+                </div>
 
                 <span className="absolute bottom-3 left-3 rounded-full border border-[#746247]/20 bg-[#f7f2e8]/85 px-3 py-1.5 text-[8px] font-semibold uppercase tracking-[0.14em] text-[#514735]">
-                  {GARMENT_ANGLE_LABELS[selectedView]} view
+                  Front view
                 </span>
                 <button
                   type="button"
                   onClick={() => setIsZoomed((value) => !value)}
-                  disabled={!selectedViewImage}
                   aria-label={isZoomed ? "Zoom out of garment image" : "Zoom in on garment image"}
                   className="absolute right-3 top-3 grid h-10 w-10 place-items-center rounded-full border border-[#746247]/20 bg-[#f7f2e8]/90 text-[#514735] shadow-sm transition-colors hover:bg-white disabled:cursor-not-allowed disabled:opacity-40 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#907348]"
                 >
                   {isZoomed ? <ZoomOut aria-hidden="true" className="h-4 w-4" /> : <ZoomIn aria-hidden="true" className="h-4 w-4" />}
                 </button>
               </div>
-
-              {!isBossLogoTee && (
-                <>
-                  <div role="group" aria-label="Choose a garment view" className="products-angle-controls mt-3 grid grid-cols-5 gap-1.5">
-                    {GARMENT_VIEW_ORDER.map((angle) => {
-                      const isAvailable = !!garmentView(selectedGarment, angle);
-                      const isActive = selectedView === angle;
-                      return (
-                        <button
-                          key={angle}
-                          type="button"
-                          aria-pressed={isActive}
-                          aria-label={isAvailable ? "Show " + GARMENT_ANGLE_LABELS[angle] + " view" : GARMENT_ANGLE_LABELS[angle] + " image not supplied"}
-                          onClick={() => {
-                            setSelectedView(angle);
-                            setIsZoomed(false);
-                          }}
-                          className="products-angle-button min-h-10 rounded-md border px-1 py-2 text-[8px] font-semibold uppercase tracking-[0.08em] transition-colors focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#907348]"
-                          data-active={isActive || undefined}
-                          data-available={isAvailable || undefined}
-                        >
-                          {GARMENT_ANGLE_LABELS[angle]}
-                        </button>
-                      );
-                    })}
-                  </div>
-                  <p className="mt-2 flex items-start gap-2 text-[9px] leading-4 text-[#70685b]">
-                    <RotateCw aria-hidden="true" className="mt-0.5 h-3.5 w-3.5 shrink-0" />
-                    {availableViews.length > 1
-                      ? "Drag the image to inspect supplied angles."
-                      : "Only the front image is supplied. Back, side and close-up views require real matching garment photos; no 2D rotation is used."}
-                  </p>
-                </>
-              )}
             </div>
 
             <div className="products-detail-info flex flex-col bg-[#f8f6f1] px-5 py-6 sm:px-8 sm:py-8 lg:px-10">

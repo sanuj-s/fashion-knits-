@@ -1,3 +1,4 @@
+import { COMPANY_EMAIL, COMPANY_PHONE } from '@/src/data/company-contact';
 import { COMPANY_LOCATIONS } from '@/src/data/company-content';
 
 export type AboutFact = {
@@ -54,10 +55,10 @@ export const ABOUT_LOCATION_DETAILS: Record<string, { role: string; photo: strin
   'Unit 3': { role: '', photo: '' },
 };
 
-// Email is already published in the shared Footer and Contact section. No site phone is published there.
+// Shared contact details for buyer enquiries.
 export const ABOUT_SITE_CONTACT = {
-  phone: '{PHONE}',
-  email: 'raviramu@fashionknits.net',
+  phone: COMPANY_PHONE.display,
+  email: COMPANY_EMAIL,
   generalEmail: '{GENERAL_EMAIL}',
 };
 

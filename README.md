@@ -22,9 +22,9 @@ The contact form sends enquiries through Resend. Before enabling delivery, copy 
 
 - `RESEND_API_KEY` to the account API key.
 - `RESEND_FROM_EMAIL` to a sender address verified with Resend.
-- `INQUIRY_TO_EMAIL` to the recipient address confirmed by Fashion Knits. Multiple recipients can be separated with commas.
+- `INQUIRY_TO_EMAIL` is optional. Enquiries default to `raviramu@fashionknits.net`. To override it, separate multiple recipients with commas.
 
-Restart the Next.js server after changing these values. Without all three settings the form explains that online delivery is unavailable and provides a prefilled email draft instead. A successful form response means Resend accepted the message for delivery; it does not confirm that a person received or read it. Test delivery using a controlled mailbox after deployment configuration, not a buyer address.
+Restart the Next.js server after changing these values. Without the API key and verified sender the form displays an error when submitted. A successful form response means Resend accepted the message for delivery and does not confirm that a person received or read it. Test delivery using a controlled mailbox after deployment configuration, not a buyer address.
 
 The current public contact email, phone number and facility addresses should be confirmed by Fashion Knits before launch.
 

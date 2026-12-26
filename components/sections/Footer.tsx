@@ -1,5 +1,6 @@
+import { COMPANY_EMAIL, COMPANY_PHONE } from '@/src/data/company-contact';
 import Link from 'next/link';
-import { ArrowUpRight, Mail, MapPin } from 'lucide-react';
+import { ArrowUpRight, Mail, MapPin, Phone } from 'lucide-react';
 import { BrandLogo } from '@/components/ui/BrandLogo';
 import { UNIT3_PIN } from '@/src/data/company-content';
 
@@ -27,7 +28,7 @@ export function Footer() {
             <div className="mt-6 space-y-3 text-xs text-white/60">
               <p className="flex items-start gap-2.5"><MapPin aria-hidden="true" className="mt-0.5 h-4 w-4 shrink-0 text-accent" /> Head Office &amp; Unit 02 · 81/82 Angeripalayam Main Road, Tiruppur 641 603</p>
               <p className="flex items-start gap-2.5"><MapPin aria-hidden="true" className="mt-0.5 h-4 w-4 shrink-0 text-accent" /> Unit 01 · Shed No. 29, Netaji Apparel Park, New Tiruppur 641 666</p>
-              <p className="flex items-start gap-2.5"><MapPin aria-hidden="true" className="mt-0.5 h-4 w-4 shrink-0 text-accent" /> Unit 03 · SF No. 275, P.N. Road, Tiruppur {UNIT3_PIN}</p>
+              <p className="flex items-start gap-2.5"><MapPin aria-hidden="true" className="mt-0.5 h-4 w-4 shrink-0 text-accent" /> Unit 03 · SF No. 275, P.N. Road, Tiruppur {!UNIT3_PIN.includes('{') && UNIT3_PIN}</p>
             </div>
           </div>
 
@@ -45,7 +46,8 @@ export function Footer() {
               Get a quote <ArrowUpRight aria-hidden="true" className="h-4 w-4" />
             </Link>
             <div className="mt-6 flex flex-col gap-3 text-xs text-white/65 sm:flex-row sm:flex-wrap sm:gap-x-6">
-              <a href="mailto:raviramu@fashionknits.net" className="inline-flex items-center gap-2 hover:text-white"><Mail aria-hidden="true" className="h-3.5 w-3.5 text-accent" />raviramu@fashionknits.net</a>
+              <a href={COMPANY_PHONE.href} className="inline-flex items-center gap-2 hover:text-white"><Phone aria-hidden="true" className="h-3.5 w-3.5 text-accent" />{COMPANY_PHONE.display}</a>
+              <a href={`mailto:${COMPANY_EMAIL}`} className="inline-flex items-center gap-2 hover:text-white"><Mail aria-hidden="true" className="h-3.5 w-3.5 text-accent" />{COMPANY_EMAIL}</a>
             </div>
           </div>
         </div>

@@ -1696,12 +1696,26 @@ button, a {
 }
 
 .products-viewer-frame {
-  cursor: zoom-in;
-  touch-action: pan-y;
+  cursor: default;
 }
 
-.products-viewer-frame:active {
-  cursor: grabbing;
+@media (min-width: 1024px) {
+  .products-detail-gallery {
+    display: flex;
+    flex-direction: column;
+  }
+
+  .products-detail-visual {
+    flex: 1;
+  }
+
+  .products-viewer-frame {
+    position: absolute;
+    inset: 22px 24px 38px;
+    width: auto;
+    height: auto;
+    max-width: none;
+  }
 }
 
 .products-angle-placeholder {

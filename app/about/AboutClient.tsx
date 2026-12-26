@@ -92,23 +92,18 @@ const siteContactItems = [
   {
     label: 'Phone',
     value: ABOUT_SITE_CONTACT.phone,
-    href: `tel:${ABOUT_SITE_CONTACT.phone}`,
-  },
-  {
-    label: 'WhatsApp',
-    value: ABOUT_SITE_CONTACT.phone,
-    href: `https://wa.me/${ABOUT_SITE_CONTACT.phone}`,
+    href: `tel:${ABOUT_SITE_CONTACT.phone.replace(/[^\d+]/g, '')}`,
   },
   {
     label: 'Email',
     value: ABOUT_SITE_CONTACT.email,
     href: `mailto:${ABOUT_SITE_CONTACT.email}`,
   },
-  {
+  ...(ABOUT_SITE_CONTACT.generalEmail.includes('@') ? [{
     label: 'General email',
     value: ABOUT_SITE_CONTACT.generalEmail,
     href: `mailto:${ABOUT_SITE_CONTACT.generalEmail}`,
-  },
+  }] : []),
 ];
 
 const visibleAppointments = PUBLIC_APPOINTMENTS;
@@ -279,7 +274,7 @@ export function AboutClient() {
           {showRolesStrip && (
             <div className={styles.rolesStrip}>
               <p className="max-w-[62ch] text-sm leading-7 text-white/65 sm:text-base sm:leading-8">
-                {MD_FULL_NAME} is an Executive Committee Member of the Tiruppur Exporters&apos; Association (TEA), a Director on the Board of the Apparel, Made-Ups &amp; Home Furnishing Sector Skill Council (AMHSSC), and a Director of Netaji Apparel Park.
+                {MD_FULL_NAME} is an Executive Committee Member and Arbitration Council Chairman of the Tiruppur Exporters&apos; Association (TEA), a Director on the Board of the Apparel, Made-Ups &amp; Home Furnishing Sector Skill Council (AMHSSC), and a Director of Netaji Apparel Park.
               </p>
               <h3 id="leadership-appointments-title" className="mt-8 text-[clamp(1.75rem,3vw,2rem)] font-semibold leading-[1.04] tracking-[-0.03em] text-white">
                 Industry leadership

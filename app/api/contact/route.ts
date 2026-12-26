@@ -1,4 +1,5 @@
 import { NextResponse } from 'next/server';
+import { COMPANY_EMAIL } from '@/src/data/company-contact';
 
 export const runtime = 'nodejs';
 export const dynamic = 'force-dynamic';
@@ -6,8 +7,9 @@ export const dynamic = 'force-dynamic';
 function deliveryConfig() {
   const apiKey = process.env.RESEND_API_KEY?.trim();
   const from = process.env.RESEND_FROM_EMAIL?.trim();
-  const to = process.env.INQUIRY_TO_EMAIL?.split(',').map((email) => email.trim()).filter(Boolean);
-  return apiKey && from && to?.length ? { apiKey, from, to } : null;
+  const configuredRecipients = process.env.INQUIRY_TO_EMAIL?.split(',').map((email) => email.trim()).filter(Boolean);
+  const to = configuredRecipients?.length ? configuredRecipients : [COMPANY_EMAIL];
+  return apiKey && from ? { apiKey, from, to } : null;
 }
 
 export async function GET() {
@@ -26,7 +28,7 @@ export async function POST(request: Request) {
   const config = deliveryConfig();
   if (!config) {
     return NextResponse.json(
-      { success: false, deliveryConfigured: false, error: 'Online enquiry delivery is not configured. Use the prepared email option or contact the company by email.' },
+      { success: false, deliveryConfigured: false, error: 'Online sending is currently unavailable. Please try again later or call Fashion Knits.' },
       { status: 503, headers: { 'Cache-Control': 'no-store' } },
     );
   }
@@ -98,23 +100,23 @@ export async function POST(request: Request) {
 
     if (!response.ok) {
       return NextResponse.json(
-        { success: false, deliveryConfigured: true, error: 'The email service did not accept this enquiry. Please use the prepared email option or contact the company by email.' },
+        { success: false, deliveryConfigured: true, error: 'Your enquiry was not sent. Please try again later or call Fashion Knits.' },
         { status: 502, headers: { 'Cache-Control': 'no-store' } },
       );
     }
 
-    const result = await response.json() as { id?: string };
+    const result = await response.json().catch(() => ({})) as { id?: string };
     return NextResponse.json(
       {
         success: true,
         referenceId: result.id,
-        message: 'The email provider accepted this enquiry for delivery. This does not confirm that it has been read.',
+        message: 'Your enquiry was sent for delivery. Fashion Knits can reply to the email address you provided.',
       },
       { status: 202, headers: { 'Cache-Control': 'no-store' } },
     );
   } catch {
     return NextResponse.json(
-      { success: false, deliveryConfigured: true, error: 'The email service could not be reached. Please use the prepared email option or contact the company by email.' },
+      { success: false, deliveryConfigured: true, error: 'We couldn’t confirm that your enquiry was sent. Please try again later or call Fashion Knits.' },
       { status: 502, headers: { 'Cache-Control': 'no-store' } },
     );
   }

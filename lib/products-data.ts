@@ -157,7 +157,7 @@ export const AUDIENCE_COLLECTIONS: AudienceCollection[] = [
         description: 'A refined midnight navy cotton piqué polo with a crisp collar, clean three-button placket and understated white BOSS chest mark.',
         construction: 'Cotton piqué body, three-button placket, ribbed collar and cuffs, straight hem and embroidered BOSS chest mark.',
         designReference: references.bossPolo,
-        frontImage: '/assets/products/detail-hanger/mens-boss-polo.webp',
+        frontImage: '/assets/products/showcase/mens-navy-polo-centered.webp',
         fabricOptions: ['Cotton pique', 'Cotton jersey', 'Cotton-rich knit polo fabric'],
         colorways: [{ name: 'Ink navy', swatch: '#17233a' }, { name: 'White', swatch: '#f3f1eb' }, { name: 'Black', swatch: '#202124' }],
         customizationOptions: ['Fit & proportions', 'Collar and placket', 'Contrast tipping', 'Color palette', 'Labels & trims'],

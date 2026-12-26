@@ -2,7 +2,7 @@
 
 import Image from 'next/image';
 import Link from 'next/link';
-import { motion, useInView, useMotionValue, useScroll } from 'motion/react';
+import { motion, useInView } from 'motion/react';
 import { useEffect, useMemo, useRef, useState, useSyncExternalStore } from 'react';
 import type { ReactNode } from 'react';
 import {
@@ -193,13 +193,7 @@ function ProductsHeroImage() {
   const imageZoneRef = useRef<HTMLDivElement>(null);
   const imageIsInView = useInView(imageZoneRef, { margin: '0px', once: false });
   const reducedMotion = useProductsHeroMedia('(prefers-reduced-motion: reduce)');
-  const desktopFinePointer = useProductsHeroMedia('(min-width: 1024px) and (hover: hover) and (pointer: fine)');
   const [documentVisible, setDocumentVisible] = useState(true);
-  const { scrollYProgress } = useScroll({
-    target: imageZoneRef,
-    offset: ['start end', 'end start'],
-  });
-  const parallaxY = useMotionValue(0);
   const active = imageIsInView && documentVisible && !reducedMotion;
 
   useEffect(() => {
@@ -209,24 +203,13 @@ function ProductsHeroImage() {
     return () => document.removeEventListener('visibilitychange', updateVisibility);
   }, []);
 
-  useEffect(() => {
-    if (!imageIsInView || !desktopFinePointer || reducedMotion || !documentVisible) {
-      parallaxY.set(0);
-      return;
-    }
-
-    const updateParallax = (progress: number) => parallaxY.set((progress - 0.5) * 24);
-    updateParallax(scrollYProgress.get());
-    return scrollYProgress.on('change', updateParallax);
-  }, [desktopFinePointer, documentVisible, imageIsInView, parallaxY, reducedMotion, scrollYProgress]);
-
   return (
     <div ref={imageZoneRef} className={styles.heroImageZone}>
-      <motion.div className={styles.heroImageParallax} style={desktopFinePointer && !reducedMotion ? { y: parallaxY } : undefined}>
+      <div className={styles.heroImageParallax}>
         <motion.div
           className={styles.heroImageEntrance}
-          initial={reducedMotion ? { opacity: 0 } : { opacity: 0, scale: 1.08 }}
-          animate={reducedMotion ? { opacity: 1 } : { opacity: 1, scale: 1 }}
+          initial={{ opacity: 0 }}
+          animate={{ opacity: 1 }}
           transition={reducedMotion ? { duration: 0.15 } : { duration: 1.6, ease: HERO_EASE }}
         >
           <div className={`${styles.heroImageIdle} ${!reducedMotion ? styles.heroImageDrifting : ''} ${active ? styles.heroImageRunning : styles.heroImagePaused}`}>
@@ -235,13 +218,13 @@ function ProductsHeroImage() {
               alt="Fashion models wearing neutral knitwear and relaxed apparel"
               fill
               quality={85}
-              sizes="(min-width: 1024px) 66vw, 100vw"
+              sizes="(min-width: 1920px) 85vw, 100vw"
               priority
               className={styles.heroImage}
             />
           </div>
         </motion.div>
-      </motion.div>
+      </div>
     </div>
   );
 }

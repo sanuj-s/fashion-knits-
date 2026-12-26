@@ -1,5 +1,6 @@
 import Link from 'next/link';
-import { ArrowUpRight } from 'lucide-react';
+import { ArrowUpRight, Phone } from 'lucide-react';
+import { COMPANY_PHONE } from '@/src/data/company-contact';
 
 type EnquiryCTAContext = 'general' | 'about' | 'export' | 'manufacturing' | 'products' | 'quality';
 
@@ -65,7 +66,7 @@ export function EnquiryCTA({ context = 'general' }: { context?: EnquiryCTAContex
             {copy.description}
           </p>
         </div>
-        <div className="lg:col-span-4 lg:flex lg:justify-end">
+        <div className="flex flex-col items-start gap-4 lg:col-span-4 lg:items-end">
           <Link
             href="/get-a-quote"
             className="btn-shine inline-flex min-h-14 w-full items-center justify-between gap-5 rounded-full bg-[#d3b476] px-6 text-[10px] font-bold uppercase tracking-[0.14em] text-[#25231f] transition-[transform,background-color,box-shadow] duration-300 hover:-translate-y-0.5 hover:bg-[#e5c991] hover:shadow-[0_12px_32px_rgba(201,169,110,0.2)] focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-[#d3b476] sm:w-fit sm:min-w-64"
@@ -73,6 +74,10 @@ export function EnquiryCTA({ context = 'general' }: { context?: EnquiryCTAContex
             <span>{context === 'quality' ? 'Discuss Your Quality Requirements' : 'Discuss Your Project'}</span>
             <ArrowUpRight aria-hidden="true" className="h-4 w-4" />
           </Link>
+          <a href={COMPANY_PHONE.href} className="inline-flex min-h-10 items-center gap-2 text-sm text-white/75 transition-colors hover:text-white focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-[#d3b476]">
+            <Phone aria-hidden="true" className="h-4 w-4 text-[#d3b476]" />
+            Call {COMPANY_PHONE.display}
+          </a>
         </div>
       </div>
     </section>

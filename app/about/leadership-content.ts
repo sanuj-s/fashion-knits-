@@ -1,4 +1,4 @@
-export const MD_FULL_NAME = '{MD_FULL_NAME}';
+export const MD_FULL_NAME = 'R. Ramu';
 
 export const MD_NOTE = {
   paragraphs: [
@@ -31,7 +31,7 @@ export const leadership: {
 export const PUBLIC_APPOINTMENTS = [
   {
     number: '01',
-    role: 'Executive Committee Member',
+    role: 'EC Member & Arbitration Council Chairman',
     organization: "Tiruppur Exporters' Association (TEA)",
     recordName: MD_FULL_NAME,
     organizationContext:
