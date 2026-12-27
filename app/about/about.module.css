@@ -725,3 +725,25 @@
     transform: none !important;
   }
 }
+
+ .equipmentDiagram {
+  position: absolute;
+  inset: 0;
+  display: grid;
+  place-items: center;
+  overflow: hidden;
+  background-color: #e5ddcf;
+  background-image: linear-gradient(#8a76521a 1px, transparent 1px), linear-gradient(90deg, #8a76521a 1px, transparent 1px);
+  background-size: 22px 22px;
+}
+.diagramDial {
+  display: grid;
+  place-items: center;
+  width: 46%;
+  aspect-ratio: 1;
+  border: 1px solid #8d7955;
+  border-radius: 50%;
+  box-shadow: 0 0 0 12px #e5ddcf, 0 0 0 13px #8d795580;
+  color: #725d3b;
+}
+.diagramDial svg { width: 44%; height: 44%; }

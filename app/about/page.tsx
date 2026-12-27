@@ -1,11 +1,12 @@
 import type { Metadata } from 'next';
 import { AboutClient } from './AboutClient';
+import { SmoothScroll } from '@/components/providers/SmoothScroll';
 import { Footer } from '@/components/sections/Footer';
 
 export const metadata: Metadata = {
   title: 'About Fashion Knits | Knitwear Manufacturing in Tiruppur',
   description:
-    "Fashion Knits has made knitted and woven garments in Tiruppur since 1990, serving apparel brands across men's, women's, children's and babywear categories.",
+    "Follow Fashion Knits' story since 1990 in Tiruppur, India: three manufacturing locations, in-house pattern cutting and decoration, leadership, and responsible production.",
   keywords: [
     'About Fashion Knits',
     'Tiruppur knitwear manufacturer',
@@ -18,7 +19,9 @@ export const metadata: Metadata = {
 export default function AboutPage() {
   return (
     <>
-      <AboutClient />
+      <SmoothScroll>
+        <AboutClient />
+      </SmoothScroll>
       <Footer />
     </>
   );

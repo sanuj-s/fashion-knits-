@@ -1,0 +1,1334 @@
+/* Cinematic 10-Chapter Scroll Story for /about
+   Preserves brand palette: charcoal (#1a1a1a / #171614 / #121110),
+   warm paper (#f2efe9 / #f5f2ee), brass gold (#c9a96e / #8a6c3e),
+   plus FK orb accent (#55D2D2 -> #1264B3) used sparingly in WebGL shimmer. */
+
+.cinemaPage {
+  --scene-bg: #171614;
+  --scene-ink: #f5f2ee;
+  --scene-muted: rgba(245, 242, 238, 0.72);
+  --scene-gold: #c9a96e;
+  --scene-bronze: #8a6c3e;
+  position: relative;
+  overflow-x: clip;
+  background-color: var(--scene-bg);
+  color: var(--scene-ink);
+  transition: background-color 420ms ease, color 320ms ease;
+}
+
+.cinemaPage :where(a, button, summary):focus-visible {
+  outline: 2px solid var(--scene-gold);
+  outline-offset: 4px;
+}
+
+/* Subtle film grain + ambient light sweep */
+.filmGrain {
+  position: fixed;
+  inset: 0;
+  z-index: 35;
+  pointer-events: none;
+  opacity: 0.045;
+  mix-blend-mode: overlay;
+  background-image: url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='160' height='160'><filter id='g'><feTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='2' stitchTiles='stitch'/></filter><rect width='100%' height='100%' filter='url(%23g)'/></svg>");
+}
+
+/* Desktop fine-pointer custom cursor */
+.customCursor {
+  position: fixed;
+  top: 0;
+  left: 0;
+  z-index: 80;
+  display: none;
+  pointer-events: none;
+  transform: translate3d(-50%, -50%, 0);
+}
+
+@media (hover: hover) and (pointer: fine) and (prefers-reduced-motion: no-preference) {
+  .customCursor {
+    display: grid;
+    place-items: center;
+    width: 14px;
+    height: 14px;
+    border: 1.5px solid rgba(201, 169, 110, 0.9);
+    border-radius: 999px;
+    background: rgba(201, 169, 110, 0.16);
+    opacity: 0;
+    transition: width 220ms cubic-bezier(0.16, 1, 0.3, 1),
+      height 220ms cubic-bezier(0.16, 1, 0.3, 1),
+      background-color 200ms ease,
+      border-color 200ms ease,
+      opacity 180ms ease;
+  }
+
+  .customCursor[data-visible='true'] {
+    opacity: 1;
+  }
+
+  .customCursor[data-mode='inspect'],
+  .customCursor[data-mode='drag'] {
+    width: 74px;
+    height: 74px;
+    background: rgba(23, 22, 20, 0.78);
+    border-color: #c9a96e;
+    backdrop-filter: blur(6px);
+  }
+
+  .customCursor[data-mode='link'],
+  .customCursor[data-mode='magnetic'] {
+    width: 48px;
+    height: 48px;
+    background: rgba(201, 169, 110, 0.22);
+    border-color: #f5f2ee;
+  }
+}
+
+.cursorLabel {
+  font-family: var(--font-mono);
+  font-size: 9px;
+  font-weight: 600;
+  letter-spacing: 0.13em;
+  text-transform: uppercase;
+  color: #f5f2ee;
+  opacity: 0;
+  transition: opacity 150ms ease;
+}
+
+.customCursor[data-mode='inspect'] .cursorLabel,
+.customCursor[data-mode='drag'] .cursorLabel,
+.customCursor[data-mode='link'] .cursorLabel {
+  opacity: 1;
+}
+
+/* ==========================================================================
+   0. Preloader Curtain
+   ========================================================================== */
+.preloader {
+  position: fixed;
+  inset: 0;
+  z-index: 90;
+  display: grid;
+  place-items: center;
+  pointer-events: auto;
+}
+
+.preloader[data-done='true'] {
+  pointer-events: none;
+  visibility: hidden;
+}
+
+.curtainLeft,
+.curtainRight {
+  position: absolute;
+  top: 0;
+  bottom: 0;
+  width: 50.5%;
+  background: #121110;
+  will-change: transform;
+}
+
+.curtainLeft {
+  left: 0;
+  border-right: 1px solid rgba(201, 169, 110, 0.2);
+}
+
+.curtainRight {
+  right: 0;
+}
+
+.preloaderCenter {
+  position: relative;
+  z-index: 2;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 1rem;
+  padding: 1.5rem;
+  text-align: center;
+}
+
+.preloaderSvg {
+  width: min(76vw, 290px);
+  height: auto;
+}
+
+.preloaderCaption {
+  font-family: var(--font-mono);
+  font-size: 10px;
+  letter-spacing: 0.2em;
+  text-transform: uppercase;
+  color: rgba(245, 242, 238, 0.68);
+}
+
+.preloaderSkip {
+  margin-top: 0.25rem;
+  min-height: 2.25rem;
+  border: 1px solid rgba(201, 169, 110, 0.35);
+  border-radius: 999px;
+  background: rgba(255, 255, 255, 0.04);
+  padding: 0.35rem 0.95rem;
+  font-family: var(--font-mono);
+  font-size: 10px;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: #c9a96e;
+  cursor: pointer;
+}
+
+/* ==========================================================================
+   Slim Chapter Progress Rail
+   ========================================================================== */
+.chapterRail {
+  position: fixed;
+  right: 0.75rem;
+  bottom: 0.75rem;
+  z-index: 45;
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  border: 1px solid rgba(201, 169, 110, 0.28);
+  border-radius: 999px;
+  background: rgba(18, 17, 16, 0.88);
+  padding: 0.34rem 0.45rem 0.34rem 0.72rem;
+  color: #f5f2ee;
+  backdrop-filter: blur(12px);
+  box-shadow: 0 12px 32px rgba(0, 0, 0, 0.32);
+}
+
+.railCounter {
+  font-family: var(--font-mono);
+  font-size: 10px;
+  font-weight: 600;
+  letter-spacing: 0.12em;
+  color: #c9a96e;
+}
+
+.railTitle {
+  display: none;
+  font-family: var(--font-mono);
+  font-size: 10px;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: rgba(245, 242, 238, 0.82);
+}
+
+.railDots {
+  display: none;
+  align-items: center;
+  gap: 0.32rem;
+}
+
+.railDot {
+  width: 6px;
+  height: 6px;
+  border-radius: 999px;
+  background: rgba(245, 242, 238, 0.26);
+  transition: transform 200ms ease, background-color 200ms ease;
+}
+
+.railDot[data-active='true'] {
+  transform: scale(1.45);
+  background: #c9a96e;
+}
+
+@media (min-width: 900px) {
+  .chapterRail {
+    right: 1.5rem;
+    bottom: 1.5rem;
+    padding: 0.48rem 0.6rem 0.48rem 1rem;
+  }
+
+  .railTitle,
+  .railDots {
+    display: flex;
+  }
+}
+
+/* ==========================================================================
+   Shared Editorial Primitives & Continuous Thread Spine
+   ========================================================================== */
+.eyebrow {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.75rem;
+  font-family: var(--font-mono);
+  font-size: 11px;
+  font-weight: 600;
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+}
+
+.eyebrowLine {
+  width: 2rem;
+  height: 1px;
+  background: currentColor;
+  flex: none;
+}
+
+.monoMeta {
+  font-family: var(--font-mono);
+  font-size: 10px;
+  font-weight: 600;
+  letter-spacing: 0.15em;
+  text-transform: uppercase;
+}
+
+.displayHeading {
+  font-family: var(--font-inter), sans-serif;
+  font-weight: 550;
+  letter-spacing: -0.06em;
+  line-height: 0.96;
+}
+
+.chapterSection {
+  position: relative;
+  isolation: isolate;
+  scroll-margin-top: 5.5rem;
+  padding: clamp(5.5rem, 8.5vw, 8rem) 1.25rem clamp(4.5rem, 8vw, 7.5rem) 2.9rem;
+}
+
+.inner {
+  position: relative;
+  z-index: 2;
+  max-width: 88rem;
+  margin-inline: auto;
+}
+
+.mobileSpine {
+  position: absolute;
+  inset: 0 auto 0 1.2rem;
+  width: 28px;
+  transform: translateX(-50%);
+  pointer-events: none;
+  z-index: 3;
+}
+
+.desktopSpine {
+  display: none;
+}
+
+.spineSvg {
+  display: block;
+  width: 100%;
+  height: 100%;
+  overflow: visible;
+}
+
+@media (min-width: 768px) {
+  .chapterSection {
+    padding: clamp(5.5rem, 8.5vw, 8.5rem) clamp(2.5rem, 5vw, 5.5rem);
+  }
+
+  .mobileSpine {
+    display: none;
+  }
+
+  .desktopSpine {
+    position: absolute;
+    inset: 0;
+    display: block;
+    pointer-events: none;
+    z-index: 3;
+  }
+}
+
+.primaryBtn {
+  display: inline-flex;
+  min-height: 3.1rem;
+  align-items: center;
+  gap: 0.75rem;
+  border-radius: 999px;
+  background: #c9a96e;
+  padding: 0.8rem 1.55rem;
+  color: #171614;
+  font-size: 11px;
+  font-weight: 700;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  transition: background-color 220ms ease, transform 220ms ease;
+}
+
+.primaryBtn:hover {
+  background: #dfc18a;
+  transform: translateY(-1px);
+}
+
+.ghostBtn {
+  display: inline-flex;
+  min-height: 3.1rem;
+  align-items: center;
+  gap: 0.6rem;
+  border: 1px solid rgba(245, 242, 238, 0.28);
+  border-radius: 999px;
+  padding: 0.8rem 1.35rem;
+  color: #f5f2ee;
+  font-size: 11px;
+  font-weight: 600;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  transition: border-color 220ms ease, background-color 220ms ease;
+}
+
+.ghostBtn:hover {
+  border-color: #c9a96e;
+  background: rgba(201, 169, 110, 0.12);
+}
+
+/* ==========================================================================
+   1. Opening (Corporate Architectural Split + Subtle WebGL Sheen)
+   ========================================================================== */
+.opening {
+  position: relative;
+  isolation: isolate;
+  display: flex;
+  min-height: max(40rem, 100svh);
+  flex-direction: column;
+  justify-content: space-between;
+  overflow: hidden;
+  scroll-margin-top: 5.5rem;
+  padding: 5.75rem 1.25rem 4.75rem 2.9rem;
+  background: #131210;
+  color: #f5f2ee;
+}
+
+.webglBackdrop {
+  position: absolute;
+  inset: 0;
+  z-index: 0;
+  pointer-events: none;
+}
+
+.webglBackdrop canvas {
+  display: block;
+  width: 100%;
+  height: 100%;
+}
+
+.openingInner {
+  position: relative;
+  z-index: 4;
+  display: flex;
+  flex: 1;
+  width: 100%;
+  max-width: 88rem;
+  flex-direction: column;
+  justify-content: space-between;
+  margin-inline: auto;
+  gap: 1.75rem;
+}
+
+.openingTop {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.75rem 1.5rem;
+  border-bottom: 1px solid rgba(245, 242, 238, 0.12);
+  padding-bottom: 0.9rem;
+}
+
+.breadcrumb {
+  display: inline-flex;
+  gap: 0.65rem;
+  font-family: var(--font-mono);
+  font-size: 11px;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: rgba(245, 242, 238, 0.72);
+}
+
+.breadcrumb a:hover {
+  color: #c9a96e;
+}
+
+.openingGrid {
+  display: grid;
+  gap: 2rem;
+  align-items: center;
+  flex: 1;
+}
+
+.openingCopyCol {
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+}
+
+.openingTitle {
+  margin-top: 1.15rem;
+  max-width: 15ch;
+  padding-bottom: 0.08em;
+  font-size: clamp(2.2rem, 4.35vw, 4.25rem);
+  font-weight: 550;
+  letter-spacing: -0.045em;
+  line-height: 1.04;
+  color: #faf8f5;
+}
+
+.openingLead {
+  margin-top: 1.25rem;
+  max-width: 34rem;
+  font-size: clamp(0.95rem, 1.1vw, 1.08rem);
+  line-height: 1.65;
+  color: rgba(245, 242, 238, 0.76);
+}
+
+.openingActions {
+  margin-top: 1.75rem;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.75rem 1rem;
+}
+
+.corpPrimaryBtn {
+  display: inline-flex;
+  min-height: 2.9rem;
+  align-items: center;
+  gap: 0.7rem;
+  border-radius: 4px;
+  background: #c9a96e;
+  padding: 0.7rem 1.35rem;
+  color: #141312;
+  font-family: var(--font-mono);
+  font-size: 11px;
+  font-weight: 700;
+  letter-spacing: 0.13em;
+  text-transform: uppercase;
+  transition: background-color 200ms ease;
+}
+
+.corpPrimaryBtn:hover {
+  background: #dfc18a;
+}
+
+.corpGhostBtn {
+  display: inline-flex;
+  min-height: 2.9rem;
+  align-items: center;
+  gap: 0.6rem;
+  border: 1px solid rgba(245, 242, 238, 0.26);
+  border-radius: 4px;
+  background: rgba(255, 255, 255, 0.03);
+  padding: 0.7rem 1.25rem;
+  color: #f5f2ee;
+  font-family: var(--font-mono);
+  font-size: 11px;
+  font-weight: 600;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  transition: border-color 200ms ease, background-color 200ms ease;
+}
+
+.corpGhostBtn:hover {
+  border-color: #c9a96e;
+  background: rgba(201, 169, 110, 0.1);
+}
+
+.openingFacts {
+  margin-top: 2rem;
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 0.75rem 1.25rem;
+  border-top: 1px solid rgba(245, 242, 238, 0.14);
+  padding-top: 1.15rem;
+}
+
+.openingFactVal {
+  display: block;
+  font-family: Georgia, 'Times New Roman', serif;
+  font-size: clamp(1.35rem, 2.2vw, 1.85rem);
+  line-height: 1.1;
+  color: #c9a96e;
+}
+
+.openingFactLabel {
+  display: block;
+  margin-top: 0.25rem;
+  font-family: var(--font-mono);
+  font-size: 9px;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: rgba(245, 242, 238, 0.65);
+}
+
+.openingMediaFrame {
+  position: relative;
+  aspect-ratio: 16 / 10;
+  width: 100%;
+  overflow: hidden;
+  border: 1px solid rgba(201, 169, 110, 0.3);
+  border-radius: 6px;
+  background: #1b1a17;
+  box-shadow: 0 24px 60px -20px rgba(0, 0, 0, 0.65);
+}
+
+.openingPhotoWrap {
+  position: absolute;
+  inset: 0;
+  overflow: hidden;
+}
+
+.openingPhoto {
+  object-fit: cover;
+  object-position: center 42%;
+}
+
+.openingMediaGradient {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  background:
+    linear-gradient(180deg, rgba(16, 15, 14, 0.14) 0%, transparent 28%, rgba(16, 15, 14, 0.86) 100%),
+    linear-gradient(90deg, rgba(16, 15, 14, 0.22) 0%, transparent 25%);
+}
+
+.openingMediaPlate {
+  position: relative;
+  z-index: 2;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: flex-end;
+  justify-content: space-between;
+  gap: 0.5rem 1rem;
+  height: 100%;
+  padding: 1rem 1.15rem;
+}
+
+.openingFoot {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  gap: 0.75rem 1.5rem;
+  border-top: 1px solid rgba(245, 242, 238, 0.14);
+  padding-top: 0.9rem;
+  font-family: var(--font-mono);
+  font-size: 10px;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: rgba(245, 242, 238, 0.64);
+}
+
+@media (min-width: 900px) {
+  .opening {
+    padding: 6.75rem clamp(2.5rem, 5vw, 5.5rem) 2rem;
+  }
+
+  .openingGrid {
+    grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+    gap: clamp(3.5rem, 6vw, 6.5rem);
+  }
+
+  .openingMediaFrame {
+    aspect-ratio: 4 / 3;
+    max-height: min(68vh, 38rem);
+  }
+}
+
+/* ==========================================================================
+   2. The Spark (Pinned Origin Zoom + Illuminating Words)
+   ========================================================================== */
+.sparkSection {
+  position: relative;
+  isolation: isolate;
+  scroll-margin-top: 5.5rem;
+  background: #f2efe9;
+  color: #1e1d1a;
+  overflow-x: clip;
+}
+
+.sparkViewport {
+  position: relative;
+  padding: 4.5rem 1.25rem 4.5rem 2.9rem;
+}
+
+.sparkLayout {
+  position: relative;
+  z-index: 2;
+  display: grid;
+  gap: 2.5rem;
+  max-width: 88rem;
+  margin-inline: auto;
+  align-items: center;
+}
+
+.sparkYear {
+  font-family: Georgia, 'Times New Roman', serif;
+  font-size: clamp(4.25rem, 11vw, 9rem);
+  line-height: 0.88;
+  letter-spacing: -0.04em;
+  color: #8a6c3e;
+}
+
+.sparkHeading {
+  margin-top: 1rem;
+  font-size: clamp(2rem, 4vw, 3.6rem);
+  max-width: 17ch;
+}
+
+.sparkProse {
+  margin-top: 1.25rem;
+  max-width: 34rem;
+  font-size: clamp(1.02rem, 1.3vw, 1.22rem);
+  line-height: 1.65;
+  color: #1e1d1a;
+}
+
+.sparkPortal {
+  position: relative;
+  aspect-ratio: 16 / 10;
+  overflow: hidden;
+  border-radius: 1rem;
+  background: #23201b;
+}
+
+.sparkPortalInner {
+  position: relative;
+  width: 100%;
+  height: 100%;
+}
+
+.sparkPortalInner img {
+  object-fit: cover;
+}
+
+.sparkPinPoint {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  width: 14px;
+  height: 14px;
+  border-radius: 999px;
+  border: 2px solid #c9a96e;
+  background: rgba(201, 169, 110, 0.35);
+  transform: translate(-50%, -50%);
+  pointer-events: none;
+  z-index: 2;
+}
+
+.caption {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  gap: 0.5rem 1rem;
+  border-bottom: 1px solid rgba(30, 29, 26, 0.16);
+  padding: 0.75rem 0;
+  font-family: var(--font-mono);
+  font-size: 10px;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: rgba(30, 29, 26, 0.68);
+}
+
+.captionDark {
+  border-color: rgba(245, 242, 238, 0.18);
+  color: rgba(245, 242, 238, 0.68);
+}
+
+@media (min-width: 900px) {
+  .sparkViewport {
+    min-height: 100svh;
+    display: flex;
+    align-items: center;
+    padding: 5.5rem clamp(2.5rem, 5vw, 5.5rem) 3rem;
+  }
+
+  .sparkLayout {
+    width: 100%;
+    grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+    gap: clamp(3.5rem, 6vw, 6.5rem);
+  }
+}
+
+/* ==========================================================================
+   3. The Struggle (Darkened Fragmented Stage + Velocity Skew)
+   ========================================================================== */
+.struggleSection {
+  background: #0d0c0b;
+  color: #f5f2ee;
+}
+
+.struggleShapes {
+  position: absolute;
+  inset: 0;
+  overflow: hidden;
+  pointer-events: none;
+  z-index: 1;
+}
+
+.struggleShard {
+  position: absolute;
+  border: 1px solid rgba(201, 169, 110, 0.2);
+  background: rgba(201, 169, 110, 0.03);
+}
+
+.struggleHeading {
+  margin-top: 1rem;
+  max-width: 17ch;
+  font-size: clamp(2.15rem, 4.6vw, 4.3rem);
+  will-change: transform;
+}
+
+.struggleGrid {
+  position: relative;
+  z-index: 2;
+  margin-top: 3rem;
+  display: grid;
+  gap: 1.25rem;
+  list-style: none;
+  padding: 0;
+}
+
+.struggleFragment {
+  border: 1px solid rgba(245, 242, 238, 0.13);
+  border-left: 2px solid #c9a96e;
+  background: #141312;
+  padding: 1.45rem 1.35rem;
+}
+
+@media (min-width: 768px) {
+  .struggleGrid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 1.75rem clamp(3.5rem, 6vw, 6.5rem);
+  }
+
+  .struggleFragment:nth-child(2) {
+    transform: translateY(1.5rem);
+  }
+
+  .struggleFragment:nth-child(3) {
+    transform: translateY(-0.5rem);
+  }
+}
+
+/* ==========================================================================
+   4. The Turning Point
+   ========================================================================== */
+.turningSection {
+  position: relative;
+  isolation: isolate;
+  scroll-margin-top: 5.5rem;
+  background: #141312;
+  color: #f5f2ee;
+  overflow-x: clip;
+}
+
+.turningViewport {
+  position: relative;
+  padding: 4.5rem 1.25rem 4.5rem 2.9rem;
+}
+
+.turningGrid {
+  position: relative;
+  z-index: 2;
+  display: grid;
+  gap: 2.25rem;
+  max-width: 88rem;
+  margin-inline: auto;
+  align-items: center;
+}
+
+.turningFigure {
+  min-width: 0;
+  margin: 0;
+}
+
+.turningStage {
+  position: relative;
+  aspect-ratio: 16 / 9;
+  width: 100%;
+  overflow: hidden;
+  border-radius: 0.75rem;
+  background: #24211c;
+}
+
+.turningPhoto {
+  position: absolute;
+  inset: 0;
+}
+
+.turningPhoto img {
+  object-fit: cover;
+  object-position: center;
+}
+
+.turningCaption {
+  margin-top: 0.85rem;
+  color: rgba(245, 242, 238, 0.72);
+  font-family: var(--font-mono);
+  font-size: 0.7rem;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+}
+
+.turningUnits {
+  margin-top: 1.5rem;
+  display: grid;
+  gap: 0.75rem;
+}
+
+.turningUnitCard {
+  border: 1px solid rgba(245, 242, 238, 0.14);
+  border-radius: 0.85rem;
+  background: #1a1917;
+  padding: 0.95rem 1rem;
+}
+
+@media (min-width: 900px) {
+  .turningViewport {
+    min-height: 100svh;
+    display: flex;
+    align-items: center;
+    padding: 5.5rem clamp(2.5rem, 5vw, 5.5rem) 3rem;
+  }
+
+  .turningGrid {
+    width: 100%;
+    grid-template-columns: minmax(0, 0.95fr) minmax(0, 1.05fr);
+    gap: clamp(3rem, 5vw, 5.5rem);
+  }
+
+  .turningUnits {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+}
+
+/* ==========================================================================
+   5. The Journey (Horizontal Timeline Desktop / Vertical Mobile + Odometer)
+   ========================================================================== */
+.journeySection {
+  position: relative;
+  isolation: isolate;
+  scroll-margin-top: 5.5rem;
+  background: #f2efe9;
+  color: #1e1d1a;
+  overflow-x: clip;
+}
+
+.journeyViewport {
+  position: relative;
+  padding: 4.5rem 1.25rem 4.5rem 2.9rem;
+}
+
+.journeyTrackWrap {
+  position: relative;
+  margin-top: 2.5rem;
+}
+
+.journeyTrack {
+  display: grid;
+  gap: 1.75rem;
+  list-style: none;
+  margin: 0;
+  padding: 0;
+}
+
+.journeyCard {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  border: 1px solid rgba(30, 29, 26, 0.14);
+  border-radius: 1rem;
+  background: #faf8f5;
+  padding: 1.5rem;
+  min-height: 17rem;
+}
+
+.odometer {
+  display: inline-flex;
+  align-items: center;
+  font-family: Georgia, 'Times New Roman', serif;
+  font-size: clamp(2.4rem, 4.5vw, 3.6rem);
+  line-height: 1;
+  color: #8a6c3e;
+}
+
+.odometerSlot {
+  display: inline-block;
+  height: 1em;
+  overflow: hidden;
+  vertical-align: top;
+}
+
+.odometerReel {
+  display: flex;
+  flex-direction: column;
+  line-height: 1;
+}
+
+.journeyLineSvg {
+  display: none;
+}
+
+@media (min-width: 900px) {
+  .journeyViewport {
+    min-height: 100svh;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    padding: 5.5rem clamp(2.5rem, 5vw, 5.5rem) 3.5rem;
+    overflow: hidden;
+  }
+
+  .journeyTrackWrap {
+    overflow: visible;
+  }
+
+  .journeyTrack {
+    display: flex;
+    gap: 2rem;
+    width: max-content;
+    padding-right: 12vw;
+  }
+
+  .journeyCard {
+    width: min(32vw, 25rem);
+    flex: 0 0 auto;
+    min-height: 21rem;
+  }
+
+  .journeyLineSvg {
+    position: absolute;
+    left: 0;
+    right: 0;
+    top: -1.15rem;
+    display: block;
+    width: 100%;
+    height: 12px;
+    pointer-events: none;
+  }
+}
+
+/* ==========================================================================
+   6. The Craft (Stacked Peeling Cards + Micro-Animations)
+   ========================================================================== */
+.craftSection {
+  position: relative;
+  isolation: isolate;
+  scroll-margin-top: 5.5rem;
+  background: #f5f2ee;
+  color: #1e1d1a;
+  overflow-x: clip;
+}
+
+.craftViewport {
+  position: relative;
+  padding: 4.5rem 1.25rem 4.5rem 2.9rem;
+}
+
+.craftDeckLayout {
+  display: grid;
+  gap: 2.25rem;
+  max-width: 88rem;
+  margin-inline: auto;
+}
+
+.craftDeck {
+  position: relative;
+  display: grid;
+  gap: 1.5rem;
+}
+
+.craftCard {
+  position: relative;
+  overflow: hidden;
+  border: 1px solid rgba(30, 29, 26, 0.14);
+  border-radius: 1.15rem;
+  background: #faf8f5;
+  box-shadow: 0 18px 42px -24px rgba(23, 22, 20, 0.28);
+}
+
+.craftCardMedia {
+  position: relative;
+  aspect-ratio: 16 / 10;
+  overflow: hidden;
+  background: #ded7c9;
+}
+
+.craftCardMedia img {
+  object-fit: cover;
+}
+
+.craftMicroBadge {
+  position: absolute;
+  right: 0.9rem;
+  bottom: 0.9rem;
+  z-index: 2;
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  border-radius: 999px;
+  background: rgba(20, 19, 18, 0.86);
+  padding: 0.4rem 0.75rem;
+  color: #c9a96e;
+  font-family: var(--font-mono);
+  font-size: 9px;
+  letter-spacing: 0.13em;
+  text-transform: uppercase;
+}
+
+.craftCardBody {
+  padding: 1.35rem 1.5rem 1.5rem;
+}
+
+@media (min-width: 900px) {
+  .craftViewport {
+    min-height: 100svh;
+    display: flex;
+    align-items: center;
+    padding: 5.5rem clamp(2.5rem, 5vw, 5.5rem) 3rem;
+  }
+
+  .craftDeckLayout {
+    width: 100%;
+    grid-template-columns: minmax(0, 0.88fr) minmax(0, 1.12fr);
+    gap: clamp(3rem, 6vw, 6.5rem);
+    align-items: center;
+  }
+
+  .craftDeck {
+    display: block;
+    height: min(68vh, 36rem);
+  }
+
+  .craftCard {
+    position: absolute;
+    inset: 0;
+    display: flex;
+    flex-direction: column;
+    transform-origin: 50% 100%;
+  }
+
+  .craftCardMedia {
+    flex: 1;
+    aspect-ratio: auto;
+  }
+}
+
+/* ==========================================================================
+   7. The People (Masked Portrait + 3D Tilt + Liquid Hover)
+   ========================================================================== */
+.peopleSection {
+  background: #1a1917;
+  color: #f5f2ee;
+}
+
+.peopleLayout {
+  display: grid;
+  gap: 2.5rem;
+  align-items: start;
+}
+
+.portraitStage {
+  position: relative;
+  perspective: 1100px;
+  width: 100%;
+  max-width: 26rem;
+}
+
+.portraitCard {
+  position: relative;
+  overflow: hidden;
+  border: 1px solid rgba(201, 169, 110, 0.28);
+  border-radius: 1rem;
+  background: radial-gradient(circle at 50% 35%, #f5f2eb 0%, #eae3d5 82%, #ded5c4 100%);
+  aspect-ratio: 4 / 5;
+  transform-style: preserve-3d;
+  transition: transform 280ms cubic-bezier(0.16, 1, 0.3, 1);
+  will-change: transform;
+}
+
+.portraitCard img {
+  object-fit: contain;
+  object-position: center bottom;
+  mix-blend-mode: multiply;
+}
+
+.neededSlot {
+  border: 1px dashed rgba(201, 169, 110, 0.42);
+  border-radius: 1rem;
+  background: rgba(255, 255, 255, 0.03);
+  padding: 1.5rem;
+}
+
+@media (min-width: 900px) {
+  .peopleLayout {
+    grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+    gap: clamp(3.5rem, 6vw, 6.5rem);
+  }
+
+  .peopleLayout > div:first-child {
+    justify-self: end;
+    width: 100%;
+    max-width: 26rem;
+  }
+}
+
+/* ==========================================================================
+   8. Proof (Count-Ups + Velocity-Driven Marquee)
+   ========================================================================== */
+.proofSection {
+  background: #f2efe9;
+  color: #1e1d1a;
+}
+
+.statGrid {
+  margin-top: 2.5rem;
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 0.9rem;
+}
+
+.statBox {
+  border: 1px solid rgba(30, 29, 26, 0.12);
+  border-radius: 0.9rem;
+  background: #faf8f5;
+  padding: 1.25rem 1.15rem;
+}
+
+.statBox:last-child {
+  grid-column: 1 / -1;
+}
+
+.statNum {
+  font-family: Georgia, 'Times New Roman', serif;
+  font-size: clamp(1.7rem, 2.7vw, 2.55rem);
+  line-height: 1.05;
+  color: #8a6c3e;
+  font-variant-numeric: tabular-nums;
+}
+
+@media (min-width: 768px) {
+  .statGrid {
+    grid-template-columns: repeat(5, minmax(0, 1fr));
+  }
+
+  .statBox:last-child {
+    grid-column: auto;
+  }
+}
+
+.marqueeViewport {
+  position: relative;
+  margin-top: 2.5rem;
+  overflow: hidden;
+  border-block: 1px solid rgba(30, 29, 26, 0.14);
+  padding-block: 1.5rem;
+}
+
+.marqueeRow {
+  display: flex;
+  width: max-content;
+  gap: 1rem;
+  will-change: transform;
+}
+
+.marqueeRow + .marqueeRow {
+  margin-top: 0.9rem;
+}
+
+.logoChip {
+  display: flex;
+  min-width: 10.5rem;
+  height: 5.5rem;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 0.35rem;
+  border: 1px solid rgba(30, 29, 26, 0.1);
+  border-radius: 0.75rem;
+  background: #ffffff;
+  padding: 0.65rem 1rem;
+}
+
+.logoChip img {
+  max-height: 2.6rem;
+  width: auto;
+  object-fit: contain;
+}
+
+.reducedMarqueeGrid {
+  margin-top: 1.5rem;
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(9.5rem, 1fr));
+  gap: 0.75rem;
+}
+
+@media (min-width: 768px) {
+  .statGrid {
+    grid-template-columns: repeat(5, minmax(0, 1fr));
+  }
+}
+
+/* ==========================================================================
+   9. Finale (Logo Thread Loop Around Magnetic CTA)
+   ========================================================================== */
+.finaleSection {
+  position: relative;
+  isolation: isolate;
+  scroll-margin-top: 5.5rem;
+  padding: clamp(6rem, 9vw, 9rem) 1.25rem 5.5rem 2.9rem;
+  background: #121110;
+  color: #f5f2ee;
+}
+
+.finaleLayout {
+  position: relative;
+  z-index: 2;
+  max-width: 88rem;
+  margin-inline: auto;
+  display: grid;
+  gap: 3rem;
+  align-items: center;
+}
+
+.finaleCtaStage {
+  position: relative;
+  display: grid;
+  place-items: center;
+  width: min(100%, 24rem);
+  aspect-ratio: 1 / 0.86;
+  margin-inline: auto;
+}
+
+.finaleLogoSvg {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  pointer-events: none;
+}
+
+@media (min-width: 900px) {
+  .finaleSection {
+    padding: clamp(5.5rem, 9vw, 9rem) clamp(2.5rem, 5vw, 5.5rem);
+  }
+
+  .finaleLayout {
+    grid-template-columns: minmax(0, 1.15fr) minmax(0, 0.85fr);
+  }
+}
+
+/* ==========================================================================
+   Reduced Motion Safety
+   ========================================================================== */
+@media (prefers-reduced-motion: reduce) {
+  .cinemaPage {
+    transition: none;
+  }
+
+  .preloader {
+    display: none;
+  }
+
+  .portraitCard {
+    transform: none !important;
+    transition: none;
+  }
+
+  .primaryBtn,
+  .ghostBtn {
+    transition: background-color 150ms ease, border-color 150ms ease;
+    transform: none !important;
+  }
+}

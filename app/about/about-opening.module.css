@@ -1,0 +1,264 @@
+.hero {
+  --hero-bg: #171b1d;
+  --hero-gold: #d0b178;
+  position: relative;
+  isolation: isolate;
+  overflow: hidden;
+  scroll-margin-top: 5rem;
+  background: var(--hero-bg);
+  color: #f5f2ee;
+}
+
+.stage {
+  position: relative;
+  display: flex;
+  align-items: center;
+  min-height: max(38rem, 78svh);
+  overflow: hidden;
+  padding: clamp(8rem, 10vw, 10rem) 6% clamp(4.5rem, 6vw, 6rem);
+}
+
+.visual {
+  position: absolute;
+  inset: 0;
+  margin: 0;
+  overflow: hidden;
+}
+
+.photo {
+  position: absolute;
+  inset: 0;
+  background: #232a2d;
+}
+
+.image {
+  object-fit: cover;
+  object-position: center 46%;
+}
+
+.imageShade {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  background:
+    linear-gradient(90deg, rgba(19, 23, 25, 0.98) 0%, rgba(19, 23, 25, 0.94) 26%, rgba(19, 23, 25, 0.74) 40%, rgba(19, 23, 25, 0.2) 62%, transparent 79%),
+    linear-gradient(0deg, rgba(14, 18, 20, 0.62), transparent 23%);
+}
+
+.copy {
+  position: relative;
+  z-index: 1;
+  width: min(43%, 43rem);
+}
+
+.eyebrow {
+  display: flex;
+  align-items: center;
+  gap: 0.8rem;
+  color: var(--hero-gold);
+  font-size: 0.72rem;
+  font-weight: 650;
+  letter-spacing: 0.17em;
+  text-transform: uppercase;
+}
+
+.eyebrow span {
+  width: 2.2rem;
+  height: 2px;
+  background: currentColor;
+}
+
+.title {
+  max-width: 13ch;
+  margin-top: 1.45rem;
+  color: #faf8f3;
+  font-size: clamp(3rem, 5.1vw, 5.5rem);
+  font-weight: 600;
+  letter-spacing: -0.06em;
+  line-height: 1.02;
+  text-wrap: balance;
+}
+
+.lead {
+  max-width: 32rem;
+  margin-top: 1.4rem;
+  color: #c4c8c8;
+  font-size: clamp(1rem, 1.25vw, 1.2rem);
+  line-height: 1.65;
+}
+
+.actions {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 1rem 1.6rem;
+  margin-top: 1.9rem;
+}
+
+.primary,
+.secondary {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.65rem;
+  min-height: 3rem;
+  font-size: 0.9rem;
+  font-weight: 650;
+  transition: color 180ms ease, background-color 180ms ease;
+}
+
+.primary {
+  padding: 0.75rem 1.3rem;
+  border-radius: 0.25rem;
+  background: var(--hero-gold);
+  color: #1b2022;
+}
+
+.primary:hover {
+  background: #e3c68d;
+}
+
+.secondary {
+  color: #f5f2ee;
+  text-decoration: underline;
+  text-decoration-color: rgba(245, 242, 238, 0.45);
+  text-underline-offset: 0.3em;
+}
+
+.secondary:hover {
+  color: var(--hero-gold);
+}
+
+.hero a:focus-visible {
+  outline: 2px solid var(--hero-gold);
+  outline-offset: 4px;
+}
+
+.imageCaption {
+  position: absolute;
+  right: 6%;
+  bottom: 1.75rem;
+  display: flex;
+  align-items: center;
+  gap: 0.8rem;
+  color: #fff;
+}
+
+.captionRule {
+  width: 2px;
+  height: 2.1rem;
+  background: var(--hero-gold);
+}
+
+.captionTitle {
+  font-size: 0.95rem;
+  font-weight: 650;
+}
+
+.captionLocation {
+  margin-top: 0.15rem;
+  color: #e0e2df;
+  font-size: 0.78rem;
+}
+
+.metricsBand {
+  border-top: 1px solid #343b3d;
+  background: #202628;
+}
+
+.metrics {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  width: min(88rem, 88%);
+  margin-inline: auto;
+  padding-block: 1.55rem;
+}
+
+.metric {
+  display: flex;
+  flex-direction: column;
+  gap: 0.25rem;
+  padding-left: clamp(1.25rem, 4vw, 4rem);
+  border-left: 1px solid #414748;
+}
+
+.metric:first-child {
+  padding-left: 0;
+  border-left: 0;
+}
+
+.metric dd {
+  order: -1;
+  color: var(--hero-gold);
+  font-size: clamp(1.65rem, 2.6vw, 2.5rem);
+  font-weight: 550;
+  line-height: 1.1;
+  letter-spacing: -0.045em;
+}
+
+.metric dt {
+  color: #c1c6c5;
+  font-size: 0.8rem;
+  line-height: 1.4;
+}
+
+@media (max-width: 899px) {
+  .stage {
+    min-height: max(36rem, 75svh);
+    align-items: flex-end;
+    padding: 9rem 6% 5.75rem;
+  }
+
+  .copy {
+    width: min(100%, 36rem);
+  }
+
+  .image {
+    object-position: 58% center;
+  }
+
+  .imageShade {
+    background: linear-gradient(0deg, rgba(19, 23, 25, 0.98) 0%, rgba(19, 23, 25, 0.88) 38%, rgba(19, 23, 25, 0.36) 74%, rgba(19, 23, 25, 0.18) 100%);
+  }
+
+  .title {
+    max-width: 18ch;
+    font-size: clamp(2.7rem, 7.5vw, 4.5rem);
+  }
+
+  .metrics {
+    width: 88%;
+  }
+}
+
+@media (max-width: 480px) {
+  .stage {
+    padding-inline: 1.25rem;
+  }
+
+  .imageCaption {
+    right: 1.25rem;
+    bottom: 1rem;
+  }
+
+  .metrics {
+    width: auto;
+    margin-inline: 1.25rem;
+    padding-block: 1.25rem;
+  }
+
+  .metric {
+    padding-left: 0.75rem;
+  }
+
+  .metric dt {
+    font-size: 0.7rem;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .primary,
+  .secondary {
+    transition: none;
+  }
+}
